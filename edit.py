@@ -10,27 +10,27 @@ a=[
 (0,'thief','SELLING MY DIAMOND?',0),
 (2.42,'rename','',0),(3.55,'rename','Kevin','tail'),
 (4.42,'shop','10 SECONDS AGO',0),(5.75,'trade','THE MARKET',0),
-(6.92,'apple','',0),(8.25,'pay','',0),(9.71,'listen','',0),
+(6.92,'apple','',0),(8.04,'pay','',0),(9.35,'listen','',0),
 (10.7,'auction','KEVIN',.12),(12.08,'reaction','"You dropped it."',0),
-(13.79,'test','',.02),(15.94,'listen','',0),
+(13.79,'test','',.02),(15.67,'listen','',0),
 (17.14,'floor','',.02),(19.05,'wheels','',.01),
 (20.27,'floor','',.06),(21.9,'route','',.01),
 (23.27,'shop','',.33),(24.06,'receipt','HIS CHEST',0),(25.44,'shop','',.06),
 (26.35,'fit','',0),(27.87,'receipt','',0),(29.28,'walk','BACK TO YOU',.1),
-(30.27,'price','',0),(31.73,'price','2 DIAMONDS','tail'),
+(30.27,'price','',0),(31.61,'reaction','2 DIAMONDS','tail'),
 (32.72,'fit','YOU HAVE 1',.04),(33.76,'one','',0),
 (34.98,'wheels','',.05),(35.95,'receipt','',.21),(36.86,'again','',.08),
 (37.65,'walk','YOU STILL HAVE 1',.46),(38.48,'check','',0),
 (39.71,'again','',.14),(40.53,'twice','SAME DIAMOND',0),
-(41.88,'win','KEVIN',0),(42.97,'check','',.05),
-(44.19,'mad','CHEST EMPTY',.01),(45.12,'mad','<Max> Where are my diamonds?','tail')]
+(41.71,'win','KEVIN',0),(42.97,'check','',.05),
+(44.19,'mad','EMPTY CHEST',.01),(45.12,'reaction','',.83),(45.93,'mad','<Max> Where are my diamonds?','tail')]
 b=[
 (0,'tax','1 DIAMOND PER TRIP',0),(1.61,'span','',0),(3.48,'toll','',.18),
 (4.93,'double','PAY AGAIN',0),(6.43,'tree','',0),(7.92,'make','CRAFT',.04),
 (9.07,'sail','',.16),(10.25,'dock','',0),(11.94,'seat','FREE RIDES',.09),
 (13.71,'crowd','',.06),(15.51,'alone','0 CUSTOMERS',.01),
-(17.54,'offer','5 DIAMONDS',.07),(19.41,'smash','',0),(21.42,'returns','',0),
-(23.4,'tree','',0),(24.56,'two','BOAT #2',.09),
+(17.54,'offer','5 DIAMONDS',.07),(19.12,'smash','',0),(20.94,'returns','',0),
+(22.78,'alone','',.27),(23.4,'tree','',0),(24.56,'two','BOAT #2',.09),
 (26.01,'more','',.06),(27.25,'smash','',0),(28.53,'sale','+5 DIAMONDS',.04),
 (29.68,'more','',.13),(31.07,'broke','0 DIAMONDS',0),
 (32.26,'own','BRIDGE FOR SALE',0),(33.44,'own','SOLD','tail'),
@@ -91,6 +91,15 @@ def assemble(k):
     groups,n=fetch(k);phrases=tokens(groups);idx=0
     target='Kevin' if k=='a' else 'Bridge'
     Path('result').mkdir(exist_ok=True)
+    raw_qa={}
+    from datetime import timedelta
+    for n0,n1,title,_,_ in marks(k):
+        probe=cv2.VideoCapture(locate(title))
+        report=[round(probe.get(cp),3) for cp in (3,4,5,7)]
+        probe.release()
+        raw_qa[title]=[report,n1-n0]
+    print('Native takes',raw_qa,flush=True)
+    Path('result/cameras.json').write_text(json.dumps(raw_qa))
     enc=sp.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size','720x1280','-framerate','60','-i','-','-i',k+'.wav','-c:v','libx264','-crf','17','-threads','3','-preset','veryfast','-pix_fmt','yuv420p','-af','loudnorm=I=-14:TP=-1.8:LRA=7','-c:a','aac','-ar','48000','-b:a','192k','-movflags','+faststart','result/'+target+'.mp4'],stdin=sp.PIPE)
     grid=Image.new('RGB',(720,224*math.ceil(len(list(marks(k)))/6)))
     for j,(f0,f1,src,badge,offset) in enumerate(marks(k)):
@@ -118,6 +127,8 @@ def assemble(k):
             if k=='b' and 39.27<=t<40.54:typ='craft'
             if typ:
                 window(label,paste,im,typ,'Chest',(f-f0)/(f1-f0))
+            if k=='a' and 37.41<=t<38.41:badge='BALANCE: 1'
+            if k=='b' and 29.81<=t<30.99:badge='5 MORE DIAMONDS'
             if badge:
                 accent='#80fff9' if badge in ('Kevin','KEVIN','SOLD','FREE RIDES','FREE RIDE','SAME DIAMOND','BACK TO YOU') else '#ffda44'
                 top=label((badge,),0,7.5,accent)
