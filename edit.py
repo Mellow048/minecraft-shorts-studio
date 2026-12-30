@@ -7,23 +7,48 @@ import numpy as np
 cv2.setNumThreads(1)
 W,H,FPS=720,1280,60
 a=[
-(0,'thief','SELLING MY DIAMOND?',0),
-(2.42,'rename','',0),(3.55,'rename','Kevin','tail'),
-(4.42,'shop','10 SECONDS AGO',0),(5.75,'trade','THE MARKET',0),
-(6.92,'apple','',0),(8.04,'pay','',0),(9.35,'listen','',0),
-(10.7,'auction','KEVIN',.12),(12.08,'reaction','"You dropped it."',0),
-(13.79,'test','',.02),(15.67,'listen','',0),
-(17.14,'floor','',.02),(19.05,'wheels','',.01),
-(20.27,'floor','',.06),(21.9,'route','',.01),
-(23.27,'shop','',.33),(24.06,'receipt','HIS CHEST',0),(25.44,'shop','',.06),
-(26.35,'fit','',0),(27.87,'receipt','',0),(29.28,'walk','BACK TO YOU',.1),
-(30.27,'price','',0),(31.61,'reaction','2 DIAMONDS','tail'),
-(32.72,'fit','YOU HAVE 1',.04),(33.76,'one','',0),
-(34.98,'wheels','',.05),(35.95,'receipt','',.21),(36.86,'again','',.08),
-(37.65,'walk','YOU STILL HAVE 1',.46),(38.48,'check','',0),
-(39.71,'again','',.14),(40.53,'twice','SAME DIAMOND',0),
-(41.71,'win','KEVIN',0),(42.97,'check','',.05),
-(44.19,'mad','EMPTY CHEST',.01),(45.12,'reaction','',.83),(45.93,'mad','<Max> Where are my diamonds?','tail')]
+(0, 'salesman', 'SELLING MY DIAMOND?', 0),
+(2.42, 'rename', '', 0),
+(3.55, 'rename', 'Kevin', 'tail'),
+(4.42, 'alley', '10 SECONDS AGO', 0),
+(5.75, 'exchange', 'THE MARKET', 0),
+(6.92, 'apple', '', 0),
+(7.6, 'exchange', '+1 APPLE', 'tail'),
+(8.04, 'pay', '', 0),
+(9.35, 'listen', '', 0),
+(10.7, 'nameplate', 'KEVIN', 0.12),
+(12.08, 'liar', '"You dropped it."', 0),
+(13.79, 'test', '', 0.02),
+(15.67, 'listen', '', 0),
+(17.14, 'floor', '', 0.02),
+(18.39, 'liar', '', 0.05),
+(19.05, 'wheels', '', 0.01),
+(20.27, 'floor', '', 0.06),
+(21.9, 'route', '', 0.01),
+(23.27, 'owner', '', 0.33),
+(24.06, 'receipt', 'HIS CHEST', 0),
+(25.44, 'alley', '', 0.06),
+(26.35, 'trapdoor', '', 0),
+(27.87, 'receipt', '', 0),
+(29.28, 'homecoming', 'BACK TO YOU', 0.1),
+(30.27, 'money', '', 0),
+(31.61, 'liar', '2 DIAMONDS', 'tail'),
+(32.72, 'trapdoor', 'YOU HAVE 1', 0.04),
+(33.76, 'one', '', 0),
+(34.98, 'wheels', '', 0.05),
+(35.95, 'receipt', '', 0.21),
+(36.86, 'again', '', 0.08),
+(37.65, 'homecoming', 'YOU STILL HAVE 1', 0.46),
+(38.48, 'chest', '', 0),
+(39.71, 'again', '', 0.14),
+(40.53, 'twice', 'SAME DIAMOND', 0),
+(41.71, 'win', 'KEVIN', 0),
+(42.2, 'homecoming', '', 0),
+(42.97, 'chest', '', 0.05),
+(44.19, 'emptyshop', 'EMPTY CHEST', 0.01),
+(45.12, 'owner', '', 0.83),
+(45.93, 'emptyshop', '<Max> Where are my diamonds?', 'tail'),
+]
 b=[
 (0, 'fare', '1 DIAMOND PER TRIP', 0),
 (1.61, 'waterfront', '', 0),
@@ -69,12 +94,12 @@ def game_show(w,n):
         p=idx+1
         t=max(0,w[idx][0]-.044)
         order.append((t if order else 0,take,note,trim))
-    cut("you","buzzer","I CLICKED FIRST")
-    cut("why","bluewins","HE WON?!")
+    cut("you","pressed","I CLICKED FIRST")
+    cut("why","winer","HE WON?!")
     cut("diamond","prize")
-    cut("dad","host")
+    cut("dad","judge")
     cut("first","both","FIRST TO SERVER")
-    cut("recorded","tap","REPLAY",.1)
+    cut("recorded","replay","REPLAY",.1)
     cut("clicked","reach","YOU CLICK",.06)
     cut("dad","reset")
     cut("wiring","symmetry","SAME WIRES")
@@ -82,8 +107,8 @@ def game_show(w,n):
     cut("click","runone")
     cut("hundred","wire","YOU   100 ms")
     cut("his","fastwire","HIM   10 ms")
-    cut("fifty","tap","YOU   0 + 100",.3)
-    cut("message","scoreboard","HIM   50 + 10")
+    cut("fifty","replay","YOU  0 + 100 = 100",.3)
+    cut("message","scoreboard","HIM  50 + 10 = 60")
     cut("forty","glow","60 ms < 100 ms")
     cut("network","glance","NETWORK LAG")
     cut("turn","smooth")
@@ -91,27 +116,27 @@ def game_show(w,n):
     cut("smooth","chair")
     cut("same","lose","SAME WINNER")
     cut("both","double","BOTH WAIT")
-    cut("sheep","sheep")
-    cut("slow","ticks","SLOW TICKS")
-    cut("server","host","SERVER LAG",.3)
+    cut("sheep","goat")
+    cut("slow","slowgame","SLOW TICKS")
+    cut("server","judge","SERVER LAG",.3)
     cut("computer","runone")
     cut("dad","fix")
-    cut("click","red")
-    cut("finally","award")
+    cut("click","lighton")
+    cut("finally","won")
     cut("brother","angry")
-    cut("carries","carry")
+    cut("carries","stairs")
     cut("ask","ask")
     cut("says","answer")
-    cut("sitting","closer","")
-    bounds={c['name']:(c['to']-c['from'])/20 for fn in ('quiz','signal','clock','rack') for c in json.loads(Path('plans/'+fn+'.json').read_text())['cameras']}
+    cut("sitting","reveal","")
+    bounds={c['name']:(c['to']-c['from'])/20 for fn in ('quiz','signal','clock','rack','button','rematch','serverchair') for c in json.loads(Path('plans/'+fn+'.json').read_text())['cameras']}
     for j in range(len(order)-1,-1,-1):
         start,src,note,q=order[j]
         end=order[j+1][0] if j+1<len(order) else n/FPS
         span=end-start
         if span>bounds[src]+.12:
-            alt=next(x for x in ['both','reset','wire','prize','symmetry','seat','answer','closer'] if x in bounds and x!=src and bounds[x]>=span*.5)
-            if 'sheep'==src:alt='double'
-            if 'closer'==src:alt='answer'
+            alt=next(x for x in ['both','reset','wire','prize','symmetry','seat','answer','reveal'] if x in bounds and x!=src and bounds[x]>=span*.5)
+            if 'goat'==src:alt='slowgame'
+            if 'reveal'==src:alt='answer'
             order.insert(j+1,(start+min(span*.58,bounds[src]-.025),alt,'',0))
     return order
 def fetch(key):
