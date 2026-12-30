@@ -1,0 +1,62 @@
+name: Cut and review
+on:
+  workflow_dispatch:
+    inputs:
+      short:
+        description: Story
+        type: choice
+        options: [a,b]
+        required: true
+      camera_jobs:
+        description: Completed Java filming run IDs, space separated
+        type: string
+        required: true
+      voice_job:
+        description: Hosted narrator run
+        type: string
+        default: '52705237377'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUNS: ${{ inputs.camera_jobs }}
+      STORY: ${{ inputs.short }}
+      VOICE_RUN: ${{ inputs.voice_job }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install opencv-python-headless pillow scipy soundfile
+      - name: Collect completed takes
+        run: |
+          [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$VOICE_RUN" -n Brian -D voice
+          for id in $RUNS; do
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh run download "$id" -D "raw/$id"
+          done
+          python3 resources.py
+      - name: Edit and verify
+        run: |
+          python3 build_audio.py "$STORY"
+          python3 edit.py "$STORY"
+          python3 verify.py "$STORY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ inputs.short }}
+          if-no-files-found: error
+          path: result/
+          retention-days: 5

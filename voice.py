@@ -23,4 +23,10 @@ async def narrate(name):
             print(type(exc).__name__,str(exc)[:100],flush=True)
             if i==2:raise
             await asyncio.sleep(3)
-for name in ['a','b']:asyncio.run(narrate(name))
+custom=os.getenv('CUSTOM_TEXT','').strip()
+if custom:
+    Path('short.txt').write_text(custom)
+    asyncio.run(narrate('short'))
+else:
+    for name in ('a','b'):
+        asyncio.run(narrate(name))

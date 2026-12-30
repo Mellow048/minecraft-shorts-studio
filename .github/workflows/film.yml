@@ -44,6 +44,11 @@ jobs:
           SCENE: ${{ inputs.stage || 'market' }}
         run: |
           test -e "plans/$SCENE.json"
+          (while sleep 35; do
+            echo "Recent recording events"
+            tail -4 camera/engine/run/scene-engine/game.log || true
+            find camera/engine/run/scene-engine/out -name '*.mp4' -printf '%f %k KB\n' || true
+          done) &
           xvfb-run -a -s "-screen 0 1280x1024x24 +extension GLX" python3 camera/engine/tools/scene.py run "plans/$SCENE.json" --out "$PWD/out"
       - if: always()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,139 @@
+import cv2,sys,os,json,subprocess as sp,math,glob,io,zipfile,html
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+from pathlib import Path
+from functools import lru_cache
+import numpy as np
+cv2.setNumThreads(1)
+W,H,FPS=720,1280,60
+a=[
+(0,'thief','SELLING MY DIAMOND?',0),
+(2.42,'rename','',0),(3.55,'rename','Kevin','tail'),
+(4.42,'shop','10 SECONDS AGO',0),(5.75,'trade','THE MARKET',0),
+(6.92,'apple','',0),(8.25,'pay','',0),(9.71,'listen','',0),
+(10.7,'auction','KEVIN',.12),(12.08,'reaction','"You dropped it."',0),
+(13.79,'test','',.02),(15.94,'listen','',0),
+(17.14,'floor','',.02),(19.05,'wheels','',.01),
+(20.27,'floor','',.06),(21.9,'route','',.01),
+(23.27,'shop','',.33),(24.06,'receipt','HIS CHEST',0),(25.44,'shop','',.06),
+(26.35,'fit','',0),(27.87,'receipt','',0),(29.28,'walk','BACK TO YOU',.1),
+(30.27,'price','',0),(31.73,'price','2 DIAMONDS','tail'),
+(32.72,'fit','YOU HAVE 1',.04),(33.76,'one','',0),
+(34.98,'wheels','',.05),(35.95,'receipt','',.21),(36.86,'again','',.08),
+(37.65,'walk','YOU STILL HAVE 1',.46),(38.48,'check','',0),
+(39.71,'again','',.14),(40.53,'twice','SAME DIAMOND',0),
+(41.88,'win','KEVIN',0),(42.97,'check','',.05),
+(44.19,'mad','CHEST EMPTY',.01),(45.12,'mad','<Max> Where are my diamonds?','tail')]
+b=[
+(0,'tax','1 DIAMOND PER TRIP',0),(1.61,'span','',0),(3.48,'toll','',.18),
+(4.93,'double','PAY AGAIN',0),(6.43,'tree','',0),(7.92,'make','CRAFT',.04),
+(9.07,'sail','',.16),(10.25,'dock','',0),(11.94,'seat','FREE RIDES',.09),
+(13.71,'crowd','',.06),(15.51,'alone','0 CUSTOMERS',.01),
+(17.54,'offer','5 DIAMONDS',.07),(19.41,'smash','',0),(21.42,'returns','',0),
+(23.4,'tree','',0),(24.56,'two','BOAT #2',.09),
+(26.01,'more','',.06),(27.25,'smash','',0),(28.53,'sale','+5 DIAMONDS',.04),
+(29.68,'more','',.13),(31.07,'broke','0 DIAMONDS',0),
+(32.26,'own','BRIDGE FOR SALE',0),(33.44,'own','SOLD','tail'),
+(34.43,'demolish','',.16),(35.53,'laugh','',.05),
+(36.39,'broke','"How will you get home?"',.15),
+(37.61,'five','',.02),(39.27,'launch','5 PLANKS',0),
+(40.54,'getin','',.27),(41.13,'backseat','FREE RIDE',.15)]
+def fetch(key):
+    times=json.loads(Path('voice/'+key+'.json').read_text())
+    assert times and len(times)>100
+    pts=[(t['offset']/1e7+.016,html.unescape(t['text'])) for t in times]
+    return pts,math.ceil(((times[-1]['offset']+times[-1]['duration'])/1e7+.31)*FPS)
+def locate(n):
+    paths=list(Path('raw').rglob(n+'.mp4'))
+    if not paths:raise RuntimeError('Missing clip '+n)
+    return str(paths[0])
+def marks(key):
+    shots=a if key=='a' else b
+    w,n=fetch(key)
+    for i,(start,src,badge,offset) in enumerate(shots):
+        f0=round(start*FPS);f1=round(shots[i+1][0]*FPS) if i+1<len(shots) else n
+        yield f0,f1,src,badge,offset
+def scaled(x,y,w,h):
+    return (int((720-w)/2+x),int(y),int((720+w)/2+x),int(y+h))
+def tokens(ws):
+    lines=[]
+    for t,word in ws:
+        if not lines or len(lines[-1])>=3 or len(' '.join([v for _,v in lines[-1]]+[word]))>15 or t-lines[-1][-1][0]>.51:lines.append([])
+        lines[-1].append((t,word))
+    return lines
+@lru_cache(maxsize=900)
+def label(words,active,px,bright):
+    widths=[sum(6 if a!=' ' else 4 for a in s) for s in words]
+    z=min(px,(560-12*len(words)-10)/(sum(widths)+.01))
+    coords=[];x=0
+    for i,s in enumerate(words):
+        for ch in s:
+            u=ord(ch)%16*8;v=ord(ch)//16*8
+            g=font.crop((u,v,u+8,v+8)).getchannel('A');r=g.getbbox()
+            if not r:x+=round(4*z);continue
+            h=g.crop((0,0,r[2],8)).resize((round(r[2]*z),round(z*8)),Image.Resampling.NEAREST)
+            coords.append((x,h,i));x+=h.width+round(z)
+        x+=round(z*.53)
+    if x>581 and px>3:return label(words,active,px-.5,bright)
+    m=Image.new('RGBA',(x+14,round(z*8)+24))
+    for x,g,i in coords:m.paste(bright if i==active else 'white',(x+7,7,x+7+g.width,7+g.height),g)
+    d=m.getchannel('A').filter(ImageFilter.MaxFilter(9))
+    out=Image.new('RGBA',m.size)
+    out.paste('#100d22',(3,5,m.width+3,m.height+5),d);out.paste('#100d22',(0,0,*m.size),d)
+    out.alpha_composite(m)
+    return np.array(out)
+def paste(frame,a,y):
+    h,w=a.shape[:2];x=(W-w)//2-14;y=round(y-h/2)
+    assert 0<=x and x+w<=W and y>=0 and y+h<=H,(x,y,w,h)
+    dest=frame[y:y+h,x:x+w];alpha=a[:,:,3,None].astype('f')/255
+    dest[:]=dest+(a[:,:,:3][:,:,::-1].astype('f')-dest)*alpha
+def assemble(k):
+    groups,n=fetch(k);phrases=tokens(groups);idx=0
+    target='Kevin' if k=='a' else 'Bridge'
+    Path('result').mkdir(exist_ok=True)
+    enc=sp.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size','720x1280','-framerate','60','-i','-','-i',k+'.wav','-c:v','libx264','-crf','17','-threads','3','-preset','veryfast','-pix_fmt','yuv420p','-af','loudnorm=I=-14:TP=-1.8:LRA=7','-c:a','aac','-ar','48000','-b:a','192k','-movflags','+faststart','result/'+target+'.mp4'],stdin=sp.PIPE)
+    grid=Image.new('RGB',(720,224*math.ceil(len(list(marks(k)))/6)))
+    for j,(f0,f1,src,badge,offset) in enumerate(marks(k)):
+        video=cv2.VideoCapture(locate(src))
+        count=round(video.get(cv2.CAP_PROP_FRAME_COUNT))
+        hz=video.get(cv2.CAP_PROP_FPS)
+        assert count>4 and hz>=59.9,(src,count,hz)
+        start=max(0,count-(f1-f0)) if offset=='tail' else round(offset*hz)
+        start=min(start,max(0,count-(f1-f0)))
+        read=-1
+        for f in range(f0,f1):
+            pos=start+round((f-f0)*min(1,(count-1-start)/max(1,f1-f0-1)))
+            while read<pos:
+                ok,frame=video.read();assert ok,(src,read,pos)
+                read+=1
+            im=frame.copy()
+            assert im.shape==(1280,720,3)
+            t=f/FPS
+            if badge:
+                accent='#80fff9' if badge in ('Kevin','KEVIN','SOLD','FREE RIDES','FREE RIDE','SAME DIAMOND','BACK TO YOU') else '#ffda44'
+                top=label((badge,),0,7.5,accent)
+                paste(im,top,211)
+            while idx+1<len(phrases) and t>=phrases[idx+1][0][0]-.028:idx+=1
+            line=phrases[idx]
+            i=max(0,sum(u<=t+.021 for u,w in line)-1)
+            dt=max(0,t-line[i][0]);hot=line[i][1].lower()
+            ink='#68ffff' if hot in ('kevin','diamonds','diamond','five','boat','free') else '#ff6565' if hot in ('gone','vanished','empty','steal','smashes','lost') else '#ffe455'
+            s=label(tuple(w for u,w in line),i,7.5,ink)
+            paste(im,s,861-10*max(0,1-dt/.135)**2)
+            if f==(f0+f1)//2:
+                img=Image.fromarray(cv2.resize(im,(120,214))[:,:,::-1]);grid.paste(img,(120*(j%6),224*(j//6)))
+                if j==0:cv2.imwrite('result/'+target+'.jpg',im)
+            enc.stdin.write(im.tobytes())
+        video.release()
+        print(src,f0,f1,count,flush=True)
+    enc.stdin.close();assert enc.wait()==0
+    grid.save('result/'+target+'-review.jpg',quality=92)
+    with open('result/'+target+'.srt','w') as srt:
+        def code(t):
+            ms=round(t*1000)
+            return '00:00:%02d,%03d'%(ms//1000,ms%1000)
+        for i,line in enumerate(phrases):
+            end=phrases[i+1][0][0] if i+1<len(phrases) else n/FPS
+            print(i+1,code(line[0][0])+' --> '+code(end),' '.join(w for u,w in line)+'\n',sep='\n',file=srt)
+if __name__=='__main__':
+    font=Image.open('font.png').convert('RGBA')
+    assemble(sys.argv[1])
