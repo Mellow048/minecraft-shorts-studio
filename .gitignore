@@ -1,0 +1,9 @@
+__pycache__/
+*.wav
+*.mp3
+*.mp4
+engine/.gradle/
+engine/run/
+engine/build/
+engine/pyenv/
+out/

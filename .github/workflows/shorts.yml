@@ -1,0 +1,38 @@
+name: Shorts
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts==7.2.7
+      - run: python voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Brian
+          path: |
+            ?.mp3
+            ?.json
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tenaxtime/claude-mc-shorts
+          ref: 9cf43e738b6baf79c48baa686bf78b9cc056a78c
+          path: camera
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: sudo apt-get update -qq && sudo apt-get install -y xvfb ffmpeg libgl1-mesa-dri libopenal1
+      - run: |
+          cd camera/engine
+          chmod +x gradlew
+          python3 tools/scene.py setup
+          ./gradlew --console=plain classes
