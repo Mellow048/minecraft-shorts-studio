@@ -1,0 +1,58 @@
+name: Java runner check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      ALSOFT_DRIVERS: 'null'
+      SDL_VIDEODRIVER: x11
+      MESA_GL_VERSION_OVERRIDE: '4.6'
+      MESA_GLSL_VERSION_OVERRIDE: '460'
+      SCENE_NO_PYENV: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tenaxtime/claude-mc-shorts
+          ref: 9cf43e738b6baf79c48baa686bf78b9cc056a78c
+          path: camera
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 mesa-utils ffmpeg
+          pip install pillow numpy
+          cd camera/engine
+          chmod +x gradlew
+          python3 tools/scene.py setup
+          ./gradlew --console=plain classes
+      - name: Record and check software graphics
+        timeout-minutes: 5
+        run: |
+          python3 - <<'PY'
+          import json
+          p=json.load(open('plans/tunnel.json'))
+          p['cameras']=p['cameras'][:1]
+          p['length']=54
+          p['events']=[e for e in p['events'] if e['t']<54]
+          p['name']='probe'
+          json.dump(p,open('probe.json','w'))
+          PY
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1280x1024x24 +extension GLX' bash -ec 'glxinfo -B; python3 camera/engine/tools/scene.py run probe.json --out "$PWD/out"'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: |
+            out/*/*.mp4
+            camera/engine/run/scene-engine/game.log
+            camera/engine/run/scene-engine/out/*/*.json
+          retention-days: 1
