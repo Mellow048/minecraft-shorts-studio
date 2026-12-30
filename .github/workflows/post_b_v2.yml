@@ -1,0 +1,83 @@
+name: Cut and review Bridge V2
+on:
+  workflow_dispatch:
+    inputs:
+      camera_jobs:
+        description: Completed Java filming run IDs (b1_toll b2_boat b3_sales b4_end), space separated
+        type: string
+        required: true
+      voice_job:
+        description: Hosted Brian narrator run ID
+        type: string
+        default: '52705237377'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUNS: ${{ inputs.camera_jobs }}
+      VOICE_RUN: ${{ inputs.voice_job }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install opencv-python-headless pillow scipy soundfile
+      - name: Collect completed takes
+        run: |
+          [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$VOICE_RUN" -n Brian -D voice
+          for id in $RUNS; do
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh run download "$id" -D "raw/$id"
+          done
+          python3 - <<'PY'
+          import hashlib, json, urllib.request as net, zipfile, io
+          from pathlib import Path
+          dest = Path('sound'); dest.mkdir(exist_ok=True)
+          def fetch(url, expected=''):
+              req = net.Request(url, headers={'User-Agent': 'Minecraft Shorts Studio assets'})
+              with net.urlopen(req, timeout=40) as r: d = r.read()
+              if expected: assert hashlib.sha1(d).hexdigest() == expected
+              return d
+          info = json.loads(fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))
+          build = next(x for x in info['versions'] if x['id'] == '26.3')
+          ver = json.loads(fetch(build['url'], build['sha1']))
+          res = json.loads(fetch(ver['assetIndex']['url'], ver['assetIndex']['sha1']))['objects']
+          with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
+              Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
+              Path('items').mkdir(exist_ok=True)
+              for n in ['diamond', 'oak_planks', 'oak_boat']:
+                  kind = 'block' if n == 'oak_planks' else 'item'
+                  Path('items/' + n + '.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
+          txt = Path('build_audio_b_v2.py').read_text()
+          for k, v in res.items():
+              if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
+              short = k[17:-4]
+              if f'"{short}"' not in txt and f"'{short}'" not in txt: continue
+              f = dest / (short + '.ogg'); f.parent.mkdir(parents=True, exist_ok=True)
+              f.write_bytes(fetch('https://resources.download.minecraft.net/' + v['hash'][:2] + '/' + v['hash'], v['hash']))
+          print('SFX count:', len(list(dest.rglob('*.ogg'))))
+          PY
+      - name: Audio, Edit, and QA
+        run: |
+          python3 build_audio_b_v2.py
+          python3 edit_b_v2.py
+          python3 verify_b_v2.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-b-v2
+          if-no-files-found: error
+          path: result/
+          retention-days: 5
