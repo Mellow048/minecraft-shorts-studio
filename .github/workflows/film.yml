@@ -1,0 +1,59 @@
+name: Film on Java
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stage prefix
+        required: true
+        type: choice
+        options: [tunnel, market, bridge, boat]
+  push:
+    paths: ['plans/*.json','.github/workflows/film.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      ALSOFT_DRIVERS: "null"
+      MESA_GL_VERSION_OVERRIDE: "4.6"
+      MESA_GLSL_VERSION_OVERRIDE: "460"
+      OMP_NUM_THREADS: "2"
+      SCENE_NO_PYENV: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tenaxtime/claude-mc-shorts
+          ref: 9cf43e738b6baf79c48baa686bf78b9cc056a78c
+          path: camera
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth ffmpeg libgl1-mesa-dri libopenal1
+          pip install numpy pillow
+          cd camera/engine
+          chmod +x gradlew
+          python3 tools/scene.py setup
+          ./gradlew --console=plain classes
+      - name: Capture
+        env:
+          SCENE: ${{ inputs.stage || 'tunnel' }}
+        run: |
+          test -e "plans/$SCENE.json"
+          xvfb-run -a -s "-screen 0 1280x1024x24 +extension GLX" python3 camera/engine/tools/scene.py run "plans/$SCENE.json" --out "$PWD/out"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: footage-${{ inputs.stage || 'tunnel' }}
+          path: |
+            out/*/*.mp4
+            out/*/*.json
+            camera/engine/run/scene-engine/game.log
+            camera/engine/run/scene-engine/out/*/*.mp4
+          retention-days: 5

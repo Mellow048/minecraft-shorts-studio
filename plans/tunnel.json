@@ -1,0 +1,706 @@
+{
+ "name": "tunnel",
+ "length": 182,
+ "stage": {
+  "type": "flat"
+ },
+ "player": {
+  "pos": [
+   4,
+   0,
+   3
+  ],
+  "face": [
+   0,
+   0.5,
+   0
+  ]
+ },
+ "setup": [
+  "time set 1500",
+  "weather clear",
+  "gamerule do_weather_cycle false",
+  "gamerule random_tick_speed 0",
+  "fill ~-9 ~-1 ~-5 ~9 ~-1 ~6 stone_bricks",
+  "fill ~-7 ~0 ~-2 ~7 ~4 ~-2 deepslate_bricks",
+  "fill ~-7 ~3 ~-1 ~7 ~3 ~4 oak_planks",
+  "fill ~-7 ~0 ~0 ~-7 ~3 ~3 bricks",
+  "fill ~7 ~0 ~0 ~7 ~3 ~3 bricks",
+  "setblock ~-5 ~-1 ~0 redstone_block",
+  "setblock ~-5 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-4 ~-1 ~0 redstone_block",
+  "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-4 ~1 ~-1 lantern",
+  "setblock ~-3 ~-1 ~0 redstone_block",
+  "setblock ~-3 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-2 ~-1 ~0 redstone_block",
+  "setblock ~-2 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-2 ~1 ~-1 lantern",
+  "setblock ~-1 ~-1 ~0 redstone_block",
+  "setblock ~-1 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~0 ~-1 ~0 redstone_block",
+  "setblock ~0 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~0 ~1 ~-1 lantern",
+  "setblock ~1 ~-1 ~0 redstone_block",
+  "setblock ~1 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~2 ~-1 ~0 redstone_block",
+  "setblock ~2 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~2 ~1 ~-1 lantern",
+  "setblock ~3 ~-1 ~0 redstone_block",
+  "setblock ~3 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~4 ~-1 ~0 redstone_block",
+  "setblock ~4 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~4 ~1 ~-1 lantern",
+  "setblock ~5 ~-1 ~0 redstone_block",
+  "setblock ~5 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-6 ~0 ~0 stone",
+  "setblock ~6 ~0 ~0 stone",
+  "setblock ~4 ~0 ~0 hopper[facing=south]",
+  "setblock ~4 ~0 ~1 chest[facing=south]",
+  "setblock ~4 ~1 ~0 rail[shape=east_west]",
+  "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+ ],
+ "actions": [
+  {
+   "t": 0,
+   "do": "look",
+   "at": [
+    4,
+    0.47,
+    1
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 8,
+   "cmd": [
+    "kill @e[type=hopper_minecart]",
+    "setblock ~-5 ~0 ~0 rail[shape=east_west]",
+    "setblock ~-4 ~0 ~0 rail[shape=east_west]",
+    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+   ]
+  },
+  {
+   "t": 13,
+   "cmd": [
+    "summon item ~-3.05 ~1.45 ~0.5 {Item:{id:\"minecraft:diamond\",count:1},PickupDelay:40s}"
+   ]
+  },
+  {
+   "t": 19,
+   "cmd": [
+    "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]"
+   ]
+  },
+  {
+   "t": 20,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-3.500 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 21,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-3.216 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 22,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.932 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 23,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.648 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 24,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.364 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 25,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.080 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 26,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.796 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 27,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.512 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 28,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.228 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 29,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.944 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 30,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.660 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 31,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.376 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 32,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.092 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 33,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.192 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 34,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.476 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 35,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.760 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 36,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.044 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 37,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.328 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 38,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.612 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 39,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.896 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 40,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.180 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 41,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.464 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 42,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.748 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 43,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~3.032 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 44,
+   "cmd": [
+    "kill @e[tag=collector]",
+    "particle happy_villager ~4.5 ~1 ~1.5 .23 .15 .25 .1 9"
+   ]
+  },
+  {
+   "t": 67,
+   "cmd": [
+    "kill @e[type=hopper_minecart]",
+    "setblock ~-5 ~0 ~0 rail[shape=east_west]",
+    "setblock ~-4 ~0 ~0 rail[shape=east_west]",
+    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+   ]
+  },
+  {
+   "t": 72,
+   "cmd": [
+    "summon item ~-3.05 ~1.45 ~0.5 {Item:{id:\"minecraft:diamond\",count:1},PickupDelay:40s}"
+   ]
+  },
+  {
+   "t": 78,
+   "cmd": [
+    "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]"
+   ]
+  },
+  {
+   "t": 79,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-3.500 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 80,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-3.216 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 81,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.932 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 82,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.648 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 83,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.364 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 84,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.080 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 85,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.796 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 86,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.512 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 87,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.228 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 88,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.944 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 89,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.660 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 90,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.376 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 91,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.092 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 92,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.192 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 93,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.476 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 94,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.760 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 95,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.044 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 96,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.328 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 97,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.612 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 98,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.896 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 99,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.180 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 100,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.464 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 101,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.748 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 102,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~3.032 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 103,
+   "cmd": [
+    "kill @e[tag=collector]",
+    "particle happy_villager ~4.5 ~1 ~1.5 .23 .15 .25 .1 9"
+   ]
+  },
+  {
+   "t": 122,
+   "cmd": [
+    "kill @e[type=hopper_minecart]",
+    "setblock ~-5 ~0 ~0 rail[shape=east_west]",
+    "setblock ~-4 ~0 ~0 rail[shape=east_west]",
+    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+   ]
+  },
+  {
+   "t": 127,
+   "cmd": [
+    "summon item ~-3.05 ~1.45 ~0.5 {Item:{id:\"minecraft:diamond\",count:1},PickupDelay:40s}"
+   ]
+  },
+  {
+   "t": 133,
+   "cmd": [
+    "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]"
+   ]
+  },
+  {
+   "t": 134,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-3.500 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 135,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-3.216 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 136,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.932 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 137,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.648 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 138,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.364 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 139,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-2.080 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 140,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.796 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 141,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.512 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 142,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-1.228 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 143,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.944 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 144,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.660 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 145,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.376 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 146,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~-0.092 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 147,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.192 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 148,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.476 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 149,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~0.760 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 150,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.044 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 151,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.328 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 152,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.612 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 153,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~1.896 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 154,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.180 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 155,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.464 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 156,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~2.748 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 157,
+   "cmd": [
+    "tp @e[tag=collector,limit=1] ~3.032 ~0.1 ~.5 90 0"
+   ]
+  },
+  {
+   "t": 158,
+   "cmd": [
+    "kill @e[tag=collector]",
+    "particle happy_villager ~4.5 ~1 ~1.5 .23 .15 .25 .1 9"
+   ]
+  }
+ ],
+ "people": [],
+ "cameras": [
+  {
+   "name": "wheels",
+   "from": 9,
+   "to": 34,
+   "keys": [
+    {
+     "t": 9,
+     "pos": [
+      -3,
+      1.42,
+      3.36
+     ],
+     "look": [
+      -3,
+      0.52,
+      0
+     ],
+     "fov": 64
+    },
+    {
+     "t": 34,
+     "pos": [
+      -0.1,
+      1.01,
+      3.04
+     ],
+     "look": [
+      -0.35,
+      0.42,
+      0
+     ],
+     "fov": 64
+    }
+   ]
+  },
+  {
+   "name": "route",
+   "from": 76,
+   "to": 105,
+   "keys": [
+    {
+     "t": 76,
+     "pos": [
+      -4,
+      2.13,
+      4.53
+     ],
+     "look": [
+      -3,
+      0.55,
+      0
+     ],
+     "fov": 72
+    },
+    {
+     "t": 105,
+     "pos": [
+      4,
+      1.7,
+      4.28
+     ],
+     "look": [
+      3.16,
+      0.57,
+      0
+     ],
+     "fov": 72
+    }
+   ]
+  },
+  {
+   "name": "receipt",
+   "from": 142,
+   "to": 179,
+   "keys": [
+    {
+     "t": 142,
+     "pos": [
+      2.14,
+      2.2,
+      4.2
+     ],
+     "look": [
+      3.1,
+      0.5,
+      0.82
+     ],
+     "fov": 74
+    },
+    {
+     "t": 179,
+     "pos": [
+      3.82,
+      1.29,
+      3.53
+     ],
+     "look": [
+      4,
+      0.54,
+      1
+     ],
+     "fov": 74
+    }
+   ]
+  }
+ ],
+ "export": {
+  "width": 720,
+  "height": 1280,
+  "fps": 60,
+  "timeOfDay": 1500
+ }
+}
