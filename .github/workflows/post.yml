@@ -5,7 +5,7 @@ on:
       short:
         description: Story
         type: choice
-        options: [a,b]
+        options: [a,b,c]
         required: true
       camera_jobs:
         description: Completed Java filming run IDs, space separated
@@ -43,6 +43,10 @@ jobs:
         run: |
           [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
           gh run download "$VOICE_RUN" -n Brian -D voice
+          if [[ "$STORY" == c ]]; then
+            cp voice/short.mp3 voice/c.mp3
+            cp voice/short.json voice/c.json
+          fi
           for id in $RUNS; do
             [[ "$id" =~ ^[0-9]+$ ]]
             gh run download "$id" -D "raw/$id"

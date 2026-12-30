@@ -38,6 +38,63 @@ b=[
 (36.39,'broke','"How will you get home?"',.15),
 (37.61,'five','',.02),(39.27,'launch','5 PLANKS',0),
 (40.54,'getin','',.27),(41.13,'backseat','FREE RIDE',.15)]
+def game_show(w,n):
+    # Each shot is anchored to the spoken event in its own sentence.
+    words=[v.lower().strip('.,!?') for u,v in w]
+    order=[];p=0
+    def cut(term,take,note='',trim=0):
+        nonlocal p
+        idx=next((j for j in range(p,len(words)) if words[j]==term),None)
+        if idx is None:
+            raise ValueError('Missing spoken cut point '+term+' after '+' '.join(words[max(0,p-4):p]))
+        p=idx+1
+        t=max(0,w[idx][0]-.044)
+        order.append((t if order else 0,take,note,trim))
+    cut("you","buzzer","I CLICKED FIRST")
+    cut("why","bluewins","HE WON?!")
+    cut("diamond","prize")
+    cut("dad","host")
+    cut("first","both","FIRST TO SERVER")
+    cut("recorded","tap","REPLAY",.1)
+    cut("clicked","reach","YOU CLICK",.06)
+    cut("dad","reset")
+    cut("wiring","symmetry","SAME WIRES")
+    cut("another","server","THE OTHER RACE")
+    cut("click","runone")
+    cut("hundred","wire","YOU   100 ms")
+    cut("his","fastwire","HIM   10 ms")
+    cut("fifty","tap","YOU   0 + 100",.3)
+    cut("message","scoreboard","HIM   50 + 10")
+    cut("forty","glow","60 ms < 100 ms")
+    cut("network","glance","NETWORK LAG")
+    cut("turn","smooth")
+    cut("two","reach","200 FPS",.1)
+    cut("smooth","chair")
+    cut("same","lose","SAME WINNER")
+    cut("both","double","BOTH WAIT")
+    cut("sheep","sheep")
+    cut("slow","ticks","SLOW TICKS")
+    cut("server","host","SERVER LAG",.3)
+    cut("computer","runone")
+    cut("dad","fix")
+    cut("click","red")
+    cut("finally","award")
+    cut("brother","angry")
+    cut("carries","carry")
+    cut("ask","ask")
+    cut("says","answer")
+    cut("sitting","closer","")
+    bounds={c['name']:(c['to']-c['from'])/20 for fn in ('quiz','signal','clock','rack') for c in json.loads(Path('plans/'+fn+'.json').read_text())['cameras']}
+    for j in range(len(order)-1,-1,-1):
+        start,src,note,q=order[j]
+        end=order[j+1][0] if j+1<len(order) else n/FPS
+        span=end-start
+        if span>bounds[src]+.12:
+            alt=next(x for x in ['both','reset','wire','prize','symmetry','seat','answer','closer'] if x in bounds and x!=src and bounds[x]>=span*.5)
+            if 'sheep'==src:alt='double'
+            if 'closer'==src:alt='answer'
+            order.insert(j+1,(start+min(span*.58,bounds[src]-.025),alt,'',0))
+    return order
 def fetch(key):
     times=json.loads(Path('voice/'+key+'.json').read_text())
     assert times and len(times)>100
@@ -48,8 +105,8 @@ def locate(n):
     if not paths:raise RuntimeError('Missing clip '+n)
     return str(max(paths,key=lambda p:p.stat().st_size))
 def marks(key):
-    shots=a if key=='a' else b
     w,n=fetch(key)
+    shots={'a':a,'b':b}.get(key) or game_show(w,n)
     for i,(start,src,badge,offset) in enumerate(shots):
         f0=round(start*FPS);f1=round(shots[i+1][0]*FPS) if i+1<len(shots) else n
         yield f0,f1,src,badge,offset
@@ -89,7 +146,7 @@ def paste(frame,a,y):
     dest[:]=dest+(a[:,:,:3][:,:,::-1].astype('f')-dest)*alpha
 def assemble(k):
     groups,n=fetch(k);phrases=tokens(groups);idx=0
-    target='Kevin' if k=='a' else 'Bridge'
+    target={'a':'Kevin','b':'Bridge','c':'Buzzer'}[k]
     Path('result').mkdir(exist_ok=True)
     raw_qa={}
     from datetime import timedelta
@@ -129,6 +186,7 @@ def assemble(k):
                 window(label,paste,im,typ,'Chest',(f-f0)/(f1-f0))
             if k=='a' and 37.41<=t<38.41:badge='BALANCE: 1'
             if k=='b' and 29.81<=t<30.99:badge='5 MORE DIAMONDS'
+            if k=='c' and src=='closer':badge=''
             if badge:
                 accent='#80fff9' if badge in ('Kevin','KEVIN','SOLD','FREE RIDES','FREE RIDE','SAME DIAMOND','BACK TO YOU') else '#ffda44'
                 top=label((badge,),0,7.5,accent)

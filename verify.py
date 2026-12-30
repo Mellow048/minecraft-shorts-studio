@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np,json,sys,subprocess as sp,cv2
 from scipy.signal import correlate
 k=sys.argv[1]
-src='result/'+('Kevin' if k=='a' else 'Bridge')+'.mp4'
+src='result/'+{'a':'Kevin','b':'Bridge','c':'Buzzer'}[k]+'.mp4'
 def samples(p):return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',p,'-vn','-ac','1','-ar','12000','-f','f32le','-']),'<f4')
 v=samples('voice/'+k+'.mp3');out=samples(src)
 sync=[]

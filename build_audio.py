@@ -28,6 +28,10 @@ def mix(k):
   hits=[(.04,'random/pop'),(1.51,'random/orb'),(3.6,'random/anvil_use'),(4.53,'step/wood2'),(7.55,'random/pop'),(8.67,'random/click'),(10.7,'note/bell'),(12.4,'mob/villager/no1'),(14.93,'random/pop'),(15.54,'random/click'),(17.4,'minecart/base'),(18.35,'dig/wood3'),(19.45,'minecart/base'),(22.44,'minecart/base'),(24.19,'random/chestopen'),(26.77,'dig/stone1'),(28.2,'step/stone2'),(30.75,'random/pop'),(31.82,'note/bass'),(33.96,'random/pop'),(35.12,'minecart/base'),(36.11,'random/chestopen'),(37.87,'random/orb'),(40.8,'random/pop'),(42.35,'random/levelup'),(43.58,'random/chestopen'),(45.16,'note/pling')]
  else:
   hits=[(.06,'random/orb'),(1.71,'step/wood1'),(4.33,'random/click'),(5.12,'note/bass'),(7.21,'dig/wood1'),(8.59,'random/pop'),(9.41,'random/splash'),(12.58,'random/orb'),(14,'step/wood2'),(16.45,'mob/villager/no2'),(17.91,'random/orb'),(19.63,'random/pop'),(20.83,'dig/wood1'),(22.44,'step/wood1'),(24.02,'dig/wood4'),(25.33,'random/splash'),(26.24,'random/orb'),(27.83,'dig/wood4'),(28.97,'random/orb'),(31.49,'random/click'),(33.8,'random/levelup'),(34.8,'dig/wood3'),(35.17,'dig/wood2'),(37.85,'step/wood4'),(39.92,'random/splash'),(41.19,'note/bell')]
+ if k=='c':
+  from edit import marks
+  fx={'buzzer':'random/click','bluewins':'note/pling','prize':'random/orb','reset':'step/wood2','tap':'random/click','wire':'step/stone2','fastwire':'step/stone1','glow':'note/pling','sheep':'mob/sheep/say1','red':'random/click','award':'random/levelup','carry':'step/wood1','closer':'random/pop'}
+  hits=[(x/60+.15,fx[cam]) for x,y,cam,*_ in marks('c') if cam in fx and y-x>12]
  for i,(t,s) in enumerate(hits):
   hit(t,s,.126 if 'step' not in s else .074,1.05+(i%3)*.105,1.2 if s.startswith('minecart') else .59)
  amb='liquid/water' if k=='b' else 'ambient/cave/cave1'
