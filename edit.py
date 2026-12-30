@@ -45,7 +45,7 @@ def fetch(key):
 def locate(n):
     paths=list(Path('raw').rglob(n+'.mp4'))
     if not paths:raise RuntimeError('Missing clip '+n)
-    return str(paths[0])
+    return str(max(paths,key=lambda p:p.stat().st_size))
 def marks(key):
     shots=a if key=='a' else b
     w,n=fetch(key)

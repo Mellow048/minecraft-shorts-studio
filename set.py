@@ -15,6 +15,8 @@ def act(t,k,**kw):a.append(dict(t=t,do=k,**kw))
 def ev(t,*cmd):e.append(dict(t=t,cmd=list(cmd)))
 def actor(tag,x,z,yaw=0):people.append(dict(id=tag,at=[x,0,z],yaw=yaw))
 def shot(n,t,d,eye,at,end=None,target=None,f=65):
+ if p['name']!='tunnel':d-=t
+ assert 0<=t<t+d<=p['length'],(n,t,d)
  c.append({'name':n,'from':t,'to':t+d,'keys':[{'t':t,'pos':eye,'look':at,'fov':f},{'t':t+d,'pos':end or eye,'look':target or at,'fov':f}]})
 def town(shore):
  fill(-27,-1,-24,27,-1,25,'grass_block')
