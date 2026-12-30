@@ -6,9 +6,9 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [tunnel, market, bridge, boat]
+        options: [tunnel, market, refund, bridge, boat, village, finish]
   push:
-    paths: ['plans/*.json','.github/workflows/film.yml']
+    paths: ['.github/workflows/film.yml']
 permissions:
   contents: read
 jobs:
@@ -43,14 +43,14 @@ jobs:
           ./gradlew --console=plain classes
       - name: Capture
         env:
-          SCENE: ${{ inputs.stage || 'tunnel' }}
+          SCENE: ${{ inputs.stage || 'market' }}
         run: |
           test -e "plans/$SCENE.json"
           xvfb-run -a -s "-screen 0 1280x1024x24 +extension GLX" python3 camera/engine/tools/scene.py run "plans/$SCENE.json" --out "$PWD/out"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: footage-${{ inputs.stage || 'tunnel' }}
+          name: footage-${{ inputs.stage || 'market' }}
           path: |
             out/*/*.mp4
             out/*/*.json
