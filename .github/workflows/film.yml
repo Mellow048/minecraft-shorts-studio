@@ -6,7 +6,7 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack]
+        options: [tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside]
 permissions:
   contents: read
 jobs:
