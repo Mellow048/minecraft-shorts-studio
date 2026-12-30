@@ -25,7 +25,7 @@ a=[
 (41.71,'win','KEVIN',0),(42.97,'check','',.05),
 (44.19,'mad','EMPTY CHEST',.01),(45.12,'reaction','',.83),(45.93,'mad','<Max> Where are my diamonds?','tail')]
 b=[
-(0,'tax','1 DIAMOND PER TRIP',0),(1.61,'span','',0),(3.48,'toll','',.18),
+(0,'tax','1 DIAMOND PER TRIP',0),(1.61,'span','',.55),(3.48,'toll','',.18),
 (4.93,'double','PAY AGAIN',0),(6.43,'tree','',0),(7.92,'make','CRAFT',.04),
 (9.07,'sail','',.16),(10.25,'dock','',0),(11.94,'seat','FREE RIDES',.09),
 (13.71,'crowd','',.06),(15.51,'alone','0 CUSTOMERS',.01),
@@ -167,11 +167,24 @@ def assemble(k):
         start=max(0,count-(f1-f0)) if offset=='tail' else round(offset*hz)
         start=min(start,max(0,count-(f1-f0)))
         read=-1
+        last_good=None
         for f in range(f0,f1):
             pos=start+round((f-f0)*min(1,(count-1-start)/max(1,f1-f0-1)))
             while read<pos:
                 ok,frame=video.read();assert ok,(src,read,pos)
                 read+=1
+            light=float(frame[::16,::16].mean())
+            if light<18:
+                if last_good is not None:
+                    frame=last_good
+                else:
+                    while light<18 and read+1<count:
+                        ok,frame=video.read()
+                        if not ok:break
+                        read+=1
+                        light=float(frame[::16,::16].mean())
+                    if light<18:raise RuntimeError('Obscured camera '+src)
+            else:last_good=frame
             im=frame.copy()
             assert im.shape==(1280,720,3)
             t=f/FPS
