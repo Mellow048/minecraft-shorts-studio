@@ -4,15 +4,21 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      LIBGL_ALWAYS_SOFTWARE: '1'
-      ALSOFT_DRIVERS: 'null'
-      SDL_VIDEODRIVER: x11
-      MESA_GL_VERSION_OVERRIDE: '4.6'
-      MESA_GLSL_VERSION_OVERRIDE: '460'
-      SCENE_NO_PYENV: '1'
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      LIBGL_DRI3_DISABLE: "1"
+      SDL_VIDEO_DRIVER: x11
+      SDL_VIDEO_X11_FORCE_EGL: "1"
+      SDL_OPENGL_ES_DRIVER: "0"
+      MESA_GL_VERSION_OVERRIDE: "4.6"
+      MESA_GLSL_VERSION_OVERRIDE: "460"
+      ALSOFT_DRIVERS: "null"
+      LP_NUM_THREADS: "3"
+      OMP_NUM_THREADS: "2"
+      SCENE_NO_PYENV: "1"
+      XDG_SESSION_TYPE: x11
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -27,7 +33,7 @@ jobs:
       - name: Prepare dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 mesa-utils ffmpeg
+          sudo apt-get install -y xvfb xauth libegl1 libegl-mesa0 libvulkan1 mesa-vulkan-drivers libglx-mesa0 x11-xserver-utils libgl1-mesa-dri libopenal1 mesa-utils ffmpeg
           pip install pillow numpy
           cd camera/engine
           chmod +x gradlew
@@ -46,7 +52,7 @@ jobs:
           json.dump(p,open('probe.json','w'))
           PY
           export XDG_RUNTIME_DIR="$(mktemp -d)"
-          xvfb-run -a -s '-screen 0 1280x1024x24 +extension GLX' bash -ec 'glxinfo -B; python3 camera/engine/tools/scene.py run probe.json --out "$PWD/out"'
+          xvfb-run -a -s '-screen 0 1280x1024x24 +extension GLX +render -noreset' bash -ec 'glxinfo -B; python3 camera/engine/tools/scene.py run probe.json --out "$PWD/out"'
       - if: always()
         uses: actions/upload-artifact@v4
         with:
