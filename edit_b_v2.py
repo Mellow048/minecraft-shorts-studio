@@ -163,6 +163,9 @@ def main():
     rows = math.ceil(len(SHOTS_B_V2) / cols)
     grid = Image.new("RGB", (cols * 144, rows * 256), (18, 18, 26))
     gdraw = ImageDraw.Draw(grid)
+    sme_groups = [(0, 9, "Bridge-V2-sme-1.jpg"), (9, 17, "Bridge-V2-sme-2.jpg"), (17, len(SHOTS_B_V2), "Bridge-V2-sme-3.jpg")]
+    sme_imgs = {name: Image.new("RGB", (3 * 144, (hi - lo) * 256), (18, 18, 26)) for lo, hi, name in sme_groups}
+    sme_draws = {name: ImageDraw.Draw(img) for name, img in sme_imgs.items()}
     cover_saved = False
     key_stills = {0.0: "st_0_0.jpg", 0.5: "st_0_5.jpg", 1.0: "st_1_0.jpg", 2.0: "st_2_0.jpg",
                   3.0: "st_3_0.jpg", 18.5: "st_sale1.jpg", 33.0: "st_buy.jpg", 41.4: "st_end.jpg"}
@@ -240,13 +243,26 @@ def main():
             sub_arr = render_line(tuple(x[2] for x in ln), ai, 5.5, ink, b_px)
             paste_center(im, sub_arr, 960)
 
-            # Save review grid tile + key stills
-            if f == (f0 + f1) // 2:
+            # Save review grid tile + start/mid/end strip + key stills
+            f_mid = (f0 + f1) // 2
+            f_start = f0 + min(2, max(0, (f1 - f0 - 1) // 4))
+            f_end = max(f0, f1 - 3)
+            if f == f_mid:
                 tile = Image.fromarray(cv2.resize(im, (144, 256))[:, :, ::-1])
                 tx, ty = (j % cols) * 144, (j // cols) * 256
                 grid.paste(tile, (tx, ty))
                 gdraw.rectangle([tx, ty, tx + 144, ty + 18], fill=(0, 0, 0))
                 gdraw.text((tx + 4, ty + 3), f"{j+1:02d} {clip} {t0:.1f}s", fill=(255, 255, 255))
+            for col_i, (tag, target_f) in enumerate((("S", f_start), ("M", f_mid), ("E", f_end))):
+                if f == target_f:
+                    for lo, hi, sname in sme_groups:
+                        if lo <= j < hi:
+                            s_tile = Image.fromarray(cv2.resize(im, (144, 256))[:, :, ::-1])
+                            sx, sy = col_i * 144, (j - lo) * 256
+                            sme_imgs[sname].paste(s_tile, (sx, sy))
+                            sd = sme_draws[sname]
+                            sd.rectangle([sx, sy, sx + 144, sy + 18], fill=(0, 0, 0))
+                            sd.text((sx + 4, sy + 3), f"{j+1:02d}{tag} {clip[:11]}", fill=(255, 255, 255))
             for kt, fn in key_stills.items():
                 if kt not in saved_stills and t >= kt:
                     cv2.imwrite("result/" + fn, im, [cv2.IMWRITE_JPEG_QUALITY, 90])
@@ -259,6 +275,8 @@ def main():
     enc.stdin.close()
     assert enc.wait() == 0
     grid.save("result/Bridge-V2-review.jpg", quality=92)
+    for sname, simg in sme_imgs.items():
+        simg.save("result/" + sname, quality=88)
 
     with open("result/Bridge-V2.srt", "w") as srt:
         def tc(s):
