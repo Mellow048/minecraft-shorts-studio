@@ -1,0 +1,322 @@
+{
+ "name": "rack",
+ "length": 152,
+ "stage": {
+  "type": "flat"
+ },
+ "player": {
+  "pos": [
+   -2,
+   0,
+   5
+  ],
+  "face": [
+   1,
+   1,
+   1
+  ]
+ },
+ "setup": [
+  "time set 1500",
+  "weather clear",
+  "gamerule do_weather_cycle false",
+  "gamerule random_tick_speed 0",
+  "fill ~-8 ~-1 ~-6 ~8 ~-1 ~9 spruce_planks",
+  "fill ~-7 ~0 ~-4 ~7 ~5 ~-4 stone_bricks",
+  "fill ~-6 ~0 ~-3 ~-6 ~4 ~7 oak_planks",
+  "fill ~-7 ~0 ~-2 ~-7 ~3 ~-2 bookshelf",
+  "setblock ~-7 ~4 ~-2 lantern",
+  "fill ~-7 ~0 ~1 ~-7 ~3 ~1 bookshelf",
+  "setblock ~-7 ~4 ~1 lantern",
+  "fill ~-7 ~0 ~4 ~-7 ~3 ~4 bookshelf",
+  "setblock ~-7 ~4 ~4 lantern",
+  "fill ~6 ~0 ~-3 ~6 ~4 ~7 oak_planks",
+  "fill ~5 ~0 ~-2 ~5 ~3 ~-2 bookshelf",
+  "setblock ~5 ~4 ~-2 lantern",
+  "fill ~5 ~0 ~1 ~5 ~3 ~1 bookshelf",
+  "setblock ~5 ~4 ~1 lantern",
+  "fill ~5 ~0 ~4 ~5 ~3 ~4 bookshelf",
+  "setblock ~5 ~4 ~4 lantern",
+  "fill ~-6 ~5 ~-3 ~6 ~5 ~7 dark_oak_planks",
+  "fill ~-3 ~-1 ~1 ~3 ~-1 ~6 red_carpet",
+  "fill ~-3 ~-1 ~1 ~3 ~-1 ~6 red_wool",
+  "fill ~-3 ~0 ~-3 ~-3 ~3 ~-3 polished_deepslate",
+  "setblock ~-3 ~0 ~-2 observer[facing=north]",
+  "setblock ~-3 ~1 ~-2 observer[facing=north]",
+  "setblock ~-3 ~2 ~-2 observer[facing=north]",
+  "setblock ~-3 ~3 ~-2 observer[facing=north]",
+  "setblock ~-3 ~4 ~-3 lantern",
+  "fill ~3 ~0 ~-3 ~3 ~3 ~-3 polished_deepslate",
+  "setblock ~3 ~0 ~-2 observer[facing=north]",
+  "setblock ~3 ~1 ~-2 observer[facing=north]",
+  "setblock ~3 ~2 ~-2 observer[facing=north]",
+  "setblock ~3 ~3 ~-2 observer[facing=north]",
+  "setblock ~3 ~4 ~-3 lantern",
+  "fill ~-1 ~0 ~-2 ~1 ~1 ~-2 light_blue_stained_glass",
+  "fill ~-1 ~2 ~-2 ~1 ~2 ~-2 sea_lantern",
+  "fill ~-1 ~0 ~1 ~1 ~0 ~1 polished_blackstone",
+  "setblock ~0 ~0 ~1 observer[facing=north]",
+  "setblock ~1 ~0 ~1 redstone_lamp",
+  "setblock ~1 ~0 ~0 redstone_block",
+  "setblock ~-1 ~0 ~1 note_block",
+  "item replace entity @e[tag=kid,limit=1] weapon.mainhand with black_concrete",
+  "summon minecart ~.5 ~1.01 ~1.5 {Tags:[\"seat\"]}"
+ ],
+ "actions": [
+  {
+   "t": 0,
+   "do": "look",
+   "at": [
+    0,
+    1.46,
+    5
+   ]
+  },
+  {
+   "t": 7,
+   "do": "look",
+   "at": [
+    0,
+    1.43,
+    3
+   ]
+  },
+  {
+   "t": 32,
+   "do": "look",
+   "at": [
+    0,
+    1.42,
+    2.22
+   ]
+  },
+  {
+   "t": 48,
+   "do": "walk",
+   "to": [
+    -1.36,
+    0,
+    3.32
+   ]
+  },
+  {
+   "t": 63,
+   "do": "look",
+   "at": [
+    0,
+    1.61,
+    2
+   ]
+  },
+  {
+   "t": 101,
+   "do": "look",
+   "at": [
+    0,
+    2.1,
+    1
+   ]
+  },
+  {
+   "t": 113,
+   "do": "swing"
+  },
+  {
+   "t": 126,
+   "do": "sneak",
+   "on": true
+  },
+  {
+   "t": 138,
+   "do": "sneak",
+   "on": false
+  }
+ ],
+ "events": [
+  {
+   "t": 6,
+   "cmd": [
+    "!walkmob tag:kid 0 2.27 .091"
+   ]
+  },
+  {
+   "t": 58,
+   "cmd": [
+    "!face tag:kid -2 3"
+   ]
+  },
+  {
+   "t": 74,
+   "cmd": [
+    "!face tag:kid 0 6",
+    "item replace entity @e[tag=kid,limit=1] weapon.mainhand with air"
+   ]
+  },
+  {
+   "t": 99,
+   "cmd": [
+    "ride @e[tag=kid,limit=1] mount @e[tag=seat,limit=1]"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "kid",
+   "at": [
+    0,
+    0,
+    5.8
+   ],
+   "yaw": 180,
+   "skin": false
+  }
+ ],
+ "cameras": [
+  {
+   "name": "carry",
+   "from": 2,
+   "to": 42,
+   "keys": [
+    {
+     "t": 2,
+     "pos": [
+      0.91,
+      1.84,
+      2.27
+     ],
+     "look": [
+      0,
+      1.08,
+      5.93
+     ],
+     "fov": 67
+    },
+    {
+     "t": 42,
+     "pos": [
+      0.82,
+      1.25,
+      -0.33
+     ],
+     "look": [
+      0,
+      1.01,
+      2.84
+     ],
+     "fov": 67
+    }
+   ]
+  },
+  {
+   "name": "ask",
+   "from": 46,
+   "to": 82,
+   "keys": [
+    {
+     "t": 46,
+     "pos": [
+      -2.55,
+      1.52,
+      6.77
+     ],
+     "look": [
+      -1.73,
+      1.06,
+      4.6
+     ],
+     "fov": 68
+    },
+    {
+     "t": 82,
+     "pos": [
+      -1.47,
+      1.42,
+      6.21
+     ],
+     "look": [
+      -1.39,
+      1.15,
+      3.38
+     ],
+     "fov": 68
+    }
+   ]
+  },
+  {
+   "name": "answer",
+   "from": 65,
+   "to": 102,
+   "keys": [
+    {
+     "t": 65,
+     "pos": [
+      0.11,
+      1.45,
+      5.6
+     ],
+     "look": [
+      0,
+      1.29,
+      2.24
+     ],
+     "fov": 68
+    },
+    {
+     "t": 102,
+     "pos": [
+      0.5,
+      1.44,
+      5.21
+     ],
+     "look": [
+      0,
+      1.31,
+      2.24
+     ],
+     "fov": 68
+    }
+   ]
+  },
+  {
+   "name": "closer",
+   "from": 100,
+   "to": 148,
+   "keys": [
+    {
+     "t": 100,
+     "pos": [
+      0.17,
+      2.45,
+      4.27
+     ],
+     "look": [
+      0,
+      1.9,
+      1
+     ],
+     "fov": 73
+    },
+    {
+     "t": 148,
+     "pos": [
+      0.63,
+      2.54,
+      6.63
+     ],
+     "look": [
+      0,
+      1.18,
+      1
+     ],
+     "fov": 73
+    }
+   ]
+  }
+ ],
+ "export": {
+  "width": 720,
+  "height": 1280,
+  "fps": 60,
+  "timeOfDay": 1500
+ }
+}
