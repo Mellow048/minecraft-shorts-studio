@@ -12,6 +12,7 @@ def window(label,paste,target,kind,words,q):
     def box(x,y,w,h,shade):
         dr.rectangle((x,y,x+w-1,y+h-1),fill=shade)
     def put(img,x,y):
+        if isinstance(img,np.ndarray):img=Image.fromarray(img)
         lay.alpha_composite(img,(x-img.width//2,y-img.height//2))
     def grid(x,y,name,size=70):
         r=size//2

@@ -74,7 +74,7 @@ def label(words,active,px,bright):
             h=g.crop((0,0,r[2],8)).resize((round(r[2]*z),round(z*8)),Image.Resampling.NEAREST)
             coords.append((x,h,i));x+=h.width+round(z)
         x+=round(z*.53)
-    if x>581 and px>3:return label(words,active,px-.5,bright)
+    if x>581 and px>2.5:return label(words,active,px-.5,bright)
     m=Image.new('RGBA',(x+14,round(z*8)+24))
     for x,g,i in coords:m.paste(bright if i==active else 'white',(x+7,7,x+7+g.width,7+g.height),g)
     d=m.getchannel('A').filter(ImageFilter.MaxFilter(9))
