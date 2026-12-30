@@ -27,38 +27,38 @@
   "fill ~-7 ~0 ~0 ~-7 ~3 ~3 bricks",
   "fill ~7 ~0 ~0 ~7 ~3 ~3 bricks",
   "setblock ~-5 ~-1 ~0 redstone_block",
-  "setblock ~-5 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-5 ~0 ~0 rail[shape=east_west]",
   "setblock ~-4 ~-1 ~0 redstone_block",
-  "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-4 ~0 ~0 rail[shape=east_west]",
   "setblock ~-4 ~1 ~-1 lantern",
   "setblock ~-3 ~-1 ~0 redstone_block",
-  "setblock ~-3 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-3 ~0 ~0 rail[shape=east_west]",
   "setblock ~-2 ~-1 ~0 redstone_block",
-  "setblock ~-2 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-2 ~0 ~0 rail[shape=east_west]",
   "setblock ~-2 ~1 ~-1 lantern",
   "setblock ~-1 ~-1 ~0 redstone_block",
-  "setblock ~-1 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~-1 ~0 ~0 rail[shape=east_west]",
   "setblock ~0 ~-1 ~0 redstone_block",
-  "setblock ~0 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~0 ~0 ~0 rail[shape=east_west]",
   "setblock ~0 ~1 ~-1 lantern",
   "setblock ~1 ~-1 ~0 redstone_block",
-  "setblock ~1 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~1 ~0 ~0 rail[shape=east_west]",
   "setblock ~2 ~-1 ~0 redstone_block",
-  "setblock ~2 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~2 ~0 ~0 rail[shape=east_west]",
   "setblock ~2 ~1 ~-1 lantern",
   "setblock ~3 ~-1 ~0 redstone_block",
-  "setblock ~3 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~3 ~0 ~0 rail[shape=east_west]",
   "setblock ~4 ~-1 ~0 redstone_block",
-  "setblock ~4 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~4 ~0 ~0 rail[shape=east_west]",
   "setblock ~4 ~1 ~-1 lantern",
   "setblock ~5 ~-1 ~0 redstone_block",
-  "setblock ~5 ~0 ~0 powered_rail[shape=east_west,powered=true]",
+  "setblock ~5 ~0 ~0 rail[shape=east_west]",
   "setblock ~-6 ~0 ~0 stone",
   "setblock ~6 ~0 ~0 stone",
   "setblock ~4 ~0 ~0 hopper[facing=south]",
   "setblock ~4 ~0 ~1 chest[facing=south]",
   "setblock ~4 ~1 ~0 rail[shape=east_west]",
-  "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+  "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0d,0d,0d]}"
  ],
  "actions": [
   {
@@ -78,7 +78,7 @@
     "kill @e[type=hopper_minecart]",
     "setblock ~-5 ~0 ~0 rail[shape=east_west]",
     "setblock ~-4 ~0 ~0 rail[shape=east_west]",
-    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0d,0d,0d]}"
    ]
   },
   {
@@ -90,7 +90,7 @@
   {
    "t": 19,
    "cmd": [
-    "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]"
+    "setblock ~-4 ~0 ~0 rail[shape=east_west]"
    ]
   },
   {
@@ -250,7 +250,7 @@
     "kill @e[type=hopper_minecart]",
     "setblock ~-5 ~0 ~0 rail[shape=east_west]",
     "setblock ~-4 ~0 ~0 rail[shape=east_west]",
-    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0d,0d,0d]}"
    ]
   },
   {
@@ -262,7 +262,7 @@
   {
    "t": 78,
    "cmd": [
-    "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]"
+    "setblock ~-4 ~0 ~0 rail[shape=east_west]"
    ]
   },
   {
@@ -422,7 +422,7 @@
     "kill @e[type=hopper_minecart]",
     "setblock ~-5 ~0 ~0 rail[shape=east_west]",
     "setblock ~-4 ~0 ~0 rail[shape=east_west]",
-    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0.19d,0d,0d]}"
+    "summon minecraft:hopper_minecart ~-3.5 ~0.12 ~0.5 {Tags:[\"collector\"],Motion:[0d,0d,0d]}"
    ]
   },
   {
@@ -434,7 +434,7 @@
   {
    "t": 133,
    "cmd": [
-    "setblock ~-4 ~0 ~0 powered_rail[shape=east_west,powered=true]"
+    "setblock ~-4 ~0 ~0 rail[shape=east_west]"
    ]
   },
   {
@@ -593,33 +593,89 @@
  "cameras": [
   {
    "name": "wheels",
-   "from": 9,
-   "to": 34,
+   "from": 10,
+   "to": 41,
    "keys": [
     {
-     "t": 9,
+     "t": 10,
      "pos": [
-      -3,
-      1.42,
+      -3.76,
+      1.46,
       3.36
      ],
      "look": [
-      -3,
-      0.52,
+      -3.5,
+      0.51,
       0
      ],
      "fov": 64
     },
     {
-     "t": 34,
+     "t": 19,
      "pos": [
-      -0.1,
-      1.01,
-      3.04
+      -3.76,
+      1.46,
+      3.36
      ],
      "look": [
-      -0.35,
-      0.42,
+      -3.5,
+      0.51,
+      0
+     ],
+     "fov": 64
+    },
+    {
+     "t": 23,
+     "pos": [
+      -3.2,
+      1.46,
+      3.36
+     ],
+     "look": [
+      -2.94,
+      0.51,
+      0
+     ],
+     "fov": 64
+    },
+    {
+     "t": 29,
+     "pos": [
+      -1.5,
+      1.46,
+      3.36
+     ],
+     "look": [
+      -1.24,
+      0.51,
+      0
+     ],
+     "fov": 64
+    },
+    {
+     "t": 36,
+     "pos": [
+      0.49,
+      1.46,
+      3.36
+     ],
+     "look": [
+      0.75,
+      0.51,
+      0
+     ],
+     "fov": 64
+    },
+    {
+     "t": 41,
+     "pos": [
+      1.9000000000000001,
+      1.46,
+      3.36
+     ],
+     "look": [
+      2.16,
+      0.51,
       0
      ],
      "fov": 64
@@ -628,36 +684,64 @@
   },
   {
    "name": "route",
-   "from": 76,
-   "to": 105,
+   "from": 79,
+   "to": 108,
    "keys": [
     {
-     "t": 76,
+     "t": 79,
      "pos": [
-      -4,
-      2.13,
-      4.53
+      -4.29,
+      2.18,
+      4.09
      ],
      "look": [
-      -3,
-      0.55,
+      -3.5,
+      0.48,
       0
      ],
-     "fov": 72
+     "fov": 68
     },
     {
-     "t": 105,
+     "t": 86,
      "pos": [
-      4,
-      1.7,
-      4.28
+      -3.73,
+      2.18,
+      4.09
      ],
      "look": [
-      3.16,
-      0.57,
+      -2.94,
+      0.48,
       0
      ],
-     "fov": 72
+     "fov": 68
+    },
+    {
+     "t": 98,
+     "pos": [
+      -0.33,
+      2.18,
+      4.09
+     ],
+     "look": [
+      0.46,
+      0.48,
+      0
+     ],
+     "fov": 68
+    },
+    {
+     "t": 108,
+     "pos": [
+      2.51,
+      2.18,
+      4.09
+     ],
+     "look": [
+      3.3,
+      0.48,
+      0
+     ],
+     "fov": 68
     }
    ]
   },
