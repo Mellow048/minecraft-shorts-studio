@@ -1,21 +1,8 @@
 name: Shorts
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  voice:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install edge-tts==7.2.7
-      - run: python voice.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Brian
-          path: |
-            ?.mp3
-            ?.json
   java:
     runs-on: ubuntu-latest
     timeout-minutes: 14
