@@ -15,6 +15,10 @@ index=version['assetIndex']
 resources=json.loads(fetch(index['url'],index['sha1']))['objects']
 with zipfile.ZipFile(io.BytesIO(fetch(client['url'],client['sha1']))) as z:
     Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
+    Path('items').mkdir(exist_ok=True)
+    for n in ['diamond','oak_planks','oak_boat']:
+        kind='block' if n=='oak_planks' else 'item'
+        Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
 for key,v in resources.items():
     if not key.startswith('minecraft/sounds/') or not key.endswith('.ogg'):continue
     short=key[17:-4]

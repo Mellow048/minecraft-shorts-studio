@@ -1,3 +1,4 @@
+from overlays import window
 import cv2,sys,os,json,subprocess as sp,math,glob,io,zipfile,html
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from pathlib import Path
@@ -108,6 +109,15 @@ def assemble(k):
             im=frame.copy()
             assert im.shape==(1280,720,3)
             t=f/FPS
+            typ=None
+            if k=='a' and 3.48<=t<4.39:typ='named'
+            if k=='a' and 43.34<=t<44.19:typ='empty'
+            if k=='a' and 42.16<=t<43.07:typ='bag'
+            if k=='b' and 7.92<=t<9.07:typ='craft'
+            if k=='b' and 37.61<=t<39.27:typ='plank'
+            if k=='b' and 39.27<=t<40.54:typ='craft'
+            if typ:
+                window(label,paste,im,typ,'Chest',(f-f0)/(f1-f0))
             if badge:
                 accent='#80fff9' if badge in ('Kevin','KEVIN','SOLD','FREE RIDES','FREE RIDE','SAME DIAMOND','BACK TO YOU') else '#ffda44'
                 top=label((badge,),0,7.5,accent)
