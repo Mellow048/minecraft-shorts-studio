@@ -1,0 +1,656 @@
+{
+ "name": "bridge",
+ "length": 189,
+ "stage": {
+  "type": "flat"
+ },
+ "player": {
+  "pos": [
+   0,
+   0,
+   6.2
+  ],
+  "face": [
+   0,
+   1,
+   0
+  ]
+ },
+ "setup": [
+  "time set 1500",
+  "weather clear",
+  "gamerule do_weather_cycle false",
+  "gamerule random_tick_speed 0",
+  "fill ~-27 ~-1 ~-24 ~27 ~-1 ~25 grass_block",
+  "fill ~-18 ~-1 ~7 ~18 ~-1 ~8 dirt_path",
+  "fill ~-2 ~-1 ~-22 ~2 ~-1 ~19 cobblestone",
+  "fill ~-3 ~0 ~-16 ~3 ~4 ~-12 oak_planks",
+  "fill ~-3 ~0 ~-16 ~-3 ~4 ~-16 spruce_log",
+  "fill ~-3 ~0 ~-12 ~-3 ~4 ~-12 spruce_log",
+  "fill ~3 ~0 ~-16 ~3 ~4 ~-16 spruce_log",
+  "fill ~3 ~0 ~-12 ~3 ~4 ~-12 spruce_log",
+  "fill ~-2 ~1 ~-16 ~-1 ~2 ~-16 glass",
+  "fill ~1 ~1 ~-16 ~2 ~2 ~-16 glass",
+  "setblock ~0 ~0 ~-16 oak_door[half=lower]",
+  "setblock ~0 ~1 ~-16 oak_door[half=upper]",
+  "setblock ~0 ~3 ~-16 glowstone",
+  "fill ~-2 ~1 ~-12 ~-1 ~2 ~-12 glass",
+  "fill ~1 ~1 ~-12 ~2 ~2 ~-12 glass",
+  "setblock ~0 ~0 ~-12 oak_door[half=lower]",
+  "setblock ~0 ~1 ~-12 oak_door[half=upper]",
+  "setblock ~0 ~3 ~-12 glowstone",
+  "fill ~-4 ~4 ~-17 ~4 ~4 ~-11 dark_oak_planks",
+  "fill ~-3 ~5 ~-17 ~3 ~5 ~-11 dark_oak_planks",
+  "fill ~-2 ~6 ~-17 ~2 ~6 ~-11 dark_oak_planks",
+  "fill ~-1 ~7 ~-17 ~1 ~7 ~-11 dark_oak_planks",
+  "fill ~2 ~4 ~-14 ~2 ~8 ~-14 bricks",
+  "setblock ~2 ~9 ~-14 campfire",
+  "fill ~-11 ~0 ~-14 ~-5 ~4 ~-10 spruce_planks",
+  "fill ~-11 ~0 ~-14 ~-11 ~4 ~-14 spruce_log",
+  "fill ~-11 ~0 ~-10 ~-11 ~4 ~-10 spruce_log",
+  "fill ~-5 ~0 ~-14 ~-5 ~4 ~-14 spruce_log",
+  "fill ~-5 ~0 ~-10 ~-5 ~4 ~-10 spruce_log",
+  "fill ~-10 ~1 ~-14 ~-9 ~2 ~-14 glass",
+  "fill ~-7 ~1 ~-14 ~-6 ~2 ~-14 glass",
+  "setblock ~-8 ~0 ~-14 oak_door[half=lower]",
+  "setblock ~-8 ~1 ~-14 oak_door[half=upper]",
+  "setblock ~-8 ~3 ~-14 glowstone",
+  "fill ~-10 ~1 ~-10 ~-9 ~2 ~-10 glass",
+  "fill ~-7 ~1 ~-10 ~-6 ~2 ~-10 glass",
+  "setblock ~-8 ~0 ~-10 oak_door[half=lower]",
+  "setblock ~-8 ~1 ~-10 oak_door[half=upper]",
+  "setblock ~-8 ~3 ~-10 glowstone",
+  "fill ~-12 ~4 ~-15 ~-4 ~4 ~-9 bricks",
+  "fill ~-11 ~5 ~-15 ~-5 ~5 ~-9 bricks",
+  "fill ~-10 ~6 ~-15 ~-6 ~6 ~-9 bricks",
+  "fill ~-9 ~7 ~-15 ~-7 ~7 ~-9 bricks",
+  "fill ~-6 ~4 ~-12 ~-6 ~8 ~-12 bricks",
+  "setblock ~-6 ~9 ~-12 campfire",
+  "fill ~5 ~0 ~-14 ~11 ~4 ~-10 birch_planks",
+  "fill ~5 ~0 ~-14 ~5 ~4 ~-14 spruce_log",
+  "fill ~5 ~0 ~-10 ~5 ~4 ~-10 spruce_log",
+  "fill ~11 ~0 ~-14 ~11 ~4 ~-14 spruce_log",
+  "fill ~11 ~0 ~-10 ~11 ~4 ~-10 spruce_log",
+  "fill ~6 ~1 ~-14 ~7 ~2 ~-14 glass",
+  "fill ~9 ~1 ~-14 ~10 ~2 ~-14 glass",
+  "setblock ~8 ~0 ~-14 oak_door[half=lower]",
+  "setblock ~8 ~1 ~-14 oak_door[half=upper]",
+  "setblock ~8 ~3 ~-14 glowstone",
+  "fill ~6 ~1 ~-10 ~7 ~2 ~-10 glass",
+  "fill ~9 ~1 ~-10 ~10 ~2 ~-10 glass",
+  "setblock ~8 ~0 ~-10 oak_door[half=lower]",
+  "setblock ~8 ~1 ~-10 oak_door[half=upper]",
+  "setblock ~8 ~3 ~-10 glowstone",
+  "fill ~4 ~4 ~-15 ~12 ~4 ~-9 deepslate_tiles",
+  "fill ~5 ~5 ~-15 ~11 ~5 ~-9 deepslate_tiles",
+  "fill ~6 ~6 ~-15 ~10 ~6 ~-9 deepslate_tiles",
+  "fill ~7 ~7 ~-15 ~9 ~7 ~-9 deepslate_tiles",
+  "fill ~10 ~4 ~-12 ~10 ~8 ~-12 bricks",
+  "setblock ~10 ~9 ~-12 campfire",
+  "fill ~-14 ~0 ~7 ~-8 ~4 ~11 oak_planks",
+  "fill ~-14 ~0 ~7 ~-14 ~4 ~7 spruce_log",
+  "fill ~-14 ~0 ~11 ~-14 ~4 ~11 spruce_log",
+  "fill ~-8 ~0 ~7 ~-8 ~4 ~7 spruce_log",
+  "fill ~-8 ~0 ~11 ~-8 ~4 ~11 spruce_log",
+  "fill ~-13 ~1 ~7 ~-12 ~2 ~7 glass",
+  "fill ~-10 ~1 ~7 ~-9 ~2 ~7 glass",
+  "setblock ~-11 ~0 ~7 oak_door[half=lower]",
+  "setblock ~-11 ~1 ~7 oak_door[half=upper]",
+  "setblock ~-11 ~3 ~7 glowstone",
+  "fill ~-13 ~1 ~11 ~-12 ~2 ~11 glass",
+  "fill ~-10 ~1 ~11 ~-9 ~2 ~11 glass",
+  "setblock ~-11 ~0 ~11 oak_door[half=lower]",
+  "setblock ~-11 ~1 ~11 oak_door[half=upper]",
+  "setblock ~-11 ~3 ~11 glowstone",
+  "fill ~-15 ~4 ~6 ~-7 ~4 ~12 dark_oak_planks",
+  "fill ~-14 ~5 ~6 ~-8 ~5 ~12 dark_oak_planks",
+  "fill ~-13 ~6 ~6 ~-9 ~6 ~12 dark_oak_planks",
+  "fill ~-12 ~7 ~6 ~-10 ~7 ~12 dark_oak_planks",
+  "fill ~-9 ~4 ~9 ~-9 ~8 ~9 bricks",
+  "setblock ~-9 ~9 ~9 campfire",
+  "fill ~7 ~0 ~7 ~13 ~4 ~11 spruce_planks",
+  "fill ~7 ~0 ~7 ~7 ~4 ~7 spruce_log",
+  "fill ~7 ~0 ~11 ~7 ~4 ~11 spruce_log",
+  "fill ~13 ~0 ~7 ~13 ~4 ~7 spruce_log",
+  "fill ~13 ~0 ~11 ~13 ~4 ~11 spruce_log",
+  "fill ~8 ~1 ~7 ~9 ~2 ~7 glass",
+  "fill ~11 ~1 ~7 ~12 ~2 ~7 glass",
+  "setblock ~10 ~0 ~7 oak_door[half=lower]",
+  "setblock ~10 ~1 ~7 oak_door[half=upper]",
+  "setblock ~10 ~3 ~7 glowstone",
+  "fill ~8 ~1 ~11 ~9 ~2 ~11 glass",
+  "fill ~11 ~1 ~11 ~12 ~2 ~11 glass",
+  "setblock ~10 ~0 ~11 oak_door[half=lower]",
+  "setblock ~10 ~1 ~11 oak_door[half=upper]",
+  "setblock ~10 ~3 ~11 glowstone",
+  "fill ~6 ~4 ~6 ~14 ~4 ~12 bricks",
+  "fill ~7 ~5 ~6 ~13 ~5 ~12 bricks",
+  "fill ~8 ~6 ~6 ~12 ~6 ~12 bricks",
+  "fill ~9 ~7 ~6 ~11 ~7 ~12 bricks",
+  "fill ~12 ~4 ~9 ~12 ~8 ~9 bricks",
+  "setblock ~12 ~9 ~9 campfire",
+  "fill ~-2 ~0 ~13 ~4 ~4 ~17 birch_planks",
+  "fill ~-2 ~0 ~13 ~-2 ~4 ~13 spruce_log",
+  "fill ~-2 ~0 ~17 ~-2 ~4 ~17 spruce_log",
+  "fill ~4 ~0 ~13 ~4 ~4 ~13 spruce_log",
+  "fill ~4 ~0 ~17 ~4 ~4 ~17 spruce_log",
+  "fill ~-1 ~1 ~13 ~0 ~2 ~13 glass",
+  "fill ~2 ~1 ~13 ~3 ~2 ~13 glass",
+  "setblock ~1 ~0 ~13 oak_door[half=lower]",
+  "setblock ~1 ~1 ~13 oak_door[half=upper]",
+  "setblock ~1 ~3 ~13 glowstone",
+  "fill ~-1 ~1 ~17 ~0 ~2 ~17 glass",
+  "fill ~2 ~1 ~17 ~3 ~2 ~17 glass",
+  "setblock ~1 ~0 ~17 oak_door[half=lower]",
+  "setblock ~1 ~1 ~17 oak_door[half=upper]",
+  "setblock ~1 ~3 ~17 glowstone",
+  "fill ~-3 ~4 ~12 ~5 ~4 ~18 deepslate_tiles",
+  "fill ~-2 ~5 ~12 ~4 ~5 ~18 deepslate_tiles",
+  "fill ~-1 ~6 ~12 ~3 ~6 ~18 deepslate_tiles",
+  "fill ~0 ~7 ~12 ~2 ~7 ~18 deepslate_tiles",
+  "fill ~3 ~4 ~15 ~3 ~8 ~15 bricks",
+  "setblock ~3 ~9 ~15 campfire",
+  "fill ~-11 ~0 ~16 ~-5 ~4 ~20 oak_planks",
+  "fill ~-11 ~0 ~16 ~-11 ~4 ~16 spruce_log",
+  "fill ~-11 ~0 ~20 ~-11 ~4 ~20 spruce_log",
+  "fill ~-5 ~0 ~16 ~-5 ~4 ~16 spruce_log",
+  "fill ~-5 ~0 ~20 ~-5 ~4 ~20 spruce_log",
+  "fill ~-10 ~1 ~16 ~-9 ~2 ~16 glass",
+  "fill ~-7 ~1 ~16 ~-6 ~2 ~16 glass",
+  "setblock ~-8 ~0 ~16 oak_door[half=lower]",
+  "setblock ~-8 ~1 ~16 oak_door[half=upper]",
+  "setblock ~-8 ~3 ~16 glowstone",
+  "fill ~-10 ~1 ~20 ~-9 ~2 ~20 glass",
+  "fill ~-7 ~1 ~20 ~-6 ~2 ~20 glass",
+  "setblock ~-8 ~0 ~20 oak_door[half=lower]",
+  "setblock ~-8 ~1 ~20 oak_door[half=upper]",
+  "setblock ~-8 ~3 ~20 glowstone",
+  "fill ~-12 ~4 ~15 ~-4 ~4 ~21 dark_oak_planks",
+  "fill ~-11 ~5 ~15 ~-5 ~5 ~21 dark_oak_planks",
+  "fill ~-10 ~6 ~15 ~-6 ~6 ~21 dark_oak_planks",
+  "fill ~-9 ~7 ~15 ~-7 ~7 ~21 dark_oak_planks",
+  "fill ~-6 ~4 ~18 ~-6 ~8 ~18 bricks",
+  "setblock ~-6 ~9 ~18 campfire",
+  "fill ~6 ~0 ~17 ~12 ~4 ~21 spruce_planks",
+  "fill ~6 ~0 ~17 ~6 ~4 ~17 spruce_log",
+  "fill ~6 ~0 ~21 ~6 ~4 ~21 spruce_log",
+  "fill ~12 ~0 ~17 ~12 ~4 ~17 spruce_log",
+  "fill ~12 ~0 ~21 ~12 ~4 ~21 spruce_log",
+  "fill ~7 ~1 ~17 ~8 ~2 ~17 glass",
+  "fill ~10 ~1 ~17 ~11 ~2 ~17 glass",
+  "setblock ~9 ~0 ~17 oak_door[half=lower]",
+  "setblock ~9 ~1 ~17 oak_door[half=upper]",
+  "setblock ~9 ~3 ~17 glowstone",
+  "fill ~7 ~1 ~21 ~8 ~2 ~21 glass",
+  "fill ~10 ~1 ~21 ~11 ~2 ~21 glass",
+  "setblock ~9 ~0 ~21 oak_door[half=lower]",
+  "setblock ~9 ~1 ~21 oak_door[half=upper]",
+  "setblock ~9 ~3 ~21 glowstone",
+  "fill ~5 ~4 ~16 ~13 ~4 ~22 bricks",
+  "fill ~6 ~5 ~16 ~12 ~5 ~22 bricks",
+  "fill ~7 ~6 ~16 ~11 ~6 ~22 bricks",
+  "fill ~8 ~7 ~16 ~10 ~7 ~22 bricks",
+  "fill ~11 ~4 ~19 ~11 ~8 ~19 bricks",
+  "setblock ~11 ~9 ~19 campfire",
+  "fill ~-18 ~0 ~-8 ~-12 ~4 ~-4 birch_planks",
+  "fill ~-18 ~0 ~-8 ~-18 ~4 ~-8 spruce_log",
+  "fill ~-18 ~0 ~-4 ~-18 ~4 ~-4 spruce_log",
+  "fill ~-12 ~0 ~-8 ~-12 ~4 ~-8 spruce_log",
+  "fill ~-12 ~0 ~-4 ~-12 ~4 ~-4 spruce_log",
+  "fill ~-17 ~1 ~-8 ~-16 ~2 ~-8 glass",
+  "fill ~-14 ~1 ~-8 ~-13 ~2 ~-8 glass",
+  "setblock ~-15 ~0 ~-8 oak_door[half=lower]",
+  "setblock ~-15 ~1 ~-8 oak_door[half=upper]",
+  "setblock ~-15 ~3 ~-8 glowstone",
+  "fill ~-17 ~1 ~-4 ~-16 ~2 ~-4 glass",
+  "fill ~-14 ~1 ~-4 ~-13 ~2 ~-4 glass",
+  "setblock ~-15 ~0 ~-4 oak_door[half=lower]",
+  "setblock ~-15 ~1 ~-4 oak_door[half=upper]",
+  "setblock ~-15 ~3 ~-4 glowstone",
+  "fill ~-19 ~4 ~-9 ~-11 ~4 ~-3 deepslate_tiles",
+  "fill ~-18 ~5 ~-9 ~-12 ~5 ~-3 deepslate_tiles",
+  "fill ~-17 ~6 ~-9 ~-13 ~6 ~-3 deepslate_tiles",
+  "fill ~-16 ~7 ~-9 ~-14 ~7 ~-3 deepslate_tiles",
+  "fill ~-13 ~4 ~-6 ~-13 ~8 ~-6 bricks",
+  "setblock ~-13 ~9 ~-6 campfire",
+  "fill ~13 ~0 ~-9 ~19 ~4 ~-5 oak_planks",
+  "fill ~13 ~0 ~-9 ~13 ~4 ~-9 spruce_log",
+  "fill ~13 ~0 ~-5 ~13 ~4 ~-5 spruce_log",
+  "fill ~19 ~0 ~-9 ~19 ~4 ~-9 spruce_log",
+  "fill ~19 ~0 ~-5 ~19 ~4 ~-5 spruce_log",
+  "fill ~14 ~1 ~-9 ~15 ~2 ~-9 glass",
+  "fill ~17 ~1 ~-9 ~18 ~2 ~-9 glass",
+  "setblock ~16 ~0 ~-9 oak_door[half=lower]",
+  "setblock ~16 ~1 ~-9 oak_door[half=upper]",
+  "setblock ~16 ~3 ~-9 glowstone",
+  "fill ~14 ~1 ~-5 ~15 ~2 ~-5 glass",
+  "fill ~17 ~1 ~-5 ~18 ~2 ~-5 glass",
+  "setblock ~16 ~0 ~-5 oak_door[half=lower]",
+  "setblock ~16 ~1 ~-5 oak_door[half=upper]",
+  "setblock ~16 ~3 ~-5 glowstone",
+  "fill ~12 ~4 ~-10 ~20 ~4 ~-4 dark_oak_planks",
+  "fill ~13 ~5 ~-10 ~19 ~5 ~-4 dark_oak_planks",
+  "fill ~14 ~6 ~-10 ~18 ~6 ~-4 dark_oak_planks",
+  "fill ~15 ~7 ~-10 ~17 ~7 ~-4 dark_oak_planks",
+  "fill ~18 ~4 ~-7 ~18 ~8 ~-7 bricks",
+  "setblock ~18 ~9 ~-7 campfire",
+  "fill ~-20 ~0 ~4 ~-14 ~4 ~8 spruce_planks",
+  "fill ~-20 ~0 ~4 ~-20 ~4 ~4 spruce_log",
+  "fill ~-20 ~0 ~8 ~-20 ~4 ~8 spruce_log",
+  "fill ~-14 ~0 ~4 ~-14 ~4 ~4 spruce_log",
+  "fill ~-14 ~0 ~8 ~-14 ~4 ~8 spruce_log",
+  "fill ~-19 ~1 ~4 ~-18 ~2 ~4 glass",
+  "fill ~-16 ~1 ~4 ~-15 ~2 ~4 glass",
+  "setblock ~-17 ~0 ~4 oak_door[half=lower]",
+  "setblock ~-17 ~1 ~4 oak_door[half=upper]",
+  "setblock ~-17 ~3 ~4 glowstone",
+  "fill ~-19 ~1 ~8 ~-18 ~2 ~8 glass",
+  "fill ~-16 ~1 ~8 ~-15 ~2 ~8 glass",
+  "setblock ~-17 ~0 ~8 oak_door[half=lower]",
+  "setblock ~-17 ~1 ~8 oak_door[half=upper]",
+  "setblock ~-17 ~3 ~8 glowstone",
+  "fill ~-21 ~4 ~3 ~-13 ~4 ~9 bricks",
+  "fill ~-20 ~5 ~3 ~-14 ~5 ~9 bricks",
+  "fill ~-19 ~6 ~3 ~-15 ~6 ~9 bricks",
+  "fill ~-18 ~7 ~3 ~-16 ~7 ~9 bricks",
+  "fill ~-15 ~4 ~6 ~-15 ~8 ~6 bricks",
+  "setblock ~-15 ~9 ~6 campfire",
+  "fill ~16 ~0 ~4 ~22 ~4 ~8 birch_planks",
+  "fill ~16 ~0 ~4 ~16 ~4 ~4 spruce_log",
+  "fill ~16 ~0 ~8 ~16 ~4 ~8 spruce_log",
+  "fill ~22 ~0 ~4 ~22 ~4 ~4 spruce_log",
+  "fill ~22 ~0 ~8 ~22 ~4 ~8 spruce_log",
+  "fill ~17 ~1 ~4 ~18 ~2 ~4 glass",
+  "fill ~20 ~1 ~4 ~21 ~2 ~4 glass",
+  "setblock ~19 ~0 ~4 oak_door[half=lower]",
+  "setblock ~19 ~1 ~4 oak_door[half=upper]",
+  "setblock ~19 ~3 ~4 glowstone",
+  "fill ~17 ~1 ~8 ~18 ~2 ~8 glass",
+  "fill ~20 ~1 ~8 ~21 ~2 ~8 glass",
+  "setblock ~19 ~0 ~8 oak_door[half=lower]",
+  "setblock ~19 ~1 ~8 oak_door[half=upper]",
+  "setblock ~19 ~3 ~8 glowstone",
+  "fill ~15 ~4 ~3 ~23 ~4 ~9 deepslate_tiles",
+  "fill ~16 ~5 ~3 ~22 ~5 ~9 deepslate_tiles",
+  "fill ~17 ~6 ~3 ~21 ~6 ~9 deepslate_tiles",
+  "fill ~18 ~7 ~3 ~20 ~7 ~9 deepslate_tiles",
+  "fill ~21 ~4 ~6 ~21 ~8 ~6 bricks",
+  "setblock ~21 ~9 ~6 campfire",
+  "fill ~-12 ~0 ~-8 ~-12 ~5 ~-8 oak_log",
+  "fill ~-14 ~3 ~-10 ~-10 ~5 ~-6 oak_leaves[persistent=true]",
+  "fill ~-13 ~6 ~-9 ~-11 ~6 ~-7 oak_leaves[persistent=true]",
+  "setblock ~-11 ~0 ~-8 poppy",
+  "setblock ~-13 ~0 ~-8 dandelion",
+  "fill ~-12 ~0 ~10 ~-12 ~5 ~10 oak_log",
+  "fill ~-14 ~3 ~8 ~-10 ~5 ~12 oak_leaves[persistent=true]",
+  "fill ~-13 ~6 ~9 ~-11 ~6 ~11 oak_leaves[persistent=true]",
+  "setblock ~-11 ~0 ~10 poppy",
+  "setblock ~-13 ~0 ~10 dandelion",
+  "fill ~-6 ~0 ~-8 ~-6 ~5 ~-8 oak_log",
+  "fill ~-8 ~3 ~-10 ~-4 ~5 ~-6 oak_leaves[persistent=true]",
+  "fill ~-7 ~6 ~-9 ~-5 ~6 ~-7 oak_leaves[persistent=true]",
+  "setblock ~-5 ~0 ~-8 poppy",
+  "setblock ~-7 ~0 ~-8 dandelion",
+  "fill ~-6 ~0 ~10 ~-6 ~5 ~10 oak_log",
+  "fill ~-8 ~3 ~8 ~-4 ~5 ~12 oak_leaves[persistent=true]",
+  "fill ~-7 ~6 ~9 ~-5 ~6 ~11 oak_leaves[persistent=true]",
+  "setblock ~-5 ~0 ~10 poppy",
+  "setblock ~-7 ~0 ~10 dandelion",
+  "fill ~6 ~0 ~-8 ~6 ~5 ~-8 oak_log",
+  "fill ~4 ~3 ~-10 ~8 ~5 ~-6 oak_leaves[persistent=true]",
+  "fill ~5 ~6 ~-9 ~7 ~6 ~-7 oak_leaves[persistent=true]",
+  "setblock ~7 ~0 ~-8 poppy",
+  "setblock ~5 ~0 ~-8 dandelion",
+  "fill ~6 ~0 ~10 ~6 ~5 ~10 oak_log",
+  "fill ~4 ~3 ~8 ~8 ~5 ~12 oak_leaves[persistent=true]",
+  "fill ~5 ~6 ~9 ~7 ~6 ~11 oak_leaves[persistent=true]",
+  "setblock ~7 ~0 ~10 poppy",
+  "setblock ~5 ~0 ~10 dandelion",
+  "fill ~12 ~0 ~-8 ~12 ~5 ~-8 oak_log",
+  "fill ~10 ~3 ~-10 ~14 ~5 ~-6 oak_leaves[persistent=true]",
+  "fill ~11 ~6 ~-9 ~13 ~6 ~-7 oak_leaves[persistent=true]",
+  "setblock ~13 ~0 ~-8 poppy",
+  "setblock ~11 ~0 ~-8 dandelion",
+  "fill ~12 ~0 ~10 ~12 ~5 ~10 oak_log",
+  "fill ~10 ~3 ~8 ~14 ~5 ~12 oak_leaves[persistent=true]",
+  "fill ~11 ~6 ~9 ~13 ~6 ~11 oak_leaves[persistent=true]",
+  "setblock ~13 ~0 ~10 poppy",
+  "setblock ~11 ~0 ~10 dandelion",
+  "fill ~-25 ~-2 ~-4 ~25 ~-1 ~4 water",
+  "setblock ~-9 ~0 ~5 sugar_cane",
+  "setblock ~-9 ~0 ~-5 sugar_cane",
+  "setblock ~-6 ~0 ~5 sugar_cane",
+  "setblock ~-6 ~0 ~-5 sugar_cane",
+  "setblock ~6 ~0 ~5 sugar_cane",
+  "setblock ~6 ~0 ~-5 sugar_cane",
+  "setblock ~9 ~0 ~5 sugar_cane",
+  "setblock ~9 ~0 ~-5 sugar_cane",
+  "setblock ~12 ~0 ~5 sugar_cane",
+  "setblock ~12 ~0 ~-5 sugar_cane",
+  "fill ~2 ~-1 ~4 ~5 ~-1 ~6 oak_planks",
+  "setblock ~5 ~0 ~5 crafting_table",
+  "fill ~-1 ~-1 ~-5 ~1 ~-1 ~5 oak_planks",
+  "fill ~-1 ~0 ~-4 ~-1 ~0 ~4 oak_fence",
+  "fill ~-1 ~0 ~-4 ~-1 ~2 ~-4 stripped_oak_log",
+  "setblock ~-1 ~3 ~-4 lantern",
+  "fill ~-1 ~0 ~4 ~-1 ~2 ~4 stripped_oak_log",
+  "setblock ~-1 ~3 ~4 lantern",
+  "fill ~1 ~0 ~-4 ~1 ~0 ~4 oak_fence",
+  "fill ~1 ~0 ~-4 ~1 ~2 ~-4 stripped_oak_log",
+  "setblock ~1 ~3 ~-4 lantern",
+  "fill ~1 ~0 ~4 ~1 ~2 ~4 stripped_oak_log",
+  "setblock ~1 ~3 ~4 lantern",
+  "setblock ~0 ~0 ~1 oak_fence_gate[facing=south]",
+  "setblock ~2 ~0 ~5 chest[facing=south]",
+  "item replace entity @p weapon.mainhand with diamond"
+ ],
+ "actions": [
+  {
+   "t": 0,
+   "do": "walk",
+   "to": [
+    0,
+    0,
+    2.47
+   ]
+  },
+  {
+   "t": 18,
+   "do": "look",
+   "at": [
+    0,
+    1.57,
+    0
+   ]
+  },
+  {
+   "t": 26,
+   "do": "swing"
+  },
+  {
+   "t": 48,
+   "do": "walk",
+   "to": [
+    0,
+    0,
+    -2
+   ]
+  },
+  {
+   "t": 80,
+   "do": "look",
+   "at": [
+    0,
+    1.52,
+    1
+   ]
+  },
+  {
+   "t": 97,
+   "do": "walk",
+   "to": [
+    0,
+    0,
+    0.27
+   ]
+  },
+  {
+   "t": 114,
+   "do": "look",
+   "at": [
+    0,
+    1.57,
+    1.8
+   ]
+  },
+  {
+   "t": 129,
+   "do": "swing"
+  },
+  {
+   "t": 141,
+   "do": "look",
+   "at": [
+    5,
+    0,
+    -1
+   ]
+  },
+  {
+   "t": 159,
+   "do": "look",
+   "at": [
+    0,
+    1.4,
+    -5
+   ]
+  },
+  {
+   "t": 162,
+   "do": "walk",
+   "to": [
+    0,
+    0,
+    -7
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 28,
+   "cmd": [
+    "item replace entity @p weapon.mainhand with air",
+    "item replace entity @e[tag=owner,limit=1] weapon.mainhand with diamond"
+   ]
+  },
+  {
+   "t": 40,
+   "cmd": [
+    "setblock ~ ~ ~1 oak_fence_gate[open=true,facing=south]",
+    "!walkmob tag:owner 0 -3.67 .12"
+   ]
+  },
+  {
+   "t": 91,
+   "cmd": [
+    "setblock ~ ~ ~1 oak_fence_gate[facing=south]",
+    "!walkmob tag:owner 0 1.72 .11"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "owner",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "skin": false
+  }
+ ],
+ "cameras": [
+  {
+   "name": "toll",
+   "from": 0,
+   "to": 43,
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      2.37,
+      1.89,
+      5.62
+     ],
+     "look": [
+      0,
+      1.22,
+      3.83
+     ],
+     "fov": 84
+    },
+    {
+     "t": 43,
+     "pos": [
+      2.67,
+      1.63,
+      2.14
+     ],
+     "look": [
+      0,
+      1.13,
+      1.38
+     ],
+     "fov": 84
+    }
+   ]
+  },
+  {
+   "name": "tax",
+   "from": 10,
+   "to": 53,
+   "keys": [
+    {
+     "t": 10,
+     "pos": [
+      0.32,
+      1.65,
+      3.2
+     ],
+     "look": [
+      0,
+      1.2,
+      0
+     ],
+     "fov": 67
+    },
+    {
+     "t": 53,
+     "pos": [
+      0.13,
+      1.57,
+      2.56
+     ],
+     "look": [
+      0,
+      1.23,
+      0
+     ],
+     "fov": 67
+    }
+   ]
+  },
+  {
+   "name": "span",
+   "from": 42,
+   "to": 140,
+   "keys": [
+    {
+     "t": 42,
+     "pos": [
+      6.3,
+      6.44,
+      10.17
+     ],
+     "look": [
+      0,
+      0.14,
+      1
+     ],
+     "fov": 72
+    },
+    {
+     "t": 140,
+     "pos": [
+      4,
+      4.58,
+      6
+     ],
+     "look": [
+      0,
+      0.31,
+      -0.5
+     ],
+     "fov": 72
+    }
+   ]
+  },
+  {
+   "name": "double",
+   "from": 100,
+   "to": 244,
+   "keys": [
+    {
+     "t": 100,
+     "pos": [
+      -3.63,
+      1.77,
+      0.74
+     ],
+     "look": [
+      0,
+      1,
+      1
+     ],
+     "fov": 69
+    },
+    {
+     "t": 244,
+     "pos": [
+      -3.57,
+      1.24,
+      1.13
+     ],
+     "look": [
+      0,
+      1,
+      1
+     ],
+     "fov": 69
+    }
+   ]
+  },
+  {
+   "name": "leave",
+   "from": 145,
+   "to": 329,
+   "keys": [
+    {
+     "t": 145,
+     "pos": [
+      2.6,
+      2.17,
+      2.04
+     ],
+     "look": [
+      0,
+      1,
+      0.15
+     ],
+     "fov": 74
+    },
+    {
+     "t": 329,
+     "pos": [
+      2.19,
+      1.53,
+      -3.46
+     ],
+     "look": [
+      0,
+      1,
+      -4.7
+     ],
+     "fov": 74
+    }
+   ]
+  }
+ ],
+ "export": {
+  "width": 720,
+  "height": 1280,
+  "fps": 60,
+  "timeOfDay": 1500
+ }
+}
