@@ -79,8 +79,8 @@ b=[
 (36.39, 'broke', '"How will you get home?"', 0.15),
 (37.61, 'five', '', 0.02),
 (39.27, 'launch', '5 PLANKS', 0),
-(40.54, 'passengers', '', 0),
-(41.21, 'paid', 'FREE RIDE', 0.03),
+(40.54, 'passengers', '', .12),
+(41.28, 'passengers', 'FREE RIDE', 'tail'),
 ]
 def game_show(w,n):
     # Each shot is anchored to the spoken event in its own sentence.
@@ -95,10 +95,10 @@ def game_show(w,n):
         t=max(0,w[idx][0]-.044)
         order.append((t if order else 0,take,note,trim))
     cut("you","pressed","I CLICKED FIRST")
-    cut("why","winer","HE WON?!")
+    cut("why","both","HE WON?!")
     cut("diamond","prize")
     cut("dad","judge")
-    cut("first","both","FIRST TO SERVER")
+    cut("first","reset","FIRST TO SERVER")
     cut("recorded","replay","REPLAY",.1)
     cut("clicked","reach","YOU CLICK",.06)
     cut("dad","reset")
@@ -112,10 +112,10 @@ def game_show(w,n):
     cut("forty","glow","60 ms < 100 ms")
     cut("network","glance","NETWORK LAG")
     cut("turn","smooth")
-    cut("two","reach","200 FPS",.1)
-    cut("smooth","chair")
+    cut("two","reach","200 FPS",.13)
+    cut("smooth","chair","",.31)
     cut("same","lose","SAME WINNER")
-    cut("both","double","BOTH WAIT")
+    cut("both","slowgame","BOTH WAIT")
     cut("sheep","goat")
     cut("slow","slowgame","SLOW TICKS")
     cut("server","judge","SERVER LAG",.3)
@@ -124,7 +124,7 @@ def game_show(w,n):
     cut("click","lighton")
     cut("finally","won")
     cut("brother","angry")
-    cut("carries","stairs")
+    cut("carries","answer")
     cut("ask","ask")
     cut("says","answer")
     cut("sitting","reveal","")
