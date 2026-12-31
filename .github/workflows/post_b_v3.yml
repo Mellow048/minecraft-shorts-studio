@@ -17,7 +17,7 @@ permissions:
 jobs:
   encode:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 19
     env:
       GH_TOKEN: ${{ github.token }}
       RUNS: ${{ inputs.camera_jobs }}
@@ -75,7 +75,7 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result/plans
-          cp plans/heist*.json result/plans/
+          cp plans/heist*.json plans/brains*.json result/plans/
           cp fortress.txt result/
           python3 set_tempo.py
           python3 heist_cut.py
@@ -83,14 +83,21 @@ jobs:
           cp voice/b.json result/words.json
           python3 castle_mix.py
           python3 castle_edit.py
+          python3 - <<'PY'
+          import json, subprocess
+          takes = json.load(open('recut_castle.json'))
+          for i in [26,32,37,42,47,52,57,63,69]:
+              t=takes[i][0]
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/SmartMobs.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
+          PY
           python3 castle_qa.py
           ffmpeg -loglevel error -y -i result/SmartMobs.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
           ffmpeg -loglevel error -sseof -5 -y -i result/SmartMobs.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
-          find raw -name 'heist_*.jpg' -exec cp {} result/ \;
+          find raw -name 'brains_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: castle-master
+          name: clever-master
           if-no-files-found: error
           path: result/
           retention-days: 5

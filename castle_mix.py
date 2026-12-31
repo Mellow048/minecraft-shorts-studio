@@ -55,16 +55,23 @@ def main():
     seg = full_bgm[start_idx:]
     if len(seg) < n:
         reps = int(math.ceil(n / len(seg)))
-        seg = np.tile(seg, (reps, 1))
+        # Join on matching 4-bar boundaries using a short equal-power crossfade.
+        jump = round(32*60/142*SR)
+        point=int(51*SR); width=int(1.25*SR)
+        if len(seg)>point+width:
+            theta=np.linspace(0,np.pi/2,width)[:,None]
+            bridge=seg[point:point+width]*np.cos(theta)+seg[point-jump:point-jump+width]*np.sin(theta)
+            seg=np.concatenate((seg[:point],bridge,seg[point-jump+width:])).astype(np.float32)
+        if len(seg)<n:seg=np.tile(seg,(reps,1))
     seg = seg[:n].copy()
     # Normalize music bed by RMS directly to 0.088 (~ -20.4 dBFS -> super audible under Brian!)
     seg *= (0.093 / rms(seg))
     # Gentle musical ducking (never buries it!): 0.85 during speech (~ -21.8 dBFS), 1.45 between/ending (~ -17 dBFS)
     duck = 1.25 - 0.40 * np.clip(venv, 0.0, 1.0)
-    for shot in (6,10,18,30,32,49,50):
+    for shot in [j for j,z in enumerate(edits) if z[1] in ("bash","emptyLot","ironBolt","insideDirt","crack","nope","oops","oneBlock")]:
         lo=int(edits[shot][0]*SR)
         hi=int(edits[shot+1][0]*SR)
-        duck[lo:hi] *= .54 if shot in (30,49) else .79
+        duck[lo:hi] *= .54 if edits[shot][1] in ("ironBolt","oneBlock","nope") else .79
     c = int(tail*SR)
     duck[c:] = 1.28
     fi = min(n, int(0.25 * SR))
@@ -135,25 +142,67 @@ def main():
     cue(19,.43,'dig/wood1',.5);cue(19,.73,'dig/stone1',.46)
     cue(22,.18,'random/click',.31,.7);cue(22,.63,'mob/villager/yes1',.24)
     cue(23,.27,'mob/endermen/idle1',.41,1,1.4)
-    for i,f in [(24,.54),(28,.27),(32,.25),(32,.59),(32,.86),(33,.17),(33,.48),(34,.35),(34,.8),(35,.25),(35,.8),(36,.16),(36,.68),(37,.29),(37,.87)]:
-        cue(i,f,'dig/stone4',.49,.91+.23*f)
-    for i,f in [(25,.87),(27,.25),(28,.8),(31,.29),(31,.54),(31,.85),(32,.64),(33,.8),(34,.41),(35,.24),(35,.74),(36,.41),(36,.82),(37,.69),(42,.66)]:
-        cue(i,f,'mob/endermen/portal',.34,.85+.38*f)
-    cue(26,.57,'dig/stone2',.54);cue(29,.26,'random/pop',.26)
-    cue(30,.18,'ambient/cave/cave1',.18,1.17,1.35)
-    cue(38,.3,'step/grass2',.32);cue(40,.19,'step/grass3',.38)
-    cue(42,.41,'dig/stone1',.51)
-    cue(43,.13,'random/levelup',.46,1,1.45)
-    cue(44,.17,'mob/villager/idle2',.39)
-    cue(45,.36,'random/orb',.46)
-    cue(46,.29,'random/pop',.38)
-    cue(47,.1,'mob/villager/yes1',.37)
-    cue(48,.54,'step/grass1',.21)
-    cue(49,.46,'dig/stone3',.5)
-    cue(50,.08,'random/pop',.49)
-    cue(51,.02,'mob/villager/no2',.39)
-    cue(51,.47,'random/orb',.38,1.22)
-    cue(51,.67,'mob/endermen/idle1',.28,1.32)
+    cue(24,.57,'dig/stone4',.52)
+    cue(25,.86,'mob/endermen/portal',.42,.95)
+    # Each take is tied to the spoken phrase by its own simulation range.
+    by={k:i for i,(_,k,*_) in enumerate(edits)}
+    def sound(n,f,key,gain=.41,speed=1,secs=.91):
+        cue(by[n],f,key,gain,speed,secs)
+    for name in ('placeBoat','leapOut','bowDraw','incoming','boltRun','revealGun','night','lid','rush','hole','castRod','swimOff','guardCat','greenLight','lonelyStone','follow','reveal','bidder','oneBlock'):
+        sound(name,.04,'entity/player/attack/sweep1',.165,1.14)
+    sound('placeBoat',.37,'dig/wood2',.42)
+    sound('sitting',.28,'mob/villager/idle2',.4)
+    sound('leapOut',.25,'step/wood2',.47)
+    sound('leapOut',.82,'step/grass2',.36)
+    sound('bowDraw',.34,'random/click',.39)
+    sound('incoming',.34,'random/bow',.62)
+    sound('incoming',.68,'random/bowhit1',.44)
+    for segment in ['boltRun','findHelp','follow','tracks','delivery','road']:
+        for i in range(5):sound(segment,.02+i*.19,['step/grass2','step/grass1'][i%2],.31,.94+(i%3)*.08)
+    sound('revealGun',.32,'mob/irongolem/walk2',.4)
+    sound('revealGun',.52,'item/crossbow/loading_end',.55)
+    sound('ironBolt',.51,'item/crossbow/shoot1',.53)
+    sound('ironBolt',.72,'damage/hit2',.46)
+    sound('night',.19,'ambient/cave/cave1',.158,.9,1.76)
+    for i,f in enumerate([.12,.37,.62,.87]):
+        sound('mine',f,['dig/grass1','dig/grass2','dig/grass3','dig/grass4'][i],.58,.88+i*.08)
+    sound('lid',.49,'dig/grass1',.51)
+    for n in ('insideDirt','digging'):
+        for f in (.11,.52,.85):sound(n,f,'dig/grass3',.37,.71)
+    sound('crack',.41,'dig/grass4',.63)
+    sound('crack',.61,'mob/zombie/say2',.39,1.1)
+    for segname in ('rush','pile','hole'):
+        sound(segname,.1,'mob/zombie/say1',.33,.83+by[segname]%4*.11)
+        sound(segname,.49,'mob/zombie/say3',.31,1.24)
+        sound(segname,.75,'step/grass1',.37)
+    for t in [.13,.45,.72]:
+        sound('hole',t,'random/eat1',.54,1.15)
+        sound('hole',t+.04,'damage/hit1',.33)
+    sound('castRod',.02,'random/levelup',.29,1.09)
+    sound('castRod',.43,'random/bow',.29,1.32)
+    sound('bobber',.34,'random/splash',.39)
+    for c in ('bobber','sniff','noSide','nope','swimOff'):
+        sound(c,.02,'liquid/water',.11,1.04)
+    sound('nope',.26,'mob/villager/no2',.48,1.41)
+    sound('nope',.7,'random/pop',.31,.8)
+    sound('swimOff',.1,'random/splash',.4,1.24)
+    sound('swimOff',.31,'random/bow',.28,.67)
+    sound('guardCat',.18,'mob/cat/meow1',.46)
+    sound('scared',.24,'step/grass3',.38)
+    sound('fishArc',.29,'random/pop',.51)
+    sound('dinner',.39,'random/eat2',.49)
+    sound('dinner',.72,'mob/cat/purr1',.33)
+    sound('greenLight',.49,'random/fuse',.45)
+    sound('oops',.51,'random/explode1',.51)
+    sound('lonelyStone',.43,'mob/endermen/idle1',.4)
+    sound('finalPick',.65,'dig/stone4',.51)
+    sound('haul',.23,'mob/endermen/portal',.33)
+    for c in ('collapse','spire'):
+        for j in range(6):
+            sound(c,j/6,'dig/stone3',.4,1.1+j*.09)
+            if j%2==0:sound(c,j/6,'mob/endermen/portal',.24,1.12)
+    for angle,key,frac in [('lastBrick','dig/stone1',.5),('reveal','random/levelup',.11),('bidder','mob/villager/idle2',.13),('offer','random/orb',.44),('cash','random/pop',.21),('dream','mob/villager/yes1',.23),('tour','step/grass1',.53),('oneBlock','dig/stone3',.52),('mad','random/pop',.06),('landlord','mob/villager/no2',.02),('landlord','random/orb',.5),('landlord','mob/endermen/idle1',.69)]:
+        sound(angle,frac,key,.395)
     subs={}
     for t,key,gain,rate,duration in sorted(events):
         if find(key) is None:

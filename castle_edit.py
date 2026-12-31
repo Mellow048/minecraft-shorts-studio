@@ -228,15 +228,22 @@ def main():
                 zoom=1+.09*phase
                 w,h=int(360/zoom),int(640/zoom)
                 im=cv2.resize(im[640-h:640+h,360-w:360+w],(720,1280))
-            if not cover_saved and clip=="backup" and phase>=.88:
+            if not cover_saved and clip=="revealGun" and phase>=.61:
                 poster=im.copy()
                 cv2.imwrite("result/SmartMobs-clean.jpg",cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
-                sign(poster,"THEY STOLE IT!",180)
+                sign(poster,"HE HAS WHAT?!",180)
                 cv2.imwrite("result/SmartMobs-cover.jpg",cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
             if j<=1: sign(im,"SMARTER MOBS?",158)
             elif badge:sign(im,badge,168)
             if clip in ("mad","landlord"):price(im)
+            if clip=="hole":
+                alpha=.19+.115*math.sin(11*phase)
+                im[:]=cv2.addWeighted(im,1-alpha,np.full_like(im,(0,0,212)),alpha,0)
+            if clip=="nope" and phase>.38:
+                sign(im,"NOPE.",174)
+            if clip=="ironBolt" and phase>.36:
+                sign(im,"RUN!",174)
             if clip=="stack":
                 count=int(pos>=30)+int(pos>=75)+int(pos>=120)
                 if count:text_at(im,str(count)+" / 3",360,181,6.6,GOLD)
@@ -252,8 +259,8 @@ def main():
                 b_px = round(14 * math.sin(min(1.0, dt / 0.16) * math.pi))
                 hot = ln[ai][2].lower().strip(".,!?")
                 ink = (
-                    "#68ffff" if hot in ("smarter","castle","stairs","emerald","villagers","button","stone","friends")
-                    else "#ff6565" if hot in ("gone","steals","enderman","mistake","block","shut","disappears")
+                    "#68ffff" if hot in ("smarter","castle","stairs","emerald","villagers","button","stone","friends","bow","crossbow","cod","fish","cat")
+                    else "#ff6565" if hot in ("gone","steals","enderman","mistake","block","shut","disappears","zombie","digging","creepers","hole")
                     else "#ffe455"
                 )
                 paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 947)
