@@ -148,7 +148,7 @@ def main():
     ws, n_frames = fetch_words()
     # Keep spoken phrases together and restore punctuation lost in word-boundary events.
     import re
-    script=Path("double.txt").read_text().split()
+    script=Path("alibi.txt").read_text().split()
     if len(script)==len(ws):
         ws=[(tim,dur,w) for (tim,dur,_),w in zip(ws,script)]
     phrases = chunk_words(ws)
@@ -221,13 +221,20 @@ def main():
             tick=cams[clip]["from"]+pos/hz*20
             if clip in ("fuse","plate","underside","strip","claimed","spray","crater","find","burst","aloneTab","secure","vanishing","water","scatter","bang","fallFace"):
                 im=cv2.LUT(im,np.minimum(255,9+246*(np.arange(256)/255.)**.68).astype(np.uint8))
+            # A small push frames the proof item at the counter.
+            if clip=="board":
+                z=1.18+.24*phase
+                x,y=360,round(570+42*phase)
+                ww,hh=round(360/z),round(640/z)
+                y=max(hh,min(1280-hh,y))
+                im=cv2.resize(im[y-hh:y+hh,x-ww:x+ww],(720,1280),interpolation=cv2.INTER_LINEAR)
             if not cover_saved and clip=="blastOff" and phase>=.69:
                 poster=im.copy()
                 cv2.imwrite("result/DayZero-clean.jpg",cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 sign(poster,"I FAKED IT",172)
                 cv2.imwrite("result/DayZero-cover.jpg",cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
-            if j<3:sign(im,"FAKE A DEATH?",160)
+            if j==1:sign(im,"BOUNTY",174)
             elif badge:sign(im,badge,170)
             motion(im,clip,tick,phase,real,text_at,icon,sign)
             # Word-highlighted bouncing captions during Brian's speech; comment hook on payoff tail!
@@ -247,7 +254,7 @@ def main():
                 paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 947)
             else:
                 # Warm ending payoff card -> drives comments!
-                paste_center(im, render_line(("DEATH VERIFIED",), 0, 4.6, "#72ff80", 0), 960)
+                paste_center(im, render_line(("I FOOLED HIM",), 0, 4.6, "#72ff80", 0), 960)
 
             # Review grid + start/mid/end strips + key stills
             f_mid = (f0 + f1) // 2

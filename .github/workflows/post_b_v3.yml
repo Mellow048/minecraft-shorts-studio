@@ -73,7 +73,7 @@ jobs:
         run: |
           mkdir -p result/plans
           cp plans/echo*.json result/plans/
-          cp double.txt result/
+          cp alibi.txt result/
           python3 echo_tempo.py
           python3 echo_cut.py
           cp echo_edl.json result/
@@ -83,7 +83,7 @@ jobs:
           python3 - <<'PY'
           import json, subprocess
           takes = json.load(open('echo_edl.json'))
-          for i in [0,7,11,16,22,28,34,39,46,50,54,59,64,69,72,77,81,85,88]:
+          for i in [0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,82]:
               t=takes[i][0]
               subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/DayZero.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
           PY

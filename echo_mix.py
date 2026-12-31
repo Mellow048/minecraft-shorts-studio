@@ -65,11 +65,11 @@ def main():
         if len(seg)<n:seg=np.tile(seg,(reps,1))
     seg = seg[:n].copy()
     # Normalize music bed by RMS directly to 0.088 (~ -20.4 dBFS -> super audible under Brian!)
-    seg *= (0.108 / rms(seg))
+    seg *= (0.112 / rms(seg))
     # Gentle musical ducking (never buries it!): 0.85 during speech (~ -21.8 dBFS), 1.45 between/ending (~ -17 dBFS)
     duck = 1.25 - 0.40 * np.clip(venv, 0.0, 1.0)
     for j,(_,angle,*_) in enumerate(edits):
-        if j+1<len(edits) and angle in ('waits','check','official','vanishRed','type','witness','fuse','bounty','whoPaid'):
+        if j+1<len(edits) and angle in ('waits','check','official','vanishRed','type','witness','fuse','bounty','whoPaid','buyer','strip','dropper'):
             lo=int(edits[j][0]*SR)
             hi=int(edits[j+1][0]*SR)
             duck[lo:hi]*=.57
@@ -134,7 +134,7 @@ def main():
         if angle in ('collect','stream','water','secure'):add(.29,'random/splash',.47,.97)
         if angle in ('junk','find','type','bounty','hunter','waits','back'):add(.2,'random/chestopen' if angle=='junk' else 'mob/irongolem/walk1',.33,.93)
         if angle in ('plate','timers','dropper','dust','closeTrap','fuse'):add(.49,'random/click',.44,1.25)
-        if angle=='dropper':add(.48,'random/dispense',.52)
+        if angle=='dropper':add(.48,'random/click',.52)
         if angle=='fuse':add(.06,'random/fuse',.52,1.1,1.57)
         if angle in ('bang','burst') and (angle=='bang' or edits[i-1][1]!='burst'):
             add(.18,'random/explode1',.72,.86,1.55)
@@ -144,6 +144,10 @@ def main():
         if angle in ('strip','relocate','dust','spray','crater'):
             for j in range(4):add(.13+j*.21,'dig/stone2',.34,.8+.1*j)
         if angle=='closeTrap':add(.7,'random/wood_click',.36)
+        if angle=='board' and i==0:add(.04,'random/click',.42,1.32)
+        if angle=='buyer':
+            add(.08,'random/levelup',.41,1.25)
+        if angle=='chamber':add(.18,'random/splash',.35,1.29)
         if angle=='board' and i==len(edits)-1:
             add(.08,'random/levelup',.53)
             add(.6,'random/orb',.37)
