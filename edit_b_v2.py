@@ -43,7 +43,7 @@ SHOTS_B_V2 = [
     (35.52, "owner_laugh",   "\"HOW TO GET HOME?\"", 0.00),
     (37.62, "five_planks",   "SAVED 5 PLANKS",      0.00),
     (39.74, "final_launch",  "FREE RIDE?",          0.00),
-    (40.48, "final_ride",    "FREE RIDE",           0.10),
+    (40.48, "final_ride",    "FREE RIDE",           0.05),
 ]
 
 
@@ -76,13 +76,13 @@ def chunk_words(ws):
 
 
 @lru_cache(maxsize=1200)
-def render_line(words_tuple, active_idx, scale, active_hex, bounce_px=0):
+def render_line(words_tuple, active_idx, scale, active_hex, bounce_px=0, tight=False):
     """Crisp Minecraft pixel font with GENEROUS word spacing, thick dark outline & drop shadow."""
     # Pre-measure exact tight widths per glyph directly from font.png!
     glyph_runs = []
     x = 0
-    space_w = max(14, round(5.0 * scale))   # generous unmistakable space between words!
-    letter_gap = max(2, round(1.0 * scale))
+    space_w = max(12 if tight else 14, round(5.0 * scale))   # generous unmistakable space between words!
+    letter_gap = max(1 if tight else 2, round(1.0 * scale))
     for wi, word in enumerate(words_tuple):
         wg = []
         for ch in word:
@@ -101,19 +101,19 @@ def render_line(words_tuple, active_idx, scale, active_hex, bounce_px=0):
 
     max_w = 640
     if x > max_w and scale > 2.6:
-        return render_line(words_tuple, active_idx, round(scale - 0.4, 2), active_hex, bounce_px)
+        return render_line(words_tuple, active_idx, round(scale - 0.4, 2), active_hex, bounce_px, tight)
 
-    pad = 14
-    top_pad = 22
+    pad = 4 if tight else 14
+    top_pad = 0 if tight else 22
     cv = Image.new("RGBA", (x + pad * 2, round(8 * scale) + pad * 2 + top_pad))
     for wi, wg in glyph_runs:
         col = active_hex if wi == active_idx else "white"
         dy = -bounce_px if wi == active_idx else 0
         for gx, gm in wg:
             cv.paste(col, (pad + gx, top_pad + pad + dy, pad + gx + gm.width, top_pad + pad + dy + gm.height), gm)
-    outline = cv.getchannel("A").filter(ImageFilter.MaxFilter(9))
+    outline = cv.getchannel("A").filter(ImageFilter.MaxFilter(5 if tight else 9))
     out = Image.new("RGBA", cv.size)
-    out.paste("#0c0a18", (3, 4, cv.width + 3, cv.height + 4), outline)
+    out.paste("#0c0a18", (2 if tight else 3, 2 if tight else 4, cv.width + (2 if tight else 3), cv.height + (2 if tight else 4)), outline)
     out.paste("#0c0a18", (0, 0, cv.width, cv.height), outline)
     out.alpha_composite(cv)
     return np.array(out)
@@ -215,7 +215,7 @@ def main():
                 if clip == "five_planks":
                     q = ((f - f0) / max(1, f1 - f0 - 1)) * 1.8 % 1.0
                 window(
-                    lambda wds, act, px, br: render_line(wds, act, max(3.0, px * 0.65), br, 0),
+                    lambda wds, act, px, br: render_line(wds, act, max(3.2, px * 0.72), br, 0, True),
                     lambda target, arr, yc: paste_center(target, arr, yc),
                     im, win_kind, "Empty Chest", q,
                 )

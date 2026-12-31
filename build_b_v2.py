@@ -180,8 +180,8 @@ def build_b1():
     world_town_and_bridge(p["setup"], with_bridge=True, with_chop_tree=True)
     p["setup"].append(give("@p", "diamond"))
     p["props"].append({
-        "id": "sign_toll", "text": "TOLL: 1 DIAMOND", "color": "gold", "bold": True, "size": 0.55,
-        "at": [0.0, 4.15, 4.0], "in": {"t": 0, "anim": "none"},
+        "id": "sign_toll", "text": "TOLL: 1 DIAMOND", "color": "gold", "bold": True, "size": 0.28,
+        "at": [0.0, 3.65, 4.0], "in": {"t": 0, "anim": "none"},
     })
     # Mid-payment right from t=0..28!
     add_ev(p, 2, "!walkmob tag:owner 0 2.0 0.08")
@@ -204,10 +204,10 @@ def build_b1():
     p["actions"].append({"t": 134, "do": "look", "at": [-3.0, 1.5, 2.5], "speed": 14})
     p["actions"].append({"t": 144, "do": "look", "at": [3.0, 1.5, 2.5], "speed": 14})
     p["actions"].append({"t": 154, "do": "look", "at": [0.0, 1.5, 1.8], "speed": 12})
-    # Unobstructed side 3/4 cameras (ZERO back-of-head opening!)
-    add_cam(p, "open_pay", 0, 38, [5.2, 1.8, 2.7], [0.0, 1.25, 2.7], [4.4, 1.65, 2.7], [0.0, 1.2, 2.6], fov=68)
-    add_cam(p, "bridge_wide", 36, 94, [9.2, 6.2, 11.8], [0.0, 1.2, -1.5], [8.0, 5.2, 6.2], [0.0, 1.1, -1.8], fov=74)
-    add_cam(p, "pay_again", 110, 174, [-5.2, 1.75, 2.7], [0.0, 1.25, 2.7], [-4.4, 1.65, 2.7], [0.0, 1.2, 2.6], fov=68)
+    # Unobstructed side 3/4 cameras (clear of gate pillars AND tree canopy!)
+    add_cam(p, "open_pay", 0, 38, [5.4, 1.75, 1.5], [0.0, 1.3, 2.6], [4.7, 1.65, 1.6], [0.0, 1.25, 2.6], fov=66)
+    add_cam(p, "bridge_wide", 36, 94, [-8.0, 6.4, 10.6], [0.6, 1.2, -1.2], [-4.8, 4.8, 3.6], [0.8, 1.1, -2.0], fov=74)
+    add_cam(p, "pay_again", 110, 174, [-5.4, 1.75, 1.5], [0.0, 1.3, 2.6], [-4.7, 1.65, 1.6], [0.0, 1.25, 2.6], fov=66)
     save(p)
 
 
@@ -257,7 +257,7 @@ def build_b2():
     add_ev(p, 274, "!face tag:owner 0.0 -6.0")
     # Cameras
     add_cam(p, "chop_tree", 0, 32, [6.2, 1.75, 9.2], [8.8, 1.35, 6.0], [6.6, 1.65, 8.7], [8.8, 1.25, 6.0], fov=64)
-    add_cam(p, "craft_boat", 32, 64, [7.8, 2.0, 8.2], [5.2, 1.15, 5.7], [7.2, 1.85, 7.6], [5.2, 1.1, 5.8], fov=66)
+    add_cam(p, "craft_boat", 32, 64, [8.6, 1.95, 9.2], [5.2, 1.35, 5.4], [7.9, 1.85, 8.4], [5.2, 1.3, 5.5], fov=68)
     add_cam(p, "sail_past", 64, 122, [9.8, 2.8, 3.8], [2.2, 0.9, 3.2], [9.8, 2.6, -4.0], [2.2, 0.9, -4.0], fov=74)
     add_cam(p, "girl_ask", 124, 168, [7.4, 1.85, -3.0], [3.5, 1.15, -4.4], [6.7, 1.75, -3.3], [3.5, 1.15, -4.4], fov=66)
     add_cam(p, "girl_board", 168, 228, [8.0, 2.0, -3.2], [3.5, 0.95, -4.0], [8.0, 2.0, 2.8], [3.5, 0.95, 2.6], fov=70)
@@ -280,12 +280,18 @@ def build_b3():
         give("@p", "oak_boat"),
         'summon oak_boat ~3.2 ~-0.5 ~3.2 {Tags:["sale1"]}',
     ])
-    # Ownership sign above bridge entrance (flips at bridge sale!)
+    # Ownership sign above bridge entrance (sized to fit cleanly inside 9:16 frame!)
     p["props"].extend([
-        {"id": "sign_before", "text": "TOLL: 1 DIAMOND", "color": "gold", "bold": True, "size": 0.55,
-         "at": [0.0, 4.15, 4.0], "in": {"t": 0, "anim": "none"}, "out": {"t": 308, "anim": "none"}},
-        {"id": "sign_after", "text": "OWNER: HERO", "color": "green", "bold": True, "size": 0.6,
-         "at": [0.0, 4.15, 4.0], "in": {"t": 308, "anim": "pop"}},
+        {"id": "sign_before", "text": "TOLL: 1 DIAMOND", "color": "gold", "bold": True, "size": 0.28,
+         "at": [0.0, 3.65, 4.0], "in": {"t": 0, "anim": "none"}, "out": {"t": 308, "anim": "none"}},
+        {"id": "sign_after", "text": "OWNER: HERO", "color": "green", "bold": True, "size": 0.30,
+         "at": [0.0, 3.65, 4.0], "in": {"t": 308, "anim": "pop"}},
+        {"id": "offer_x5_a", "item": "diamond", "bright": True, "size": 0.36,
+         "at": [2.75, 1.48, 5.2], "in": {"t": 4, "anim": "pop"}, "out": {"t": 34, "anim": "none"}},
+        {"id": "offer_x5_b", "item": "diamond", "bright": True, "size": 0.36,
+         "at": [3.02, 1.62, 5.1], "in": {"t": 8, "anim": "pop"}, "out": {"t": 34, "anim": "none"}},
+        {"id": "offer_x5_c", "item": "diamond", "bright": True, "size": 0.36,
+         "at": [2.48, 1.62, 5.1], "in": {"t": 12, "anim": "pop"}, "out": {"t": 34, "anim": "none"}},
     ])
     # Sale 1 offer + hero nod + 5-diamond transfer
     add_ev(p, 4, "!walkmob tag:owner 2.6 5.2 0.08")
@@ -338,10 +344,10 @@ def build_b3():
     # Cameras (every single angle clear of chest/posts!)
     add_cam(p, "sale1_offer", 0, 56, [3.4, 1.9, 9.0], [3.2, 1.25, 5.0], [3.3, 1.8, 8.2], [3.2, 1.2, 5.0], fov=66)
     add_cam(p, "sale1_smash", 56, 96, [6.6, 1.75, 1.4], [3.2, 0.85, 3.6], [6.0, 1.55, 1.8], [3.2, 0.8, 3.6], fov=68)
-    add_cam(p, "owner_joy", 96, 132, [6.2, 1.9, 6.8], [2.2, 1.25, 4.4], [5.6, 1.85, 6.2], [2.0, 1.25, 4.2], fov=68)
+    add_cam(p, "owner_joy", 96, 132, [2.0, 1.95, 1.4], [2.2, 1.3, 5.0], [2.2, 1.85, 2.2], [2.2, 1.3, 5.0], fov=68)
     add_cam(p, "boat2_splash", 132, 166, [6.4, 1.85, 2.2], [3.0, 0.8, 3.8], [6.0, 1.75, 2.6], [3.0, 0.8, 3.6], fov=68)
     add_cam(p, "sale2_smash", 166, 206, [0.8, 1.9, 1.4], [3.2, 0.9, 4.2], [1.1, 1.75, 1.8], [3.2, 0.85, 4.0], fov=70)
-    add_cam(p, "sale3_queue", 206, 244, [7.2, 3.8, 2.6], [3.6, 1.1, 6.8], [6.8, 3.4, 3.2], [3.6, 1.1, 6.8], fov=74)
+    add_cam(p, "sale3_queue", 206, 244, [5.8, 3.4, 0.8], [3.8, 1.1, 6.2], [5.4, 3.0, 1.6], [3.8, 1.1, 6.2], fov=74)
     add_cam(p, "empty_chest", 244, 276, [-6.8, 2.0, 9.0], [-3.6, 0.9, 6.0], [-6.2, 1.8, 8.2], [-3.6, 0.9, 6.0], fov=64)
     add_cam(p, "buy_bridge", 276, 336, [1.2, 2.2, 10.6], [1.0, 2.15, 4.8], [1.2, 2.1, 9.8], [1.0, 2.1, 4.8], fov=74)
     save(p)
@@ -354,8 +360,8 @@ def build_b4():
     world_town_and_bridge(p["setup"], with_bridge=True, with_chop_tree=False)
     p["setup"].append(give("@p", "iron_axe"))
     p["props"].append({
-        "id": "sign_sold", "text": "OWNER: HERO", "color": "green", "bold": True, "size": 0.55,
-        "at": [0.0, 4.15, 4.0], "in": {"t": 0, "anim": "none"}, "out": {"t": 24, "anim": "none"},
+        "id": "sign_sold", "text": "OWNER: HERO", "color": "green", "bold": True, "size": 0.30,
+        "at": [0.0, 3.65, 4.0], "in": {"t": 0, "anim": "none"}, "out": {"t": 24, "anim": "none"},
     })
     # Hero tears down bridge completely (t=4..28) -> river stays 100% OPEN forever!
     for t in (4, 12, 20):
@@ -382,14 +388,14 @@ def build_b4():
     bob_cmd(p, "owner", 134, n=1, step=5)
     add_ev(p, 142, "ride @e[tag=owner,limit=1] mount @e[tag=final,limit=1]",
            "particle happy_villager ~3.5 ~1.2 ~3.4 0.3 0.3 0.3 0.05 8")
-    add_ev(p, 148, "!path tag:final 50 3.5 -0.45 3.4 3.5 -0.45 -0.4 3.5 -0.45 -4.0")
+    add_ev(p, 146, "!path tag:final 50 3.5 -0.45 3.4 3.5 -0.45 -0.4 3.5 -0.45 -4.0")
     # Cameras
     add_cam(p, "demolish_span", 0, 34, [4.8, 4.2, 8.8], [0.0, 0.5, 1.0], [4.2, 3.6, 6.8], [0.0, 0.4, 0.6], fov=74)
     add_cam(p, "owner_laugh", 32, 80, [6.8, 2.0, 7.2], [1.6, 1.2, 2.6], [6.2, 1.9, 6.6], [1.6, 1.2, 2.4], fov=72)
     add_cam(p, "five_planks", 80, 124, [7.8, 2.1, 8.0], [4.9, 1.2, 5.7], [7.2, 1.95, 7.4], [4.9, 1.15, 5.7], fov=66)
     add_cam(p, "final_launch", 124, 150, [7.2, 2.2, 4.9], [3.5, 1.0, 4.0], [6.8, 2.0, 3.6], [3.5, 0.95, 3.4], fov=68)
-    # Parallel tracking camera locked 1.8m ahead looking squarely at BOTH passenger faces the whole ride!
-    add_cam(p, "final_ride", 142, 200, [6.9, 1.9, 1.6], [3.5, 1.0, 3.4], [6.9, 1.85, -5.8], [3.5, 1.0, -4.0], fov=66)
+    # Bow-ahead tracking camera locked step-for-step with boat path so BOTH faces stay centered!
+    add_cam(p, "final_ride", 146, 200, [4.9, 2.1, -0.2], [3.5, 1.1, 3.4], [4.9, 2.1, -7.6], [3.5, 1.1, -4.0], fov=64)
     save(p)
 
 
