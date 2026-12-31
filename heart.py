@@ -1,3 +1,4 @@
+"""Last Heart. Two performances of a single hit and one counterfactual rematch."""
 import html, json, math, subprocess as sp
 from functools import lru_cache
 from pathlib import Path
@@ -129,7 +130,14 @@ def letter(im,t):
         square(im,x,235,'totem_of_undying',True,78)
     else:
         text_at(im,"LATE!",559,238,5,RED)
+    if t>=22.52:
+        text_at(im,"HIT FIRST",510,292,3.25,RED)
+    else:
+        text_at(im,"SWAP SENT",196,292,3.25,TEAL)
 def embellish(im,t,badge,t0):
+    if .63<=t<2.52:
+        size=round(130+44*min(1,(t-.63)/.21))
+        icon(im,'totem_of_undying',360,234,size)
     if 3.91<=t<6.34:
         for h in range(10):
             x=144+h*48
@@ -138,7 +146,7 @@ def embellish(im,t,badge,t0):
                 cv2.rectangle(im,(x+ox,162+oy),(x+ox+w,170+oy),(12,9,19),5)
                 cv2.rectangle(im,(x+ox,162+oy),(x+ox+w,170+oy),ink,-1)
     if t<.62:
-        text_at(im,"PAUSE II",360,176,6.3,GOLD)
+        text_at(im,"FREEZE!",360,176,6.3,GOLD)
     if .62<=t<3.06 or 6.34<=t<8.45 or 8.99<=t<10.17 or 16.42<=t<18.87:
         hands(im,None,'totem_of_undying' if t<6 or 6.92<=t<16 or t>=17.79 else 'diamond_sword',0)
     if 10.17<=t<12.98:
@@ -147,6 +155,8 @@ def embellish(im,t,badge,t0):
         letter(im,t)
     if 23.53<=t<26.44:
         hands(im,None,'diamond_sword',int(t>=25.64))
+    if 31.34<=t<33.57:
+        text_at(im,"200 FPS",360,166,5.5,TEAL)
     if 37.34<=t<40.52:
         hands(im,'totem_of_undying','diamond_sword',1)
     if 40.52<=t<41.54:
@@ -167,7 +177,7 @@ def embellish(im,t,badge,t0):
         z=math.exp(-(t-moment)*11)
         im[:]=cv2.addWeighted(im,1-.32*z, np.full_like(im,(85,255,255) if moment==40.53 else (29,29,255)),.47*z,0)
     if t>=44.74:
-        text_at(im,'NO TOTEM!',360,186,6.4,GOLD)
+        text_at(im,'GG!',360,186,6.4,GOLD)
 
 
 def main():
@@ -242,7 +252,7 @@ def main():
             phase = (f-f0)/max(1,f1-f0-1)
             if j==1:
                 # Freeze the hand while the lens punches in.
-                phase = .6+phase*.24
+                phase = .1+phase*.61
             if j==2:
                 phase = .76*phase+.06
 
@@ -268,10 +278,18 @@ def main():
             if j in [0,1,12,13,14,15,16,19,25,26,37,38]:
                 zoom=1+.18*phase
             if j==1:
-                zoom=1.02+.22*(f-f0)/max(1,f1-f0-1)
+                zoom=1.025+.18*(f-f0)/max(1,f1-f0-1)
             if zoom>1:
                 ww,hh=int(360/zoom),int(640/zoom)
                 im=cv2.resize(im[640-hh:640+hh,360-ww:360+ww],(720,1280))
+            if j in (2,3,10,23,27,40,42,43):
+                # One small recoil and immediate recovery on contact.
+                for impact in (3.06,8.43,22.58,26.56,40.1,42.14):
+                    dt=t-impact
+                    if 0<=dt<.16:
+                        amp=math.exp(-dt*21)
+                        m=np.float32([[1,0,17*amp*math.cos(70*dt)],[0,1,-23*amp]])
+                        im=cv2.warpAffine(im,m,(720,1280),borderMode=cv2.BORDER_REFLECT_101)
             if not cover_saved and t>=1.27:
                 poster=im.copy()
                 cv2.imwrite('result/LastHeart-clean.jpg',cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
@@ -310,7 +328,7 @@ def main():
                 paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 1030 if 12.98<=t<15.12 else 950)
             else:
                 # Warm ending payoff card -> drives comments!
-                paste_center(im, render_line(("REMATCH?",), 0, 5.8, "#72ff80", 0), 960)
+                paste_center(im, render_line(("SWORD OR TOTEM?",), 0, 5.2, "#72ff80", 0), 960)
 
             # Review grid + start/mid/end strips + key stills
             f_mid = (f0 + f1) // 2

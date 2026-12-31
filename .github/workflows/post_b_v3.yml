@@ -92,6 +92,8 @@ jobs:
           python3 mix_heart.py
           python3 heart.py
           python3 verify_heart.py
+          ffmpeg -hide_banner -loglevel error -y -i result/LastHeart.mp4 -vf "fps=4,scale=162:288,tile=5x3" -frames:v 1 result/first-three.jpg
+          cp plans/ember*.json result/plans/
           cp duel.json result/shot-order.json
       - if: always()
         uses: actions/upload-artifact@v4
