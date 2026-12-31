@@ -222,6 +222,10 @@ def main():
             else:
                 last_good = frm
             im = frm.copy()
+            if clip in ("night","mine","lid","insideDirt","digging","crack","rush","pile","hole","feast"):
+                # Torch-lit nighttime exposure with highlights protected.
+                lut=np.minimum(255,8+247*(np.arange(256)/255.)**.7).astype(np.uint8)
+                im=cv2.LUT(im,lut)
             real = f / FPS
             t = real
             if clip in ("goFace","guard","button","stone","stoneLift","heads","mad","oneBlock","cash","lastBrick","backup","bidder"):
@@ -237,7 +241,7 @@ def main():
             if j<=1: sign(im,"SMARTER MOBS?",158)
             elif badge:sign(im,badge,168)
             if clip in ("mad","landlord"):price(im)
-            if clip=="hole":
+            if clip=="feast":
                 alpha=.19+.115*math.sin(11*phase)
                 im[:]=cv2.addWeighted(im,1-alpha,np.full_like(im,(0,0,212)),alpha,0)
             if clip=="nope" and phase>.38:

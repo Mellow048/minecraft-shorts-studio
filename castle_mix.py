@@ -176,8 +176,8 @@ def main():
         sound(segname,.49,'mob/zombie/say3',.31,1.24)
         sound(segname,.75,'step/grass1',.37)
     for t in [.13,.45,.72]:
-        sound('hole',t,'random/eat1',.54,1.15)
-        sound('hole',t+.04,'damage/hit1',.33)
+        sound('feast',t,'random/eat1',.54,1.15)
+        sound('feast',t+.04,'damage/hit1',.33)
     sound('castRod',.02,'random/levelup',.29,1.09)
     sound('castRod',.43,'random/bow',.29,1.32)
     sound('bobber',.34,'random/splash',.39)
