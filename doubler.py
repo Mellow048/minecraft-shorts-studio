@@ -375,7 +375,7 @@ def embellish(im, t, clip, t0, zoom=1.0):
     if 4.25 <= t < 5.13:
         sign(im, "2 OUT!", 140)
     if 5.13 <= t < 6.75:
-        sign(im, "MY FRIEND'S BOOTH", 140)
+        sign(im, "DOUBLE-DIAMOND BOOTH", 140)
     if 6.75 <= t < 7.84:
         sign(im, "FREE DIAMONDS!", 140)
     if 7.90 <= t < 9.19:
@@ -387,32 +387,36 @@ def embellish(im, t, clip, t0, zoom=1.0):
     if 11.66 <= t < 12.18:
         sign(im, "JUST A HOPPER!", 140)
     if 12.28 <= t < 14.38:
-        sign(im, "HOPPER", 140)
+        sign(im, "HIDDEN HOPPER", 140)
     if 14.86 <= t < 15.95:
         sign(im, "STRAIGHT IN!", 140)
     if 16.44 <= t < 17.32:
         sign(im, "FEEDS THE NEXT", 140)
     if 17.92 <= t < 18.30:
-        sign(im, "HIDDEN CHEST", 140)
+        sign(im, "SECRET CHEST", 140)
     if 18.30 <= t < 18.55:
         sign(im, "HIS CHEST", 140)
     if 18.55 <= t < 19.44:
         sign(im, "UNDER HIS BOOTH", 140)
     if 19.50 <= t < 20.90:
-        sign(im, "HIS STASH", 140)
+        sign(im, "HIS REAL STASH", 140)
     if 20.97 <= t < 22.32:
-        sign(im, "IT'S BAIT!", 140)
+        sign(im, "THE 2 WERE BAIT!", 140)
     # MY CHEST callouts (arrow targets track the affine push-in)
+    if 23.25 <= t < 23.75:
+        sign(im, "I SWAPPED THE CHEST!", 140)
     if 23.75 <= t < 24.38:
         tgt = zpt(292, 585, zoom)
         callout(im, "MY CHEST", (270, 435), tgt, color=GOLD, scale=4.8)
+        sign(im, "NOW IT GOES HERE", 140)
     if 24.38 <= t < 25.36:
         tgt = zpt(230, 520, zoom)
         callout(im, "MY CHEST", (205, 440), tgt, color=GOLD, scale=4.8)
+        sign(im, "NOW IT GOES HERE", 140)
 
     # ---------------- TEST (25.40 - 43.57) ----------------
     if 26.12 <= t < 26.65:
-        sign(im, "TEST HIS MACHINE", 140)
+        sign(im, "TEST THE SCAM", 140)
     if 27.02 <= t < 28.06:
         sign(im, "HIS OWN DIAMONDS", 140)
     # pour55 live counter (28.22 -> 29.62)
@@ -451,14 +455,16 @@ def embellish(im, t, clip, t0, zoom=1.0):
         arr = render_line((str(n), "/", "55", "DIAMONDS"), 0, 5.6, ink, b, False, None, 640)
         paste_center(im, arr, 112)
     if 35.95 <= t < 37.71:
-        stamp(im, ("55", "DIAMONDS!"), 360, 112, 6.3, GOLD, active_idx=0, color_all=GOLD,
-              pop=pop_factor(t, 35.95), max_w=640)
+        stamp(im, ("HIS", "55", "DIAMONDS!"), 360, 112, 5.8, GOLD, active_idx=1, color_all=GOLD,
+              pop=pop_factor(t, 35.95), max_w=680)
     flash(im, t, 35.95, color_bgr=(56, 216, 255), strength=0.22)
     # double joke
+    if 37.71 <= t < 38.05:
+        sign(im, "NOT DOUBLED...", 100)
     if 38.05 <= t < 39.75:
-        sign(im, "DOUBLED!", 100)
+        sign(im, "STOLEN BACK!", 100)
     if 38.13 <= t < 39.75:
-        stamp(im, ("x2!",), 360, 235, 9.2, GOLD, color_all=GOLD, pop=pop_factor(t, 38.13))
+        stamp(im, ("HIS", "55!"), 360, 235, 7.8, GOLD, color_all=GOLD, pop=pop_factor(t, 38.13))
     flash(im, t, 38.13, color_bgr=(56, 216, 255), strength=0.22)
 
 
@@ -490,14 +496,14 @@ def draw_captions(im, t, voice_end, phrases):
         ink = CYAN if hot in CYAN_WORDS else RED if hot in RED_WORDS else GOLD
         paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 955)
     else:
-        # SWAP OR BAIT? all green, alternating bounce every 0.25 s (0.5 s cycle)
+        # Clearer end hook
         phase = (t - voice_end) % 0.5
         if phase < 0.25:
             active, local = 0, phase / 0.25
         else:
             active, local = 2, (phase - 0.25) / 0.25
         b_px = round(14 * math.sin(min(1.0, local) * math.pi))
-        paste_center(im, render_line(("SWAP", "OR", "BAIT?"), active, 6.3, GREEN, b_px, False, GREEN), 960)
+        paste_center(im, render_line(("SCAM", "OR", "SMART?"), active, 6.3, GREEN, b_px, False, GREEN), 960)
 
 
 def zoomin(im, z):
