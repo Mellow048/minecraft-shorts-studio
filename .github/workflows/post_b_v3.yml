@@ -1,9 +1,9 @@
-name: Cut and review Last Heart
+name: Cut and review Smart Mobs
 on:
   workflow_dispatch:
     inputs:
       camera_jobs:
-        description: Completed Java filming run IDs (b1_toll b2_boat b3_sales b4_end), space separated
+        description: Completed Java filming run IDs (heist), space separated
         type: string
         required: true
       voice_job:
@@ -37,10 +37,9 @@ jobs:
         run: |
           [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
           mkdir -p voice
-          sed -i 's/rate="+24%"/rate="+12%"/' voice.py
-          CUSTOM_TEXT="$(cat last_heart.txt)" python3 voice.py
-          cp short.mp3 voice/b.mp3
-          cp short.json voice/b.json
+          gh run download "$VOICE_RUN" -n Brian -D voice
+          cp voice/short.mp3 voice/b.mp3
+          cp voice/short.json voice/b.json
           for id in $RUNS; do
             [[ "$id" =~ ^[0-9]+$ ]]
             gh run download "$id" -D "raw/$id"
@@ -61,13 +60,10 @@ jobs:
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
               Path('items').mkdir(exist_ok=True)
-              for n in ['totem_of_undying','netherite_axe','diamond_sword']:
-                  kind = 'block' if n == 'oak_planks' else 'item'
-                  Path('items/' + n + '.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
-              for n in ['hotbar','hotbar_selection','hotbar_offhand_left','heart/container','heart/full']:
-                  Path('items/'+n.split('/')[-1]+'.png').write_bytes(z.read('assets/minecraft/textures/gui/sprites/hud/'+n+'.png'))
+              for n,kind in [('emerald','item'),('stone_bricks','block')]:
+                  Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
-          txt = Path('mix_heart.py').read_text()
+          txt = Path('castle_mix.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
               short = k[17:-4]
@@ -78,36 +74,23 @@ jobs:
           PY
       - name: Audio, Edit, and QA
         run: |
-          mkdir -p result
-          cp recut.json result/
           mkdir -p result/plans
-          find raw -name plan.json | while read -r plan; do
-            cp "$plan" "result/plans/$(basename "$(dirname "$plan")").json"
-          done
-          cp last_heart.txt result/
+          cp plans/heist*.json result/plans/
+          cp fortress.txt result/
+          python3 set_tempo.py
+          python3 heist_cut.py
+          cp recut_castle.json result/
           cp voice/b.json result/words.json
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          paths = list(Path("raw").rglob("*.mp4"))
-          for _,take,_,_,_ in json.load(open("recut.json")):
-              assert any(f.stem==take for f in paths),take
-          assert json.load(open('voice/b.json'))[0]['text'].lower().strip('.,!')=='freeze'
-          PY
-          python3 -c "from clarify import *; print(pivots); Path('result/anchors.json').write_text(json.dumps(pivots))"
-          python3 mix_heart.py
-          python3 heart.py
-          python3 verify_heart.py
-          ffmpeg -loglevel error -y -ss 3.65 -t 8.45 -i result/LastHeart.mp4 -vf "fps=3,scale=162:288,tile=5x6" -frames:v 1 result/second-unit.jpg
-          ffmpeg -hide_banner -loglevel error -y -i result/LastHeart.mp4 -vf "fps=4,scale=162:288,tile=5x3" -frames:v 1 result/first-three.jpg
-          cp plans/ember*.json result/plans/
-          cp recut.json result/shot-order.json
-          cp plans/blaze*.json result/plans/
-          find raw -name 'blaze_*.jpg' -exec cp {} result/ \;
+          python3 castle_mix.py
+          python3 castle_edit.py
+          python3 castle_qa.py
+          ffmpeg -loglevel error -y -i result/SmartMobs.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
+          ffmpeg -loglevel error -sseof -5 -y -i result/SmartMobs.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
+          find raw -name 'heist_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: heart-master
+          name: castle-master
           if-no-files-found: error
           path: result/
           retention-days: 5
