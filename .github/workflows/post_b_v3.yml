@@ -1,4 +1,4 @@
-name: Cut and review Last Cast
+name: Cut and review Day Zero
 on:
   workflow_dispatch:
     inputs:
@@ -57,10 +57,10 @@ jobs:
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
               Path('items').mkdir(exist_ok=True)
-              for n,kind in [('diamond_sword','item'),('netherite_sword','item')]:
+              for n,kind in [(q,'item') for q in ['glass_bottle','emerald','spectral_arrow','diamond','iron_chestplate','iron_sword','iron_boots','golden_apple','ender_pearl','redstone','repeater']]+[('diamond_block','block'),('tnt','block')]:
                   Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
-          txt = Path('cast_mix.py').read_text()
+          txt = Path('echo_mix.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
               short = k[17:-4]
@@ -72,29 +72,29 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result/plans
-          cp plans/cast*.json result/plans/
-          cp obituary.txt result/
-          python3 cast_tempo.py
-          python3 cast_cut.py
-          cp recut_castle.json result/
+          cp plans/echo*.json result/plans/
+          cp double.txt result/
+          python3 echo_tempo.py
+          python3 echo_cut.py
+          cp echo_edl.json result/
           cp voice/b.json result/words.json
-          python3 cast_mix.py
-          python3 cast_edit.py
+          python3 echo_mix.py
+          python3 echo_edit.py
           python3 - <<'PY'
           import json, subprocess
-          takes = json.load(open('recut_castle.json'))
-          for i in [0,9,12,21,25,32,37,44,49,53,57,59]:
+          takes = json.load(open('echo_edl.json'))
+          for i in [0,7,11,16,22,28,34,39,46,50,54,59,64,69,72,77,81,85,88]:
               t=takes[i][0]
-              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/LastCast.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/DayZero.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
           PY
-          python3 cast_qa.py
-          ffmpeg -loglevel error -y -i result/LastCast.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
-          ffmpeg -loglevel error -sseof -5 -y -i result/LastCast.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
-          find raw -name 'cast_*.jpg' -exec cp {} result/ \;
+          python3 echo_qa.py
+          ffmpeg -loglevel error -y -i result/DayZero.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
+          ffmpeg -loglevel error -sseof -5 -y -i result/DayZero.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
+          find raw -name 'echo_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: last-cast
+          name: day-zero
           if-no-files-found: error
           path: result/
           retention-days: 5
