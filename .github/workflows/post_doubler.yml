@@ -1,0 +1,137 @@
+name: Cut and review The Diamond Doubler
+on:
+  workflow_dispatch:
+    inputs:
+      film_run:
+        description: Completed Diamond Doubler filming run ID (hook/under/test footage artifacts)
+        type: string
+        required: true
+      voice_job:
+        description: Hosted Brian narrator run ID
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILM_RUN: ${{ inputs.film_run }}
+      VOICE_RUN: ${{ inputs.voice_job }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install edge-tts opencv-python-headless pillow scipy soundfile
+      - name: Collect hosted voice, footage, and Minecraft 26.3 assets
+        run: |
+          [[ "$FILM_RUN" =~ ^[0-9]+$ ]]
+          [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
+          mkdir -p voice
+          if timeout 180 gh run download "$VOICE_RUN" -R "$GITHUB_REPOSITORY" -n Brian -D voice_dl; then
+            cp voice_dl/short.mp3 voice/b.mp3
+            cp voice_dl/short.json voice/b.json
+          else
+            rm -rf voice_dl
+            CUSTOM_TEXT="$(cat doubler.txt)" python3 voice.py
+            cp short.mp3 voice/b.mp3
+            cp short.json voice/b.json
+          fi
+          gh run download "$FILM_RUN" -R "$GITHUB_REPOSITORY" -D raw
+          python3 - <<'PY'
+          import hashlib, io, json, urllib.request as net, zipfile
+          from pathlib import Path
+
+          dest = Path('sound')
+          dest.mkdir(exist_ok=True)
+
+          def fetch(url, expected=''):
+              req = net.Request(url, headers={'User-Agent': 'Minecraft Shorts Studio assets'})
+              with net.urlopen(req, timeout=90) as r:
+                  d = r.read()
+              if expected:
+                  assert hashlib.sha1(d).hexdigest() == expected, url
+              return d
+
+          info = json.loads(fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))
+          build = next(x for x in info['versions'] if x['id'] == '26.3')
+          ver = json.loads(fetch(build['url'], build['sha1']))
+          objects = json.loads(fetch(ver['assetIndex']['url'], ver['assetIndex']['sha1']))['res']['objects']
+          client = fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1'])
+          with zipfile.ZipFile(io.BytesIO(client)) as z:
+              Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
+              Path('items').mkdir(exist_ok=True)
+              Path('items/diamond.png').write_bytes(z.read('assets/minecraft/textures/item/diamond.png'))
+              Path('items/generic_54.png').write_bytes(z.read('assets/minecraft/textures/gui/container/generic_54.png'))
+              Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
+
+          txt = Path('mix_doubler.py').read_text()
+          sfx = []
+          for k, v in objects.items():
+              if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'):
+                  continue
+              short = k[17:-4]
+              if f'"{short}"' not in txt and f"'{short}'" not in txt:
+                  continue
+              f = dest / (short + '.ogg')
+              f.parent.mkdir(parents=True, exist_ok=True)
+              f.write_bytes(fetch('https://resources.download.minecraft.net/' + v['hash'][:2] + '/' + v['hash'], v['hash']))
+              sfx.append(short)
+          sfx.sort()
+          print('SFX count:', len(sfx))
+          print('SFX keys:', sfx)
+          assert len(sfx) >= 32, sfx
+          assert 'music/game/wet_hands' in sfx, sfx
+          for p in ('font.png', 'items/diamond.png', 'items/generic_54.png', 'items/oak.png', 'voice/b.mp3', 'voice/b.json'):
+              assert Path(p).stat().st_size > 0, p
+          PY
+      - name: Audio, Edit, and QA
+        run: |
+          mkdir -p result/plans result/smooth
+          find raw -name plan.json | while read -r plan; do
+            cp "$plan" "result/plans/$(basename "$(dirname "$plan")").json"
+          done
+          find raw -name smooth.json | while read -r smooth; do
+            cp "$smooth" "result/smooth/$(basename "$(dirname "$smooth")").json"
+          done
+          cp plans/doubler_*.json result/plans/
+          cp doubler_cuts.json result/doubler_cuts.json
+          cp doubler_cuts.json result/shot-order.json
+          cp doubler.txt result/
+          cp voice/b.json result/words.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          cuts = json.load(open('doubler_cuts.json'))
+          clips = {p.stem for p in Path('raw').rglob('*.mp4')}
+          for _, clip in cuts:
+              assert clip in clips, clip
+          words = json.load(open('voice/b.json'))
+          assert len(words) == 157, len(words)
+          assert words[0]['text'].strip('.,!?').lower() == 'drop', words[0]
+          assert words[-1]['text'].strip('.,!?').lower() == 'bait', words[-1]
+          print('cuts ok:', len(cuts), '| voice words:', len(words), '| raw mp4s:', len(clips))
+          PY
+          python3 mix_doubler.py
+          python3 doubler.py
+          python3 verify_doubler.py
+          ffmpeg -hide_banner -loglevel info -y -i result/TheDiamondDoubler.mp4 -vn -af volumedetect -f null - 2> result/volumedetect-full.txt
+          ffmpeg -hide_banner -loglevel info -y -ss 0 -t 41 -i result/TheDiamondDoubler.mp4 -vn -af volumedetect -f null - 2> result/volumedetect-speech.txt
+          ffmpeg -hide_banner -loglevel info -y -ss 41.5 -t 1.9 -i result/TheDiamondDoubler.mp4 -vn -af volumedetect -f null - 2> result/volumedetect-tail.txt
+          grep -h -E 'mean_volume|max_volume' result/volumedetect-full.txt result/volumedetect-speech.txt result/volumedetect-tail.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doubler-master
+          if-no-files-found: error
+          path: result/
+          retention-days: 5
