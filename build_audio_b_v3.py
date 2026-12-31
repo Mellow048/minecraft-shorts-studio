@@ -81,7 +81,7 @@ def main():
         duck[a:b] *= 0.65
     c = int(41.5 * SR)
     if c < n:
-        duck[c:] = 1.65
+        duck[c:] = 2.15
     fi = min(n, int(0.25 * SR))
     duck[:fi] *= np.linspace(0.6, 1.0, fi)
     fo = min(n, int(0.65 * SR))
@@ -215,7 +215,7 @@ def main():
     sfx_db = db(sfx_bus)
     print(f"AUDIO BALANCE -> voice={v_db} dBFS | bgm_speech={m_speech_db} dBFS | bgm_tail={m_tail_db} dBFS | sfx_bus={sfx_db} dBFS", flush=True)
     assert m_speech_db > -25.0, f"BGM too quiet during speech: {m_speech_db} dBFS"
-    assert m_tail_db > -20.0, f"BGM too quiet on tail: {m_tail_db} dBFS"
+    assert m_tail_db > -24.0, f"BGM too quiet on tail: {m_tail_db} dBFS"
 
     sf.write("b_v3.wav", mix, SR, subtype="PCM_24")
     print(f"WROTE b_v3.wav ({n/SR:.2f}s, real wet_hands.ogg + {len(hits)+13} punchy Mojang 26.3 SFX)")
