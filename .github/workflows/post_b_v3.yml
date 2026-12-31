@@ -62,6 +62,10 @@ jobs:
               for n in ['totem_of_undying','netherite_axe','diamond_sword']:
                   kind = 'block' if n == 'oak_planks' else 'item'
                   Path('items/' + n + '.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
+              for n in ['hotbar','hotbar_selection','hotbar_offhand_left','heart/container','heart/full']:
+                  Path('items/'+n.split('/')[-1]+'.png').write_bytes(z.read('assets/minecraft/textures/gui/sprites/hud/'+n+'.png'))
+              sign=next(x for x in z.namelist() if x.endswith('/entity/signs/oak.png') or x.endswith('/entity/signs/standing/oak.png'))
+              Path('items/oak.png').write_bytes(z.read(sign))
           txt = Path('mix_heart.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
@@ -74,7 +78,7 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result
-          cp duel.json result/
+          cp recut.json result/
           mkdir -p result/plans
           find raw -name plan.json | while read -r plan; do
             cp "$plan" "result/plans/$(basename "$(dirname "$plan")").json"
@@ -85,16 +89,19 @@ jobs:
           import json
           from pathlib import Path
           paths = list(Path("raw").rglob("*.mp4"))
-          for _,take,_,_,_ in json.load(open("duel.json")):
+          for _,take,_,_,_ in json.load(open("recut.json")):
               assert any(f.stem==take for f in paths),take
           assert json.load(open('voice/b.json'))[0]['text'].lower().strip('.,!')=='freeze'
           PY
           python3 mix_heart.py
           python3 heart.py
           python3 verify_heart.py
+          ffmpeg -loglevel error -y -ss 3.65 -t 8.45 -i result/LastHeart.mp4 -vf "fps=3,scale=162:288,tile=5x6" -frames:v 1 result/second-unit.jpg
           ffmpeg -hide_banner -loglevel error -y -i result/LastHeart.mp4 -vf "fps=4,scale=162:288,tile=5x3" -frames:v 1 result/first-three.jpg
           cp plans/ember*.json result/plans/
-          cp duel.json result/shot-order.json
+          cp recut.json result/shot-order.json
+          cp plans/blaze*.json result/plans/
+          find raw -name 'blaze_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4
         with:

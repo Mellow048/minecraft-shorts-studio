@@ -11,7 +11,7 @@ cv2.setNumThreads(1)
 W, H, FPS = 720, 1280, 60
 PAYOFF_TAIL_S = 2.14
 
-CUTS = json.loads(Path("duel.json").read_text())
+CUTS = json.loads(Path("recut.json").read_text())
 def fetch_words():
     times = json.loads(Path("voice/b.json").read_text())
     pts = [(t["offset"] / 1e7 + 0.016, t["duration"] / 1e7, html.unescape(t["text"])) for t in times]
@@ -107,74 +107,105 @@ def text_at(im,words,x,y,size=4.6,color=GOLD):
     layer=render_line((words,),0,size,color,0,True)
     x0=max(0,min(720-layer.shape[1],x-layer.shape[1]//2))
     paste_center(im[:,x0:x0+layer.shape[1]],layer,y)
-def square(im,x,y,item,glow=False,size=106):
-    half=size//2
-    cv2.rectangle(im,(x-half,y-half),(x+half,y+half),(29,17,16),-1)
-    cv2.rectangle(im,(x-half,y-half),(x+half,y+half),(225,255,100) if glow else (135,119,120),6)
-    if item:icon(im,item,x,y,int(size*.78))
-def hands(im,offhand,main,active):
-    square(im,288,806,main,active==0)
-    square(im,432,806,offhand,active==1)
-    text_at(im,'MAIN',288,715,3.6,'#ffffff')
-    text_at(im,'OFF',432,715,3.6,'#ffffff')
-def letter(im,t):
-    # Packet is still crossing the bridge at the hit. Clock remains visible across cuts.
-    clock=np.clip((t-19.61)/8.26,0,1)
-    panel=im[105:317,46:674]
-    panel[:]=(panel*.18+np.array([26,14,12])).astype(np.uint8)
-    text_at(im,"CLIENT",154,155,4.3,TEAL)
-    text_at(im,"SERVER",560,155,4.3,GOLD)
-    for x in range(149,570,22):
-        cv2.rectangle(im,(x,230),(x+10,240),(126,106,94),-1)
-    x=145+int(417*clock)
-    cv2.rectangle(im,(146,230),(x,240),(190,239,77),-1)
-    if t>=22.52:
-        icon(im,'netherite_axe',564,234,77)
-    if t<27.87:
-        square(im,x,235,'totem_of_undying',True,78)
-    else:
-        text_at(im,"LATE!",559,238,5,RED)
-    if t>=22.52:
-        text_at(im,"HIT FIRST",510,292,3.25,RED)
-    else:
-        text_at(im,"SWAP SENT",196,292,3.25,TEAL)
+"""Material and hotbar borrowed directly from Java's active resource pack."""
+from functools import lru_cache
+
+@lru_cache(maxsize=72)
+def oak_board(words):
+    # Preserve the original sign's 24 x 12 front UV. Trim height for one line.
+    raw=Image.open("items/oak.png").convert("RGBA")
+    unit=raw.width//64
+    front=raw.crop((2*unit,2*unit,26*unit,14*unit))
+    width=max(310,min(608,len(words)*31+94))
+    wood=front.resize((width,round(width/2)),Image.Resampling.NEAREST).convert('RGB')
+    wood=wood.crop((0,0,width,92))
+    patch=np.array(wood)[:,:,::-1].copy()
+    patch[:5]=np.minimum(patch[:5]*1.23,255).astype(np.uint8)
+    patch[-7:]=patch[-7:]*.55
+    patch[:,:5]=patch[:,:5]*.8
+    patch[:,-5:]=patch[:,-5:]*.55
+    # Use only the solid fill from a white Minecraft-font mask.
+    a=render_line((words,),0,4.85,'#ffffff',0,True)
+
+    keep=(a[:,:,0]>192) & (a[:,:,3]>160)
+    yy,xx=np.where(keep)
+    keep=keep[yy.min():yy.max()+1,xx.min():xx.max()+1]
+    k,l=keep.shape
+    y=round(42-k/2); x=round(width/2-l/2)
+    assert x>=5 and y>=3
+    patch[y:y+k,x:x+l][keep]=(15,22,34)
+    return patch
+
+def sign(im,words,y=172):
+    b=oak_board(words)
+    h,w=b.shape[:2]
+    x=(720-w)//2
+    y=round(y-h/2)
+    cv2.rectangle(im,(x-4,y-4),(x+w+3,y+h+4),(15,16,24),-1)
+    im[y:y+h,x:x+w]=b
+
+@lru_cache(maxsize=24)
+def sprite(name,w,h):
+    return np.asarray(Image.open("items/"+name+".png").convert('RGBA').resize((w,h),Image.Resampling.NEAREST))
+def blit(im,item,x,y,w,h):
+    arr=sprite(item,w,h)
+    alpha=arr[:,:,3:4].astype(np.float32)/255
+    sub=im[y:y+h,x:x+w]
+    sub[:]=(1-alpha)*sub+alpha*arr[:,:,2::-1]
+def belt(im,t,selected,off=False):
+    # The first two slots are adjacent; the separate slot at left is the offhand.
+    scale=3
+    y=795
+    x=103
+    blit(im,'hotbar',x,y,182*scale,22*scale)
+    if off:
+        blit(im,'hotbar_offhand_left',x-91,y-3,87,72)
+        icon(im,'totem_of_undying',x-45,y+33,54)
+    for i,item in enumerate(['diamond_sword',None if off else 'totem_of_undying']):
+        if item:icon(im,item,x+33+i*60,y+33,51)
+    blit(im,'hotbar_selection',x-3+selected*60,y-3,72,69)
+def compare_slot(im,t):
+
+    if 6.23<=t<8.81 or 16.43<=t<18.88:
+        click=6.88 if t<10 else 17.91
+        slot=int(t>=click)
+        belt(im,t,slot)
+        if click<=t<click+.32:
+            u=(t-click)/.32
+            size=round(68+48*math.sin(u*math.pi))
+            icon(im,'totem_of_undying',196,round(727-88*u),size)
+    elif 37.34<=t<40.43:
+        belt(im,t,0,True)
+
 def embellish(im,t,badge,t0):
-    if .63<=t<2.52:
-        size=round(130+44*min(1,(t-.63)/.21))
-        icon(im,'totem_of_undying',360,234,size)
-    if 3.91<=t<6.34:
-        for h in range(10):
-            x=144+h*48
-            ink=(35,39,235) if h==0 else (55,41,58)
-            for ox,oy,w in ((-13,-11,9),(3,-11,9),(-17,-5,34),(-13,4,26),(-9,10,18),(-4,15,8)):
-                cv2.rectangle(im,(x+ox,162+oy),(x+ox+w,170+oy),(12,9,19),5)
-                cv2.rectangle(im,(x+ox,162+oy),(x+ox+w,170+oy),ink,-1)
-    if t<.62:
-        text_at(im,"FREEZE!",360,176,6.3,GOLD)
-    if .62<=t<3.06 or 6.34<=t<8.45 or 8.99<=t<10.17 or 16.42<=t<18.87:
-        hands(im,None,'totem_of_undying' if t<6 or 6.92<=t<16 or t>=17.91 else 'diamond_sword',0)
-    if 10.17<=t<12.98:
-        hands(im,None,'totem_of_undying' if 12.98<=t<14.01 else 'diamond_sword',0)
-    if 19.52<=t<29.4:
-        if 24.76<=t<26.39:
-            # Reframe portrait hand shots below the HUD, keeping eyes and inventory free.
-            # The image fills the lower 9:12, leaving the packet timeline above it.
-            height=1024
-            im[256:]=cv2.resize(im[0:1024,:].copy(),(720,height))
-            im[:256]=(25,17,14)
-        letter(im,t)
-    if 23.53<=t<26.44:
-        if t>=24.76:
-            square(im,288,782,'diamond_sword',t<25.65)
-            square(im,432,782,None,t>=25.65)
-            text_at(im,'MAIN',288,699,3.6,'#ffffff')
-            text_at(im,'OFF',432,699,3.6,'#ffffff')
-        else:
-            hands(im,None,'diamond_sword',0)
-    if 31.34<=t<33.57:
-        text_at(im,"200 FPS",360,166,5.5,TEAL)
-    if 37.34<=t<40.52:
-        hands(im,'totem_of_undying','diamond_sword',1)
+    compare_slot(im,t)
+    if 16.43<=t<17.46:
+        # A momentary first-person angle, framed by the standard crosshair.
+        im[640-2:640+2,345:375]=255-im[638:642,345:375]
+        im[625:655,358:362]=255-im[625:655,358:362]
+    if 7.21<=t<8.22:
+        sign(im,"ON MY SCREEN",153)
+    if 3.66<=t<6.21:
+        for i in range(10):
+            icon(im,'full' if i==0 else 'container',169+i*42,165,41)
+    if .1<=t<.78:
+        sign(im,"FREEZE!")
+    if 1.71<=t<2.54:
+        icon(im,"totem_of_undying",360,190,156)
+    if badge and not 12.98<=t<15.12:
+        sign(im,badge,148)
+    if 24.92<=t<26.38:
+        for x in (291,429):
+            im[731:837,x-53:x+53]=sprite('hotbar',910,110)[2:108,:106,2::-1]
+        blit(im,'hotbar_selection',231 if t<25.62 else 369,727,120,115)
+        icon(im,'diamond_sword',291,785,83)
+        text_at(im,'MAIN',291,699,3.6,'#ffffff')
+        text_at(im,'OFF',429,699,3.6,'#ffffff')
+    if 8.21<t<8.89:
+        strength=min(1,(t-8.21)/.15)
+        im[:,:,2]=cv2.addWeighted(im[:,:,2],1-.33*strength,np.full_like(im[:,:,2],255),.33*strength,0)
+    if 12.16<=t<12.98:
+        icon(im,'diamond_sword',360,790,103)
     if 40.52<=t<41.54:
         dt=t-40.52
         size=round(24+356*min(1,dt/.15)*(1-min(1,max(0,(dt-.54)/.38))))
@@ -185,15 +216,12 @@ def embellish(im,t,badge,t0):
             x=360+int(r*math.cos(i*2.4))
             y=550+int(r*math.sin(i*2.4))+int(230*dt**2)
             cv2.rectangle(im,(x,y),(x+13,y+13),[(30,240,255),(67,248,84),(183,255,247)][i%3],-1)
-    if badge and not 19.52<=t<29.4 and not 12.98<=t<15.12:
-        col = TEAL if badge in ('MY REPLAY','MY CLIENT','ROUND 2') else RED if badge in ('HIS REPLAY','SWORD?!') else GOLD
-        text_at(im,badge,360,138 if 17.46<=t<18.87 else 173,5.85+.6*max(0,1-(t-t0)/.13),col)
     if 3.06<=t<3.65 or 8.43<=t<8.99 or 26.51<=t<27.21 or 40.53<=t<41.2 or 42.11<=t<42.51:
         moment=max(x for x in (3.06,8.43,26.51,40.53,42.11) if x<=t)
         z=math.exp(-(t-moment)*11)
         im[:]=cv2.addWeighted(im,1-.32*z, np.full_like(im,(85,255,255) if moment==40.53 else (29,29,255)),.47*z,0)
     if t>=44.96:
-        text_at(im,'GG!',360,179,5.9,GOLD)
+        sign(im,'GG!')
 
 
 def main():
@@ -237,7 +265,7 @@ def main():
     sme_imgs = {name: Image.new("RGB", (3 * 144, (hi - lo) * 256), (18, 18, 26)) for lo, hi, name in sme_groups}
     sme_draws = {name: ImageDraw.Draw(img) for name, img in sme_imgs.items()}
     cover_saved = False
-    key_stills = {t:f"st-{t}.jpg" for t in [.05,.55,1.65,2.89,3.26,5.15,6.94,8.41,9.57,10.78,12.6,17.89,20.95,22.89,25.33,26.87,27.99,38.1,40.82,42.35,43.77,44.36,45.35]}
+    key_stills = {t:f"st-{t}.jpg" for t in [4.19,4.96,5.88,6.54,6.99,7.44,8.28,9.49,10.69,11.31,13.94,19.87,22.11,27.82,34.21,35.45,.05,.55,1.65,2.89,3.26,5.15,6.94,8.41,9.57,10.78,12.6,17.89,20.95,22.89,25.33,26.87,27.99,38.1,40.82,42.35,43.77,44.36,45.35]}
     saved_stills = set()
 
     # The action occurs on precisely the same ticks in these two performances.
@@ -291,7 +319,7 @@ def main():
 
             # Punch into the evidence, and put the axe on the first syllable.
             zoom = 1
-            if j in [0,1,12,13,14,15,16,19,25,26,37,38]:
+            if j in [0,1,14,15,16,37]:
                 zoom=1+.18*phase
             if j==1:
                 zoom=1.025+.18*(f-f0)/max(1,f1-f0-1)
@@ -309,10 +337,13 @@ def main():
             if not cover_saved and t>=1.27:
                 poster=im.copy()
                 cv2.imwrite('result/LastHeart-clean.jpg',cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
-                text_at(poster,'TOTEM',360,165,10.8,GOLD)
-                text_at(poster,'FAILED?!',360,258,9.2,RED)
+                sign(poster,'TOTEM FAILED?!',171)
                 cv2.imwrite('result/LastHeart-cover.jpg',cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
+            if 6.23<=t<7.19:
+                # Focus on the item in hand.
+                size=round(360-72*min(1,max(0,t-6.62)/.34))
+                im=cv2.resize(im[650-round(size*16/9):650+round(size*16/9),360-size:360+size],(720,1280),interpolation=cv2.INTER_LINEAR)
             if 12.98<=t<15.12:
                 # Pin both replays to tick 48, then creep in on the hand discrepancy.
                 progress=(t-12.98)/2.14
@@ -322,10 +353,10 @@ def main():
                     y=88+row*546
                     pad=int(55*progress)
                     im[y:y+520]=cv2.resize(sub[pad:520-pad,pad:720-pad],(720,520))
-                    cv2.rectangle(im,(0,y),(720,y+5),(228,239,95) if row==0 else (82,94,250),-1)
-                    text_at(im,caption,360,y+64,4.9,col)
-                    square(im,107,y+265,item,True,104)
-                text_at(im,"SAME HIT",360,620,5,GOLD)
+
+                    sign(im,caption,y+57)
+                    icon(im,item,107,y+259,108)
+                text_at(im,"SAME HIT",360,614,4.5,GOLD)
             embellish(im,t,badge,t0)
             # Word-highlighted bouncing captions during Brian's speech; comment hook on payoff tail!
             if t <= 43.92:
