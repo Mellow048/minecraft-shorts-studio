@@ -152,13 +152,25 @@ def embellish(im,t,badge,t0):
     if t<.62:
         text_at(im,"FREEZE!",360,176,6.3,GOLD)
     if .62<=t<3.06 or 6.34<=t<8.45 or 8.99<=t<10.17 or 16.42<=t<18.87:
-        hands(im,None,'totem_of_undying' if t<6 or 6.92<=t<16 or t>=17.79 else 'diamond_sword',0)
+        hands(im,None,'totem_of_undying' if t<6 or 6.92<=t<16 or t>=17.91 else 'diamond_sword',0)
     if 10.17<=t<12.98:
         hands(im,None,'totem_of_undying' if 12.98<=t<14.01 else 'diamond_sword',0)
     if 19.52<=t<29.4:
+        if 24.76<=t<26.39:
+            # Reframe portrait hand shots below the HUD, keeping eyes and inventory free.
+            # The image fills the lower 9:12, leaving the packet timeline above it.
+            height=1024
+            im[256:]=cv2.resize(im[0:1024,:].copy(),(720,height))
+            im[:256]=(25,17,14)
         letter(im,t)
     if 23.53<=t<26.44:
-        hands(im,None,'diamond_sword',int(t>=25.64))
+        if t>=24.76:
+            square(im,288,782,'diamond_sword',t<25.65)
+            square(im,432,782,None,t>=25.65)
+            text_at(im,'MAIN',288,699,3.6,'#ffffff')
+            text_at(im,'OFF',432,699,3.6,'#ffffff')
+        else:
+            hands(im,None,'diamond_sword',0)
     if 31.34<=t<33.57:
         text_at(im,"200 FPS",360,166,5.5,TEAL)
     if 37.34<=t<40.52:
@@ -175,13 +187,13 @@ def embellish(im,t,badge,t0):
             cv2.rectangle(im,(x,y),(x+13,y+13),[(30,240,255),(67,248,84),(183,255,247)][i%3],-1)
     if badge and not 19.52<=t<29.4 and not 12.98<=t<15.12:
         col = TEAL if badge in ('MY REPLAY','MY CLIENT','ROUND 2') else RED if badge in ('HIS REPLAY','SWORD?!') else GOLD
-        text_at(im,badge,360,173,5.85+.6*max(0,1-(t-t0)/.13),col)
+        text_at(im,badge,360,138 if 17.46<=t<18.87 else 173,5.85+.6*max(0,1-(t-t0)/.13),col)
     if 3.06<=t<3.65 or 8.43<=t<8.99 or 26.51<=t<27.21 or 40.53<=t<41.2 or 42.11<=t<42.51:
         moment=max(x for x in (3.06,8.43,26.51,40.53,42.11) if x<=t)
         z=math.exp(-(t-moment)*11)
         im[:]=cv2.addWeighted(im,1-.32*z, np.full_like(im,(85,255,255) if moment==40.53 else (29,29,255)),.47*z,0)
     if t>=44.96:
-        text_at(im,'1 HEART LEFT',360,179,5.9,GOLD)
+        text_at(im,'GG!',360,179,5.9,GOLD)
 
 
 def main():
@@ -212,7 +224,7 @@ def main():
         "-f", "rawvideo", "-pixel_format", "bgr24", "-video_size", f"{W}x{H}", "-framerate", str(FPS), "-i", "-",
         "-i", "duel.wav",
         "-c:v", "libx264", "-crf", "17", "-threads", "3", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=8",
+        "-af", "loudnorm=I=-14:TP=-1.5:LRA=8,volume=0.85dB",
         "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart",
         out_mp4,
     ], stdin=sp.PIPE)
