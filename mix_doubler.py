@@ -84,6 +84,11 @@ def main():
     fo = min(n, int(0.70 * SR))
     duck[-fo:] *= np.linspace(1.0, 0.0, fo)
     bgm = seg * duck[:, None]
+
+    # The track's quiet passage under the payoff tail needs a little extra lift so
+    # the finished BGM stem lands at -18.0 dBFS RMS between 41.5 s and 43.35 s.
+    base_tail_db = db(bgm[int(41.5 * SR):int(43.35 * SR)])
+    bgm[tail_idx:] *= 10.0 ** ((-18.0 - base_tail_db) / 20.0)
     mix += bgm
 
     # 3. Punchy Mojang 26.3 SFX (literal keys; fetched by workflow scan)
