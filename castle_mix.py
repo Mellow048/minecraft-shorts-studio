@@ -149,7 +149,7 @@ def main():
     by={k:i for i,(_,k,*_) in enumerate(edits)}
     def sound(angle_id,f,key,gain=.41,speed=1,secs=.91):
         cue(by[angle_id],f,key,gain,speed,secs)
-    for name in ('placeBoat','leapOut','bowDraw','incoming','boltRun','revealGun','night','lid','rush','hole','castRod','swimOff','guardCat','greenLight','lonelyStone','follow','reveal','bidder','oneBlock'):
+    for name in ('approach','leapOut','bowDraw','incoming','boltRun','revealGun','night','lid','rush','hole','castRod','swimOff','guardCat','greenLight','lonelyStone','follow','reveal','bidder','oneBlock'):
         sound(name,.04,'entity/player/attack/sweep1',.165,1.14)
     sound('approach',.12,'step/grass1',.34)
     sound('approach',.32,'step/grass2',.31)
