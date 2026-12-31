@@ -99,6 +99,9 @@ def race(frame,t):
     gold="#ffe479"
     title = "TRAVEL TIME" if t<20.5 else "SERVER  /  %d ms"%clock if clock<100 else "HE WINS BY 40 ms"
     label(title,360,151,gold,4.7)
+    if 20.5<=t<25.02:
+        replay = "YOU CLICK AT 0 ms" if clock < 50 else "HE CLICKS AT 50 ms" if clock<100 else "YOU 100 ms   HIM 60 ms"
+        label(replay,360,431,gold,4.1)
     for k,(name,color,start,travel) in enumerate([("YOU","#ff6862",0,100),("HIM","#5cefff",50,10)]):
         y=224+k*88
         rgb=tuple(bytes.fromhex(color[1:])[::-1])
@@ -194,7 +197,7 @@ def main():
                 scale = 6.1 + .65*math.sin(math.pi*min(1,(t-t0+.01)/.18))
                 paste_center(im,render_line((badge,),0,scale,ink,0),172)
             if t >= 49.75:
-                paste_center(im,render_line(("0 ms","PING?"),0,6.7,"#69fff4",0),183)
+                paste_center(im,render_line(("NICE","TRY!"),0,6.7,"#69fff4",0),183)
 
             # Word-highlighted bouncing captions during Brian's speech; comment hook on payoff tail!
             if t <= 49.55:

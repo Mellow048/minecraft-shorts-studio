@@ -38,7 +38,7 @@
   [
     8.89,
     "reach",
-    "YOUR SCREEN",
+    "CLIENT REPLAY",
     0.08
   ],
   [
@@ -62,7 +62,7 @@
   [
     16.37,
     "runone",
-    "CLIENT > SERVER",
+    "CLIENT TO SERVER",
     0
   ],
   [
@@ -104,7 +104,7 @@
   [
     26.29,
     "smooth",
-    "YOUR CLIENT",
+    "CLIENT = YOUR GAME",
     0
   ],
   [
@@ -152,13 +152,13 @@
   [
     36.77,
     "runone",
-    "SHARED WORLD",
+    "WORLD SLOWS DOWN",
     0
   ],
   [
     38.52,
     "fix",
-    "BACK TO 20 TPS",
+    "20 TICKS / SECOND",
     0
   ],
   [
@@ -181,9 +181,9 @@
   ],
   [
     43.79,
-    "carry",
+    "stairs",
     "",
-    0
+    0.05
   ],
   [
     45.61,

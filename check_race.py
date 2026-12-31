@@ -54,6 +54,10 @@ def main():
         "lufs": float(m_i[-1]) if m_i else None,
         "true_peak_db": float(m_tp[-1]) if m_tp else None,
     }
+    for key, start, length in [('speech', 0, 48), ('tail',49.6,1.86)]:
+        audio = samples(src)
+        segment = audio[int(start * 12000):int((start+length) * 12000)]
+        report[key+'_rms_dbfs'] = round(20*np.log10(float(np.mean(segment**2))**.5),2)
     print(json.dumps(report, indent=2))
     Path("result/qa.json").write_text(json.dumps(report, indent=2))
     assert (w, h, fps) == (720, 1280, 60)

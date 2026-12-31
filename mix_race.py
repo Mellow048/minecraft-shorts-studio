@@ -113,7 +113,7 @@ def main():
             print("Substitution", key)
             key = "random/pop"
         for i,t in enumerate(cues):
-            level = .14 if key.startswith("step") else .22 if "mob/" in key or "sweep" in key else .35
+            level = .21 if key.startswith("step") else .30 if "mob/" in key or "sweep" in key else .46
             hit(t,key,level,.88+(i%4)*.105,.85)
             hits.append(t)
     Path("result/mix.json").write_text(json.dumps(dict(voice=db(v),music=db(bgm),effects=db(sfx_bus),hits=len(hits))))
