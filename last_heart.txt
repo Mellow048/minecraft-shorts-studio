@@ -1,0 +1,13 @@
+Freeze. What's in my hand? A totem. Now watch me die.
+I was one hit from death, sprinting across this lava bridge. I switched to my totem just before his axe came down.
+I sent him the replay. He sent me his.
+Look at my hand. A sword!
+How can two recordings of the same fight disagree?
+Watch it in slow motion.
+My game, the client, shows the swap immediately. But it also has to send that change to the server.
+While that message is still traveling, his hit gets processed. The server checks both hands. Sword. Empty. I'm dead.
+Then my swap arrives. Great timing.
+That's network lag. And even at two hundred frames a second, that message still takes time.
+So we ran it back. Same bridge. Same axe. Except this time, I put the totem in my other hand before the fight.
+He lands the hit. My totem pops. I get one swing.
+He should've brought one too.

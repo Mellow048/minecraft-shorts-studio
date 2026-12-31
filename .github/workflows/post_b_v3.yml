@@ -1,4 +1,4 @@
-name: Cut and review Packet Race
+name: Cut and review Last Heart
 on:
   workflow_dispatch:
     inputs:
@@ -59,10 +59,10 @@ jobs:
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
               Path('items').mkdir(exist_ok=True)
-              for n in ['diamond', 'oak_planks', 'oak_boat']:
+              for n in ['totem_of_undying','netherite_axe','diamond_sword']:
                   kind = 'block' if n == 'oak_planks' else 'item'
                   Path('items/' + n + '.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
-          txt = Path('mix_race.py').read_text()
+          txt = Path('mix_heart.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
               short = k[17:-4]
@@ -74,18 +74,29 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result
-          cp race.json result/
+          cp duel.json result/
           mkdir -p result/plans
           find raw -name plan.json | while read -r plan; do
             cp "$plan" "result/plans/$(basename "$(dirname "$plan")").json"
           done
-          python3 mix_race.py
-          python3 race.py
-          python3 check_race.py
+          cp last_heart.txt result/
+          cp voice/b.json result/words.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          paths = list(Path("raw").rglob("*.mp4"))
+          for _,take,_,_,_ in json.load(open("duel.json")):
+              assert any(f.stem==take for f in paths),take
+          assert json.load(open('voice/b.json'))[0]['text'].lower().strip('.,!')=='freeze'
+          PY
+          python3 mix_heart.py
+          python3 heart.py
+          python3 verify_heart.py
+          cp duel.json result/shot-order.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lag-master
+          name: heart-master
           if-no-files-found: error
           path: result/
           retention-days: 5
