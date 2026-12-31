@@ -146,8 +146,8 @@ def main():
     cue(25,.86,'mob/endermen/portal',.42,.95)
     # Each take is tied to the spoken phrase by its own simulation range.
     by={k:i for i,(_,k,*_) in enumerate(edits)}
-    def sound(n,f,key,gain=.41,speed=1,secs=.91):
-        cue(by[n],f,key,gain,speed,secs)
+    def sound(angle_id,f,key,gain=.41,speed=1,secs=.91):
+        cue(by[angle_id],f,key,gain,speed,secs)
     for name in ('placeBoat','leapOut','bowDraw','incoming','boltRun','revealGun','night','lid','rush','hole','castRod','swimOff','guardCat','greenLight','lonelyStone','follow','reveal','bidder','oneBlock'):
         sound(name,.04,'entity/player/attack/sweep1',.165,1.14)
     sound('placeBoat',.37,'dig/wood2',.42)
@@ -157,7 +157,7 @@ def main():
     sound('bowDraw',.34,'random/click',.39)
     sound('incoming',.34,'random/bow',.62)
     sound('incoming',.68,'random/bowhit1',.44)
-    for segment in ['boltRun','findHelp','follow','tracks','delivery','road']:
+    for segment in ['boltRun','findHelp','follow','tracks','delivery']:
         for i in range(5):sound(segment,.02+i*.19,['step/grass2','step/grass1'][i%2],.31,.94+(i%3)*.08)
     sound('revealGun',.32,'mob/irongolem/walk2',.4)
     sound('revealGun',.52,'item/crossbow/loading_end',.55)
@@ -167,8 +167,8 @@ def main():
     for i,f in enumerate([.12,.37,.62,.87]):
         sound('mine',f,['dig/grass1','dig/grass2','dig/grass3','dig/grass4'][i],.58,.88+i*.08)
     sound('lid',.49,'dig/grass1',.51)
-    for n in ('insideDirt','digging'):
-        for f in (.11,.52,.85):sound(n,f,'dig/grass3',.37,.71)
+    for angle_id in ('insideDirt','digging'):
+        for f in (.11,.52,.85):sound(angle_id,f,'dig/grass3',.37,.71)
     sound('crack',.41,'dig/grass4',.63)
     sound('crack',.61,'mob/zombie/say2',.39,1.1)
     for segname in ('rush','pile','hole'):
