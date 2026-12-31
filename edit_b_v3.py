@@ -20,7 +20,7 @@ PAYOFF_TAIL_S = 2.54
 # (start_s, clip_name, top_badge, offset_s_or_tail)
 SHOTS_B_V3 = [
     (0.00,  "open_pay",         "",                       0.00),  # clean in-world TOLL: 1 DIAMOND!
-    (1.62,  "bridge_sweep",     "TOLL BRIDGE",            0.00),
+    (1.62,  "bridge_sweep",     "",                       0.00),  # in-world TOLL: 1 DIAMOND stays crisp with zero overlap!
     (3.15,  "house_to_village", "HOME  <->  VILLAGE",     0.00),
     (4.55,  "pay_again",        "PAY AGAIN?",             0.00),
     (6.66,  "chop_tree",        "",                       0.00),
@@ -220,7 +220,7 @@ def main():
             # Dynamic badge text (live 1..5 diamond counter & laugh quote swap!)
             dyn_badge = badge
             if clip == "sale1_offer":
-                step = min(5, 1 + int((t - 17.55) / 0.24))
+                step = min(5, 1 + int((t - 17.55) / 0.12))
                 dyn_badge = f"{step} / 5 DIAMONDS" if step < 5 else "5 DIAMONDS!"
             elif clip == "owner_laugh" and t >= 36.35:
                 dyn_badge = "\"HOW U GET HOME?\""

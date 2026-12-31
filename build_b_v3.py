@@ -58,10 +58,10 @@ def give(who, what):
 
 
 def world_town_and_bridge(s, with_bridge=True, with_chop_tree=False):
-    # Flat world, river z=-4..+4
-    add_fill(s, -27, -1, -24, 27, -1, 25, "grass_block")
-    add_fill(s, -26, -2, -4, 26, -2, 4, "sand")
-    add_fill(s, -26, -1, -4, 26, -1, 4, "water")
+    # Expanded flat world + endless river stretching far past camera horizon!
+    add_fill(s, -46, -1, -34, 46, -1, 34, "grass_block")
+    add_fill(s, -46, -2, -4, 46, -2, 4, "sand")
+    add_fill(s, -46, -1, -4, 46, -1, 4, "water")
     # Consistent village & home paths
     add_fill(s, -18, -1, -8, 18, -1, -7, "dirt_path")
     add_fill(s, -18, -1, 8, 18, -1, 9, "dirt_path")
@@ -74,9 +74,43 @@ def world_town_and_bridge(s, with_bridge=True, with_chop_tree=False):
     # Chest FAR west away from both actors & ferry dock
     add_put(s, -4, 0, 6, "chest[facing=south]")
     # Shore sugar cane (clear of camera lines)
-    for x in (-12, -9, -6, 11, 14):
+    for x in (-16, -12, -9, -6, 11, 14, 17):
         add_put(s, x, 0, 5, "sugar_cane")
         add_put(s, x, 0, -5, "sugar_cane")
+    # Dense tall forest + rocky cliff boulders sealing BOTH ends of the river (no walking around!)
+    forest_trees = [
+        # West river wall / end (visible straight down the river in open_pay & house_to_village!)
+        (-19, -7, 6, "spruce"), (-22, -4, 7, "oak"), (-23, 0, 7, "spruce"), (-22, 4, 6, "oak"),
+        (-19, 7, 6, "spruce"), (-26, -6, 8, "oak"), (-27, -1, 8, "spruce"), (-27, 3, 7, "oak"),
+        (-25, 8, 7, "spruce"), (-31, -4, 8, "spruce"), (-32, 0, 9, "oak"), (-31, 4, 8, "spruce"),
+        (-35, -2, 8, "oak"), (-35, 2, 8, "spruce"), (-20, -13, 6, "oak"), (-25, -13, 7, "spruce"),
+        (-20, 13, 6, "spruce"), (-25, 13, 7, "oak"),
+        # East river wall / end (visible straight down the river from the dock & boat rides!)
+        (19, -7, 6, "oak"), (22, -4, 7, "spruce"), (23, 0, 7, "oak"), (22, 4, 6, "spruce"),
+        (19, 7, 6, "oak"), (26, -6, 8, "spruce"), (27, -1, 8, "oak"), (27, 3, 7, "spruce"),
+        (25, 8, 7, "oak"), (31, -4, 8, "oak"), (32, 0, 9, "spruce"), (31, 4, 8, "oak"),
+        (35, -2, 8, "spruce"), (35, 2, 8, "oak"), (20, -13, 6, "spruce"), (25, -13, 7, "oak"),
+        (20, 13, 6, "oak"), (25, 13, 7, "spruce"),
+        # Far north & south horizon tree line
+        (-10, -23, 7, "spruce"), (0, -24, 7, "oak"), (10, -23, 7, "spruce"),
+        (-10, 23, 7, "oak"), (0, 24, 7, "spruce"), (10, 23, 7, "oak"),
+    ]
+    for fx, fz, fh, kind in forest_trees:
+        log = "spruce_log" if kind == "spruce" else "oak_log"
+        leaf = "spruce_leaves[persistent=true]" if kind == "spruce" else "oak_leaves[persistent=true]"
+        add_fill(s, fx, 0, fz, fx, fh - 1, fz, log)
+        add_fill(s, fx - 2, fh - 3, fz - 2, fx + 2, fh - 2, fz + 2, leaf)
+        add_fill(s, fx - 1, fh - 1, fz - 1, fx + 1, fh, fz + 1, leaf)
+        add_put(s, fx, fh + 1, fz, leaf)
+    # Stone / mossy cliff ledges blocking riverbanks beyond x=±24
+    for sx in (-25, 25):
+        add_fill(s, sx - 2, 0, -9, sx + 2, 1, -5, "cobblestone")
+        add_fill(s, sx - 2, 0, 5, sx + 2, 1, 9, "cobblestone")
+        add_fill(s, sx - 1, 2, -8, sx + 1, 2, -6, "mossy_cobblestone")
+        add_fill(s, sx - 1, 2, 6, sx + 1, 2, 8, "mossy_cobblestone")
+        # Low wooden fallen logs / rocks right across end of river so nobody walks past!
+        add_fill(s, sx, 0, -4, sx, 0, 4, "spruce_log")
+        add_fill(s, sx + (-1 if sx < 0 else 1), 0, -4, sx + (-1 if sx < 0 else 1), 1, 4, "cobblestone")
     # Cozy home house (+Z bank) + lived-in village (-Z bank)
     houses = [
         (0, 15, "oak", "dark_oak_planks"),
@@ -186,7 +220,7 @@ def build_b1():
     p["setup"].append(give("@p", "diamond"))
     p["props"].append({
         "id": "sign_toll", "text": "TOLL: 1 DIAMOND", "color": "gold", "bold": True, "size": 0.25,
-        "at": [0.0, 3.65, 4.0], "in": {"t": 0, "anim": "none"},
+        "at": [0.0, 3.65, 3.2], "in": {"t": 0, "anim": "none"},
     })
     # Mid-payment opening (0..38)
     add_ev(p, 2, "!walkmob tag:owner 0 2.0 0.08")
@@ -299,13 +333,13 @@ def build_b3():
         {"id": "sign_after", "text": "OWNER: HERO", "color": "green", "bold": True, "size": 0.26,
          "at": [0.0, 3.65, 4.0], "in": {"t": 326, "anim": "pop"}},
     ])
-    # EXACTLY FIVE (5) glowing diamonds popped in one-by-one in a super clear arc!
+    # EXACTLY FIVE (5) glowing diamonds pop in FAST (t=1,3,5,7,9) so ALL 5 shine together > 1 full second!
     five_pts = [
-        (2,  [2.42, 1.50, 5.15]),
-        (6,  [2.68, 1.76, 5.10]),
-        (10, [2.98, 1.88, 5.05]),
-        (14, [3.28, 1.76, 5.10]),
-        (18, [3.54, 1.50, 5.15]),
+        (1,  [2.42, 1.50, 5.15]),
+        (3,  [2.68, 1.76, 5.10]),
+        (5,  [2.98, 1.88, 5.05]),
+        (7,  [3.28, 1.76, 5.10]),
+        (9,  [3.54, 1.50, 5.15]),
     ]
     for idx, (tin, pos) in enumerate(five_pts):
         p["props"].append({
@@ -401,6 +435,8 @@ def build_b4():
         add_ev(p, 4 + i * 3,
                f"fill ~-1 ~-1 ~{z} ~1 ~3 ~{z} air destroy",
                f"fill ~-1 ~-1 ~{z} ~1 ~-1 ~{z} water")
+    # Clear dropped demolition debris before owner_laugh so no stray fence item sits under captions!
+    add_ev(p, 31, "kill @e[type=item]")
     # 2. Owner LAUGHS STRAIGHT AT CAMERA: 4 energetic jump + crouch cycles!
     add_ev(p, 32, "!face tag:owner 0.9 2.4")
     for jt in (34, 48, 62):
