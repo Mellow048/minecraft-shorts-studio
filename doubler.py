@@ -348,8 +348,8 @@ def gui_chest(im, gx, gy, title, item=False, count=None):
         blend_rgba(im, diamond_sprite(), cx - 16, cy - 16)
         if count is not None:
             s = str(count)
-            tw = mc_text_width(s, 2.5)
-            draw_mc_text(im, s, cx + 20 - tw, cy + 0, px=2.5, rgb=(255, 255, 255), shadow=True)
+            tw = mc_text_width(s, 2.0)
+            draw_mc_text(im, s, cx + 20 - tw, cy - 2, px=2.0, rgb=(255, 255, 255), shadow=True)
 
 
 def flash(im, t, t0, color_bgr=(68, 228, 255), strength=0.24, decay=11.0, dur=0.22):
