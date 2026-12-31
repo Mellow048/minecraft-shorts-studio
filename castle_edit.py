@@ -234,7 +234,7 @@ def main():
                 sign(poster,"THEY STOLE IT!",180)
                 cv2.imwrite("result/SmartMobs-cover.jpg",cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
-            if j==0: sign(im,"SMART MOBS?",158)
+            if j<=1: sign(im,"SMARTER MOBS?",158)
             elif badge:sign(im,badge,168)
             if clip in ("mad","landlord"):price(im)
             if clip=="stack":

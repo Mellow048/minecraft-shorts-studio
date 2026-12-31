@@ -58,7 +58,7 @@ def main():
         seg = np.tile(seg, (reps, 1))
     seg = seg[:n].copy()
     # Normalize music bed by RMS directly to 0.088 (~ -20.4 dBFS -> super audible under Brian!)
-    seg *= (0.095 / rms(seg))
+    seg *= (0.093 / rms(seg))
     # Gentle musical ducking (never buries it!): 0.85 during speech (~ -21.8 dBFS), 1.45 between/ending (~ -17 dBFS)
     duck = 1.25 - 0.40 * np.clip(venv, 0.0, 1.0)
     for shot in (6,10,18,30,32,49,50):
@@ -66,7 +66,7 @@ def main():
         hi=int(edits[shot+1][0]*SR)
         duck[lo:hi] *= .54 if shot in (30,49) else .79
     c = int(tail*SR)
-    duck[c:] = 1.43
+    duck[c:] = 1.28
     fi = min(n, int(0.25 * SR))
     duck[:fi] *= np.linspace(0.6, 1.0, fi)
     fo = min(n, int(0.65 * SR))
