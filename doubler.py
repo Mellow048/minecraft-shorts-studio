@@ -691,7 +691,7 @@ def main():
         dz = min(0.115, max(0.055, 0.030 * dur))
         for f in range(f0, f1):
             pos = src_start + (f - f0)
-            while read < pos and read < cnt:
+            while read < pos and read < cnt - 1:
                 ok, frm = vid.read()
                 assert ok, (clip, read, pos)
                 read += 1
