@@ -10,6 +10,7 @@ def word(i):
 tail=(order[-1]['offset']+order[-1]['duration'])/1e7
 edits=[]
 def cut(i,name,first,last,label='',shift=-.056):
+    if 32<=i<=82: i-=5
     edits.append([round(word(i)+shift,4) if edits else 0,name,label,first,last])
 cut(0,'goFace',0,25)
 cut(3,'high',3,30,shift=.18)
@@ -20,9 +21,8 @@ cut(18,'climb',2,34,shift=.16)
 cut(19,'bash',6,31,shift=.066)
 cut(20,'brick',1,32,shift=0.36)
 cut(22,'grow',3,79,shift=0.19)
-cut(27,'keep',1,30,shift=-.3)
-cut(29,'emptyLot',1,45)
-cut(32,'draw',1,28)
+cut(26,'keep',1,30,shift=-.29)
+cut(27,'draw',1,28)
 cut(36,'miss',3,27)
 cut(40,'guard',4,26)
 cut(45,'whizz',1,13,shift=-0.32)
@@ -43,8 +43,10 @@ def at(phrase,name,a,b,offset=-.05):
     norm=lambda s:re.sub('[^a-z]','',s.lower())
     j=next(i for i in range(83,len(order)) if norm(' '.join(x['text'] for x in order[i:i+10])).startswith(norm(phrase)))
     cut(j,name,a,b,shift=offset)
-at("meanwhile","placeBoat",1,27)
-at("villager in","sitting",1,23)
+cut(83,'emptyLot',1,45,shift=-.03)
+at("meanwhile","approach",0,33)
+at("in my boat","sitting",2,23)
+
 at("climbed","leapOut",2,26,-.12)
 at("pulled","bowDraw",.05,26)
 at("shot at","incoming",1,21,-.19)

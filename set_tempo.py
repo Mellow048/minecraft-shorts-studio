@@ -25,5 +25,13 @@ for i,space in [(16,.18),(19,.27),(45,.13),(53,.15),(75,.14),(83,.11),(110,.39),
         v[where:where+130]=(v[where:where+130]*np.linspace(0,1,130)).astype(v.dtype)
     v=np.concatenate([v[:where],np.zeros(round(space*hz),dtype=v.dtype),v[where:]])
     for w in marks[i:]:w['offset']+=int(1e7*space)
+# Move the complete sunrise line, cutting in the two sentence gaps.
+def gap(i):
+    return round(hz*(marks[i-1]['offset']+marks[i-1]['duration']+marks[i]['offset'])/2e7)
+a,b,c=map(gap,[27,32,83])
+v=np.concatenate([v[:a],v[b:c],v[a:b],v[c:]])
+for m in marks[27:32]:m['offset']+=round((c-b)*1e7/hz)
+for m in marks[32:83]:m['offset']-=round((b-a)*1e7/hz)
+marks[27:83]=marks[32:83]+marks[27:32]
 wavfile.write("voice/main.wav",hz,v)
 path.write_text(json.dumps(marks))

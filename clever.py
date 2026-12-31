@@ -12,7 +12,7 @@ def drop(tag,x,y,z,item,t):
 def volley(t,x,y,z,v):
     ev(t,f'summon arrow ~{x} ~{y} ~{z} {{NoGravity:1b,Motion:[0d,0d,{v}d],pickup:0b}}')
 def boat():
-    scene('boat',(0,0,4.8),(0,1,0),168)
+    scene('boat',(0,0,8.2),(0,1,0),182)
     q.append(give('@p','oak_boat'))
     worker(0,0,.14,'bob',0)
     act(2,'look',at=[0,.26,.19])
@@ -25,7 +25,7 @@ def boat():
     path(40,'bob',15,[0,.17,.14],[.64,1.23,.14],[1.28,.88,.4],[1.63,0,.88])
     ev(56,'!face tag:bob 0 5')
     ev(60,give(target('bob'),'bow'),'!aim tag:bob')
-    drop('weapon',1.23,1.23,1.26,'bow',60)
+
     ev(79,'!unaim tag:bob')
     volley(79,1.14,1.29,1.36,0.0)
     ev(80,'data merge entity @e[type=arrow,limit=1] {Motion:[-0.37d,0.028d,1.1d]}')
@@ -50,6 +50,13 @@ def boat():
     angle('findHelp',97,128,[1,3.74,4.26,0,1,12.76],[-.11,3,10.54,.31,1.56,17.38],72)
     angle('revealGun',124,156,[.41,3.03,14.33,.5,2.08,18.42],[1.26,1.67,14.78,.7,1.76,18.46],72)
     angle('ironBolt',139,163,[2.36,1.45,14.68,.78,1.78,18.07],[.82,1.58,13.88,.81,1.83,18.27],65)
+    for e in p['events']+p['actions']:e['t']+=14
+    for c in p['cameras']:
+        c['from']+=14
+        c['to']+=14
+        for key in c['keys']:key['t']+=14
+    p['actions'].insert(0,dict(t=1,do='sprint',to=[0,0,4.8],speed=1.0))
+    angle('approach',1,35,[5.8,2.22,5.05,0,1.1,4.22],[4.1,1.79,2.89,0,.96,2.17],82)
     save(p)
 def pit():
     scene('pit',(0,0,0),(0,-3,0),193,14300)
