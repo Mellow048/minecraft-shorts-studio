@@ -64,8 +64,7 @@ jobs:
                   Path('items/' + n + '.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               for n in ['hotbar','hotbar_selection','hotbar_offhand_left','heart/container','heart/full']:
                   Path('items/'+n.split('/')[-1]+'.png').write_bytes(z.read('assets/minecraft/textures/gui/sprites/hud/'+n+'.png'))
-              sign=next(x for x in z.namelist() if x.endswith('/entity/signs/oak.png') or x.endswith('/entity/signs/standing/oak.png'))
-              Path('items/oak.png').write_bytes(z.read(sign))
+              Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
           txt = Path('mix_heart.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue

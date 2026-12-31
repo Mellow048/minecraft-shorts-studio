@@ -112,13 +112,12 @@ from functools import lru_cache
 
 @lru_cache(maxsize=72)
 def oak_board(words):
-    # Preserve the original sign's 24 x 12 front UV. Trim height for one line.
-    raw=Image.open("items/oak.png").convert("RGBA")
-    unit=raw.width//64
-    front=raw.crop((2*unit,2*unit,26*unit,14*unit))
+    # Two plank courses, at source pixel boundaries.
+    front=Image.open("items/oak.png").convert("RGBA").crop((0,0,16,8))
     width=max(310,min(608,len(words)*31+94))
-    wood=front.resize((width,round(width/2)),Image.Resampling.NEAREST).convert('RGB')
-    wood=wood.crop((0,0,width,92))
+    plank=front.resize((184,92),Image.Resampling.NEAREST).convert('RGB')
+    wood=Image.new("RGB",(width,92))
+    for offset in range(0,width,184):wood.paste(plank,(offset,0))
     patch=np.array(wood)[:,:,::-1].copy()
     patch[:5]=np.minimum(patch[:5]*1.23,255).astype(np.uint8)
     patch[-7:]=patch[-7:]*.55
