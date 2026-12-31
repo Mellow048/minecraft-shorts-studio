@@ -6,11 +6,15 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
+        options: [ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
 permissions:
   contents: read
 jobs:
   record:
+    strategy:
+      fail-fast: false
+      matrix:
+        take: ${{ fromJSON(inputs.stage == 'ember' && '["ember_run","ember_hit","ember_duel","ember_save"]' || format('["{0}"]', inputs.stage)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
@@ -47,15 +51,18 @@ jobs:
           ./gradlew --console=plain classes
       - name: Capture
         env:
-          SCENE: ${{ inputs.stage || 'market' }}
+          SCENE: ${{ matrix.take }}
         run: |
           test -e "plans/$SCENE.json"
           xvfb-run -a -s "-screen 0 1280x1024x24 +extension GLX +render -noreset" bash wrap.sh
+      - name: Contact print each new angle
+        run: python3 proof.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: footage-${{ inputs.stage || 'market' }}
+          name: footage-${{ matrix.take }}
           path: |
+            proofs/*.jpg
             out/*/*.mp4
             out/*/*.json
             camera/engine/run/scene-engine/game.log

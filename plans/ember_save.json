@@ -1,0 +1,1178 @@
+{
+  "name": "ember_save",
+  "length": 166,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      -0.43,
+      0,
+      -2.36
+    ],
+    "face": [
+      0.35,
+      1.25,
+      0
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/owner.png",
+    "model": "wide",
+    "people": {
+      "fox": "../skins/hero.png"
+    }
+  },
+  "setup": [
+    "time set 12200",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "fill ~-29 ~-6 ~-38 ~29 ~-1 ~38 air",
+    "fill ~-29 ~-6 ~-38 ~29 ~-6 ~38 lava",
+    "fill ~-2 ~-2 ~-35 ~2 ~-1 ~35 polished_blackstone_bricks",
+    "fill ~-1 ~-1 ~-35 ~1 ~-1 ~35 deepslate_tiles",
+    "setblock ~-2 ~-1 ~-33 ochre_froglight",
+    "fill ~-2 ~-5 ~-33 ~-2 ~-2 ~-33 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-33 ochre_froglight",
+    "fill ~2 ~-5 ~-33 ~2 ~-2 ~-33 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-33 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-29 ochre_froglight",
+    "fill ~-2 ~-5 ~-29 ~-2 ~-2 ~-29 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-29 ochre_froglight",
+    "fill ~2 ~-5 ~-29 ~2 ~-2 ~-29 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-29 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-25 ochre_froglight",
+    "fill ~-2 ~-5 ~-25 ~-2 ~-2 ~-25 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-25 ochre_froglight",
+    "fill ~2 ~-5 ~-25 ~2 ~-2 ~-25 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-25 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-21 ochre_froglight",
+    "fill ~-2 ~-5 ~-21 ~-2 ~-2 ~-21 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-21 ochre_froglight",
+    "fill ~2 ~-5 ~-21 ~2 ~-2 ~-21 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-21 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-17 ochre_froglight",
+    "fill ~-2 ~-5 ~-17 ~-2 ~-2 ~-17 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-17 ochre_froglight",
+    "fill ~2 ~-5 ~-17 ~2 ~-2 ~-17 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-17 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-13 ochre_froglight",
+    "fill ~-2 ~-5 ~-13 ~-2 ~-2 ~-13 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-13 ochre_froglight",
+    "fill ~2 ~-5 ~-13 ~2 ~-2 ~-13 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-13 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-9 ochre_froglight",
+    "fill ~-2 ~-5 ~-9 ~-2 ~-2 ~-9 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-9 ochre_froglight",
+    "fill ~2 ~-5 ~-9 ~2 ~-2 ~-9 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-9 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-5 ochre_froglight",
+    "fill ~-2 ~-5 ~-5 ~-2 ~-2 ~-5 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-5 ochre_froglight",
+    "fill ~2 ~-5 ~-5 ~2 ~-2 ~-5 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-5 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~-1 ochre_froglight",
+    "fill ~-2 ~-5 ~-1 ~-2 ~-2 ~-1 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~-1 ochre_froglight",
+    "fill ~2 ~-5 ~-1 ~2 ~-2 ~-1 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~-1 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~3 ochre_froglight",
+    "fill ~-2 ~-5 ~3 ~-2 ~-2 ~3 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~3 ochre_froglight",
+    "fill ~2 ~-5 ~3 ~2 ~-2 ~3 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~3 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~7 ochre_froglight",
+    "fill ~-2 ~-5 ~7 ~-2 ~-2 ~7 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~7 ochre_froglight",
+    "fill ~2 ~-5 ~7 ~2 ~-2 ~7 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~7 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~11 ochre_froglight",
+    "fill ~-2 ~-5 ~11 ~-2 ~-2 ~11 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~11 ochre_froglight",
+    "fill ~2 ~-5 ~11 ~2 ~-2 ~11 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~11 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~15 ochre_froglight",
+    "fill ~-2 ~-5 ~15 ~-2 ~-2 ~15 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~15 ochre_froglight",
+    "fill ~2 ~-5 ~15 ~2 ~-2 ~15 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~15 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~19 ochre_froglight",
+    "fill ~-2 ~-5 ~19 ~-2 ~-2 ~19 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~19 ochre_froglight",
+    "fill ~2 ~-5 ~19 ~2 ~-2 ~19 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~19 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~23 ochre_froglight",
+    "fill ~-2 ~-5 ~23 ~-2 ~-2 ~23 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~23 ochre_froglight",
+    "fill ~2 ~-5 ~23 ~2 ~-2 ~23 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~23 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~27 ochre_froglight",
+    "fill ~-2 ~-5 ~27 ~-2 ~-2 ~27 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~27 ochre_froglight",
+    "fill ~2 ~-5 ~27 ~2 ~-2 ~27 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~27 cracked_deepslate_tiles",
+    "setblock ~-2 ~-1 ~31 ochre_froglight",
+    "fill ~-2 ~-5 ~31 ~-2 ~-2 ~31 chiseled_polished_blackstone",
+    "setblock ~2 ~-1 ~31 ochre_froglight",
+    "fill ~2 ~-5 ~31 ~2 ~-2 ~31 chiseled_polished_blackstone",
+    "setblock ~0 ~-1 ~31 cracked_deepslate_tiles",
+    "fill ~-20 ~-6 ~-36 ~-14 ~13 ~-32 basalt",
+    "fill ~-19 ~14 ~-35 ~-16 ~15 ~-33 blackstone",
+    "fill ~-10 ~-6 ~-34 ~-10 ~-3 ~-34 polished_basalt",
+    "fill ~-12 ~-6 ~-34 ~-12 ~1 ~-34 polished_basalt",
+    "fill ~-17 ~-6 ~-33 ~-11 ~4 ~-29 basalt",
+    "fill ~-16 ~5 ~-32 ~-13 ~6 ~-30 blackstone",
+    "fill ~-10 ~-6 ~-31 ~-10 ~4 ~-31 lava",
+    "fill ~-10 ~-6 ~-31 ~-10 ~1 ~-31 polished_basalt",
+    "setblock ~-10 ~2 ~-31 magma_block",
+    "fill ~-12 ~-6 ~-31 ~-12 ~-4 ~-31 polished_basalt",
+    "setblock ~-12 ~-3 ~-31 magma_block",
+    "fill ~-19 ~-6 ~-30 ~-13 ~16 ~-26 basalt",
+    "fill ~-18 ~17 ~-29 ~-15 ~18 ~-27 blackstone",
+    "fill ~-10 ~-6 ~-28 ~-10 ~1 ~-28 polished_basalt",
+    "fill ~-12 ~-6 ~-28 ~-12 ~-5 ~-28 polished_basalt",
+    "fill ~-21 ~-6 ~-27 ~-15 ~8 ~-23 basalt",
+    "fill ~-20 ~9 ~-26 ~-17 ~10 ~-24 blackstone",
+    "fill ~-14 ~-6 ~-25 ~-14 ~8 ~-25 lava",
+    "fill ~-10 ~-6 ~-25 ~-10 ~0 ~-25 polished_basalt",
+    "setblock ~-10 ~1 ~-25 magma_block",
+    "fill ~-12 ~-6 ~-25 ~-12 ~-1 ~-25 polished_basalt",
+    "setblock ~-12 ~0 ~-25 magma_block",
+    "fill ~-18 ~-6 ~-24 ~-12 ~15 ~-20 basalt",
+    "fill ~-17 ~16 ~-23 ~-14 ~17 ~-21 blackstone",
+    "fill ~-10 ~-6 ~-22 ~-10 ~-1 ~-22 polished_basalt",
+    "fill ~-12 ~-6 ~-22 ~-12 ~-1 ~-22 polished_basalt",
+    "fill ~-18 ~-6 ~-21 ~-12 ~17 ~-17 basalt",
+    "fill ~-17 ~18 ~-20 ~-14 ~19 ~-18 blackstone",
+    "fill ~-11 ~-6 ~-19 ~-11 ~17 ~-19 lava",
+    "fill ~-10 ~-6 ~-19 ~-10 ~0 ~-19 polished_basalt",
+    "setblock ~-10 ~1 ~-19 magma_block",
+    "fill ~-12 ~-6 ~-19 ~-12 ~-1 ~-19 polished_basalt",
+    "setblock ~-12 ~0 ~-19 magma_block",
+    "fill ~-23 ~-6 ~-18 ~-17 ~16 ~-14 basalt",
+    "fill ~-22 ~17 ~-17 ~-19 ~18 ~-15 blackstone",
+    "fill ~-10 ~-6 ~-16 ~-10 ~-5 ~-16 polished_basalt",
+    "fill ~-12 ~-6 ~-16 ~-12 ~1 ~-16 polished_basalt",
+    "fill ~-18 ~-6 ~-15 ~-12 ~3 ~-11 basalt",
+    "fill ~-17 ~4 ~-14 ~-14 ~5 ~-12 blackstone",
+    "fill ~-10 ~-6 ~-13 ~-10 ~-2 ~-13 polished_basalt",
+    "setblock ~-10 ~-1 ~-13 magma_block",
+    "fill ~-12 ~-6 ~-13 ~-12 ~-3 ~-13 polished_basalt",
+    "setblock ~-12 ~-2 ~-13 magma_block",
+    "fill ~-21 ~-6 ~-12 ~-15 ~16 ~-8 basalt",
+    "fill ~-20 ~17 ~-11 ~-17 ~18 ~-9 blackstone",
+    "fill ~-10 ~-6 ~-10 ~-10 ~0 ~-10 polished_basalt",
+    "fill ~-12 ~-6 ~-10 ~-12 ~-5 ~-10 polished_basalt",
+    "fill ~-23 ~-6 ~-9 ~-17 ~14 ~-5 basalt",
+    "fill ~-22 ~15 ~-8 ~-19 ~16 ~-6 blackstone",
+    "fill ~-10 ~-6 ~-7 ~-10 ~0 ~-7 polished_basalt",
+    "setblock ~-10 ~1 ~-7 magma_block",
+    "fill ~-12 ~-6 ~-7 ~-12 ~-5 ~-7 polished_basalt",
+    "setblock ~-12 ~-4 ~-7 magma_block",
+    "fill ~-19 ~-6 ~-6 ~-13 ~11 ~-2 basalt",
+    "fill ~-18 ~12 ~-5 ~-15 ~13 ~-3 blackstone",
+    "fill ~-10 ~-6 ~-4 ~-10 ~1 ~-4 polished_basalt",
+    "fill ~-12 ~-6 ~-4 ~-12 ~-5 ~-4 polished_basalt",
+    "fill ~-18 ~-6 ~-3 ~-12 ~8 ~1 basalt",
+    "fill ~-17 ~9 ~-2 ~-14 ~10 ~0 blackstone",
+    "fill ~-10 ~-6 ~-1 ~-10 ~-2 ~-1 polished_basalt",
+    "setblock ~-10 ~-1 ~-1 magma_block",
+    "fill ~-12 ~-6 ~-1 ~-12 ~-2 ~-1 polished_basalt",
+    "setblock ~-12 ~-1 ~-1 magma_block",
+    "fill ~-19 ~-6 ~0 ~-13 ~3 ~4 basalt",
+    "fill ~-18 ~4 ~1 ~-15 ~5 ~3 blackstone",
+    "fill ~-12 ~-6 ~2 ~-12 ~3 ~2 lava",
+    "fill ~-10 ~-6 ~2 ~-10 ~0 ~2 polished_basalt",
+    "fill ~-12 ~-6 ~2 ~-12 ~-3 ~2 polished_basalt",
+    "fill ~-20 ~-6 ~3 ~-14 ~10 ~7 basalt",
+    "fill ~-19 ~11 ~4 ~-16 ~12 ~6 blackstone",
+    "fill ~-13 ~-6 ~5 ~-13 ~10 ~5 lava",
+    "fill ~-10 ~-6 ~5 ~-10 ~-3 ~5 polished_basalt",
+    "setblock ~-10 ~-2 ~5 magma_block",
+    "fill ~-12 ~-6 ~5 ~-12 ~-5 ~5 polished_basalt",
+    "setblock ~-12 ~-4 ~5 magma_block",
+    "fill ~-21 ~-6 ~6 ~-15 ~14 ~10 basalt",
+    "fill ~-20 ~15 ~7 ~-17 ~16 ~9 blackstone",
+    "fill ~-10 ~-6 ~8 ~-10 ~1 ~8 polished_basalt",
+    "fill ~-12 ~-6 ~8 ~-12 ~-2 ~8 polished_basalt",
+    "fill ~-17 ~-6 ~9 ~-11 ~5 ~13 basalt",
+    "fill ~-16 ~6 ~10 ~-13 ~7 ~12 blackstone",
+    "fill ~-10 ~-6 ~11 ~-10 ~5 ~11 lava",
+    "fill ~-10 ~-6 ~11 ~-10 ~-1 ~11 polished_basalt",
+    "setblock ~-10 ~0 ~11 magma_block",
+    "fill ~-12 ~-6 ~11 ~-12 ~-1 ~11 polished_basalt",
+    "setblock ~-12 ~0 ~11 magma_block",
+    "fill ~-19 ~-6 ~12 ~-13 ~12 ~16 basalt",
+    "fill ~-18 ~13 ~13 ~-15 ~14 ~15 blackstone",
+    "fill ~-10 ~-6 ~14 ~-10 ~-3 ~14 polished_basalt",
+    "fill ~-12 ~-6 ~14 ~-12 ~-2 ~14 polished_basalt",
+    "fill ~-20 ~-6 ~15 ~-14 ~6 ~19 basalt",
+    "fill ~-19 ~7 ~16 ~-16 ~8 ~18 blackstone",
+    "fill ~-10 ~-6 ~17 ~-10 ~0 ~17 polished_basalt",
+    "setblock ~-10 ~1 ~17 magma_block",
+    "fill ~-12 ~-6 ~17 ~-12 ~0 ~17 polished_basalt",
+    "setblock ~-12 ~1 ~17 magma_block",
+    "fill ~-23 ~-6 ~18 ~-17 ~4 ~22 basalt",
+    "fill ~-22 ~5 ~19 ~-19 ~6 ~21 blackstone",
+    "fill ~-16 ~-6 ~20 ~-16 ~4 ~20 lava",
+    "fill ~-10 ~-6 ~20 ~-10 ~-4 ~20 polished_basalt",
+    "fill ~-12 ~-6 ~20 ~-12 ~0 ~20 polished_basalt",
+    "fill ~-18 ~-6 ~21 ~-12 ~11 ~25 basalt",
+    "fill ~-17 ~12 ~22 ~-14 ~13 ~24 blackstone",
+    "fill ~-11 ~-6 ~23 ~-11 ~11 ~23 lava",
+    "fill ~-10 ~-6 ~23 ~-10 ~1 ~23 polished_basalt",
+    "setblock ~-10 ~2 ~23 magma_block",
+    "fill ~-12 ~-6 ~23 ~-12 ~-1 ~23 polished_basalt",
+    "setblock ~-12 ~0 ~23 magma_block",
+    "fill ~-17 ~-6 ~24 ~-11 ~7 ~28 basalt",
+    "fill ~-16 ~8 ~25 ~-13 ~9 ~27 blackstone",
+    "fill ~-10 ~-6 ~26 ~-10 ~7 ~26 lava",
+    "fill ~-10 ~-6 ~26 ~-10 ~-5 ~26 polished_basalt",
+    "fill ~-12 ~-6 ~26 ~-12 ~-1 ~26 polished_basalt",
+    "fill ~-22 ~-6 ~27 ~-16 ~7 ~31 basalt",
+    "fill ~-21 ~8 ~28 ~-18 ~9 ~30 blackstone",
+    "fill ~-10 ~-6 ~29 ~-10 ~-2 ~29 polished_basalt",
+    "setblock ~-10 ~-1 ~29 magma_block",
+    "fill ~-12 ~-6 ~29 ~-12 ~-5 ~29 polished_basalt",
+    "setblock ~-12 ~-4 ~29 magma_block",
+    "fill ~-17 ~-6 ~30 ~-11 ~10 ~34 basalt",
+    "fill ~-16 ~11 ~31 ~-13 ~12 ~33 blackstone",
+    "fill ~-10 ~-6 ~32 ~-10 ~1 ~32 polished_basalt",
+    "fill ~-12 ~-6 ~32 ~-12 ~0 ~32 polished_basalt",
+    "fill ~-7 ~-5 ~-21 ~-3 ~10 ~-17 polished_blackstone_bricks",
+    "fill ~-7 ~8 ~-21 ~-3 ~8 ~-17 warped_planks",
+    "fill ~-6 ~1 ~-22 ~-4 ~6 ~-22 red_concrete",
+    "fill ~-5 ~3 ~-22 ~-5 ~5 ~-22 gold_block",
+    "fill ~-7 ~10 ~-21 ~-7 ~12 ~-21 chiseled_polished_blackstone",
+    "setblock ~-7 ~13 ~-21 soul_campfire",
+    "fill ~-7 ~10 ~-17 ~-7 ~12 ~-17 chiseled_polished_blackstone",
+    "setblock ~-7 ~13 ~-17 soul_campfire",
+    "fill ~-3 ~10 ~-21 ~-3 ~12 ~-21 chiseled_polished_blackstone",
+    "setblock ~-3 ~13 ~-21 soul_campfire",
+    "fill ~-3 ~10 ~-17 ~-3 ~12 ~-17 chiseled_polished_blackstone",
+    "setblock ~-3 ~13 ~-17 soul_campfire",
+    "fill ~-6 ~11 ~-20 ~-4 ~11 ~-18 lava",
+    "fill ~-2 ~7 ~-19 ~-2 ~8 ~-19 iron_bars",
+    "setblock ~-2 ~6 ~-19 soul_lantern[hanging=true]",
+    "fill ~-5 ~9 ~-19 ~5 ~10 ~-19 warped_planks",
+    "fill ~-2 ~8 ~-19 ~2 ~8 ~-19 gilded_blackstone",
+    "fill ~-7 ~-5 ~13 ~-3 ~10 ~17 polished_blackstone_bricks",
+    "fill ~-7 ~8 ~13 ~-3 ~8 ~17 warped_planks",
+    "fill ~-6 ~1 ~12 ~-4 ~6 ~12 red_concrete",
+    "fill ~-5 ~3 ~12 ~-5 ~5 ~12 gold_block",
+    "fill ~-7 ~10 ~13 ~-7 ~12 ~13 chiseled_polished_blackstone",
+    "setblock ~-7 ~13 ~13 soul_campfire",
+    "fill ~-7 ~10 ~17 ~-7 ~12 ~17 chiseled_polished_blackstone",
+    "setblock ~-7 ~13 ~17 soul_campfire",
+    "fill ~-3 ~10 ~13 ~-3 ~12 ~13 chiseled_polished_blackstone",
+    "setblock ~-3 ~13 ~13 soul_campfire",
+    "fill ~-3 ~10 ~17 ~-3 ~12 ~17 chiseled_polished_blackstone",
+    "setblock ~-3 ~13 ~17 soul_campfire",
+    "fill ~-6 ~11 ~14 ~-4 ~11 ~16 lava",
+    "fill ~-2 ~7 ~15 ~-2 ~8 ~15 iron_bars",
+    "setblock ~-2 ~6 ~15 soul_lantern[hanging=true]",
+    "fill ~-5 ~9 ~15 ~5 ~10 ~15 warped_planks",
+    "fill ~-2 ~8 ~15 ~2 ~8 ~15 gilded_blackstone",
+    "fill ~-5 ~-6 ~-11 ~-5 ~2 ~-11 polished_blackstone_bricks",
+    "setblock ~-5 ~3 ~-11 fire",
+    "fill ~-5 ~-6 ~9 ~-5 ~2 ~9 polished_blackstone_bricks",
+    "setblock ~-5 ~3 ~9 fire",
+    "fill ~13 ~-6 ~-36 ~19 ~17 ~-32 basalt",
+    "fill ~14 ~18 ~-35 ~17 ~19 ~-33 blackstone",
+    "fill ~10 ~-6 ~-34 ~10 ~-4 ~-34 polished_basalt",
+    "fill ~12 ~-6 ~-34 ~12 ~-4 ~-34 polished_basalt",
+    "fill ~17 ~-6 ~-33 ~23 ~8 ~-29 basalt",
+    "fill ~18 ~9 ~-32 ~21 ~10 ~-30 blackstone",
+    "fill ~10 ~-6 ~-31 ~10 ~1 ~-31 polished_basalt",
+    "setblock ~10 ~2 ~-31 magma_block",
+    "fill ~12 ~-6 ~-31 ~12 ~0 ~-31 polished_basalt",
+    "setblock ~12 ~1 ~-31 magma_block",
+    "fill ~13 ~-6 ~-30 ~19 ~3 ~-26 basalt",
+    "fill ~14 ~4 ~-29 ~17 ~5 ~-27 blackstone",
+    "fill ~10 ~-6 ~-28 ~10 ~-4 ~-28 polished_basalt",
+    "fill ~12 ~-6 ~-28 ~12 ~-5 ~-28 polished_basalt",
+    "fill ~13 ~-6 ~-27 ~19 ~13 ~-23 basalt",
+    "fill ~14 ~14 ~-26 ~17 ~15 ~-24 blackstone",
+    "fill ~10 ~-6 ~-25 ~10 ~-5 ~-25 polished_basalt",
+    "setblock ~10 ~-4 ~-25 magma_block",
+    "fill ~12 ~-6 ~-25 ~12 ~-5 ~-25 polished_basalt",
+    "setblock ~12 ~-4 ~-25 magma_block",
+    "fill ~14 ~-6 ~-24 ~20 ~17 ~-20 basalt",
+    "fill ~15 ~18 ~-23 ~18 ~19 ~-21 blackstone",
+    "fill ~13 ~-6 ~-22 ~13 ~17 ~-22 lava",
+    "fill ~10 ~-6 ~-22 ~10 ~-2 ~-22 polished_basalt",
+    "fill ~12 ~-6 ~-22 ~12 ~-4 ~-22 polished_basalt",
+    "fill ~13 ~-6 ~-21 ~19 ~5 ~-17 basalt",
+    "fill ~14 ~6 ~-20 ~17 ~7 ~-18 blackstone",
+    "fill ~10 ~-6 ~-19 ~10 ~-5 ~-19 polished_basalt",
+    "setblock ~10 ~-4 ~-19 magma_block",
+    "fill ~12 ~-6 ~-19 ~12 ~0 ~-19 polished_basalt",
+    "setblock ~12 ~1 ~-19 magma_block",
+    "fill ~12 ~-6 ~-18 ~18 ~10 ~-14 basalt",
+    "fill ~13 ~11 ~-17 ~16 ~12 ~-15 blackstone",
+    "fill ~10 ~-6 ~-16 ~10 ~-4 ~-16 polished_basalt",
+    "fill ~12 ~-6 ~-16 ~12 ~0 ~-16 polished_basalt",
+    "fill ~14 ~-6 ~-15 ~20 ~6 ~-11 basalt",
+    "fill ~15 ~7 ~-14 ~18 ~8 ~-12 blackstone",
+    "fill ~10 ~-6 ~-13 ~10 ~1 ~-13 polished_basalt",
+    "setblock ~10 ~2 ~-13 magma_block",
+    "fill ~12 ~-6 ~-13 ~12 ~0 ~-13 polished_basalt",
+    "setblock ~12 ~1 ~-13 magma_block",
+    "fill ~12 ~-6 ~-12 ~18 ~5 ~-8 basalt",
+    "fill ~13 ~6 ~-11 ~16 ~7 ~-9 blackstone",
+    "fill ~10 ~-6 ~-10 ~10 ~1 ~-10 polished_basalt",
+    "fill ~12 ~-6 ~-10 ~12 ~1 ~-10 polished_basalt",
+    "fill ~11 ~-6 ~-9 ~17 ~9 ~-5 basalt",
+    "fill ~12 ~10 ~-8 ~15 ~11 ~-6 blackstone",
+    "fill ~10 ~-6 ~-7 ~10 ~9 ~-7 lava",
+    "fill ~10 ~-6 ~-7 ~10 ~-1 ~-7 polished_basalt",
+    "setblock ~10 ~0 ~-7 magma_block",
+    "fill ~12 ~-6 ~-7 ~12 ~-4 ~-7 polished_basalt",
+    "setblock ~12 ~-3 ~-7 magma_block",
+    "fill ~11 ~-6 ~-6 ~17 ~9 ~-2 basalt",
+    "fill ~12 ~10 ~-5 ~15 ~11 ~-3 blackstone",
+    "fill ~10 ~-6 ~-4 ~10 ~-2 ~-4 polished_basalt",
+    "fill ~12 ~-6 ~-4 ~12 ~-4 ~-4 polished_basalt",
+    "fill ~17 ~-6 ~-3 ~23 ~17 ~1 basalt",
+    "fill ~18 ~18 ~-2 ~21 ~19 ~0 blackstone",
+    "fill ~10 ~-6 ~-1 ~10 ~0 ~-1 polished_basalt",
+    "setblock ~10 ~1 ~-1 magma_block",
+    "fill ~12 ~-6 ~-1 ~12 ~-5 ~-1 polished_basalt",
+    "setblock ~12 ~-4 ~-1 magma_block",
+    "fill ~13 ~-6 ~0 ~19 ~12 ~4 basalt",
+    "fill ~14 ~13 ~1 ~17 ~14 ~3 blackstone",
+    "fill ~12 ~-6 ~2 ~12 ~12 ~2 lava",
+    "fill ~10 ~-6 ~2 ~10 ~-5 ~2 polished_basalt",
+    "fill ~12 ~-6 ~2 ~12 ~1 ~2 polished_basalt",
+    "fill ~16 ~-6 ~3 ~22 ~10 ~7 basalt",
+    "fill ~17 ~11 ~4 ~20 ~12 ~6 blackstone",
+    "fill ~15 ~-6 ~5 ~15 ~10 ~5 lava",
+    "fill ~10 ~-6 ~5 ~10 ~-5 ~5 polished_basalt",
+    "setblock ~10 ~-4 ~5 magma_block",
+    "fill ~12 ~-6 ~5 ~12 ~-2 ~5 polished_basalt",
+    "setblock ~12 ~-1 ~5 magma_block",
+    "fill ~12 ~-6 ~6 ~18 ~12 ~10 basalt",
+    "fill ~13 ~13 ~7 ~16 ~14 ~9 blackstone",
+    "fill ~10 ~-6 ~8 ~10 ~-2 ~8 polished_basalt",
+    "fill ~12 ~-6 ~8 ~12 ~-3 ~8 polished_basalt",
+    "fill ~16 ~-6 ~9 ~22 ~12 ~13 basalt",
+    "fill ~17 ~13 ~10 ~20 ~14 ~12 blackstone",
+    "fill ~15 ~-6 ~11 ~15 ~12 ~11 lava",
+    "fill ~10 ~-6 ~11 ~10 ~1 ~11 polished_basalt",
+    "setblock ~10 ~2 ~11 magma_block",
+    "fill ~12 ~-6 ~11 ~12 ~-5 ~11 polished_basalt",
+    "setblock ~12 ~-4 ~11 magma_block",
+    "fill ~15 ~-6 ~12 ~21 ~11 ~16 basalt",
+    "fill ~16 ~12 ~13 ~19 ~13 ~15 blackstone",
+    "fill ~14 ~-6 ~14 ~14 ~11 ~14 lava",
+    "fill ~10 ~-6 ~14 ~10 ~-4 ~14 polished_basalt",
+    "fill ~12 ~-6 ~14 ~12 ~-4 ~14 polished_basalt",
+    "fill ~11 ~-6 ~15 ~17 ~11 ~19 basalt",
+    "fill ~12 ~12 ~16 ~15 ~13 ~18 blackstone",
+    "fill ~10 ~-6 ~17 ~10 ~-3 ~17 polished_basalt",
+    "setblock ~10 ~-2 ~17 magma_block",
+    "fill ~12 ~-6 ~17 ~12 ~-3 ~17 polished_basalt",
+    "setblock ~12 ~-2 ~17 magma_block",
+    "fill ~14 ~-6 ~18 ~20 ~13 ~22 basalt",
+    "fill ~15 ~14 ~19 ~18 ~15 ~21 blackstone",
+    "fill ~10 ~-6 ~20 ~10 ~-5 ~20 polished_basalt",
+    "fill ~12 ~-6 ~20 ~12 ~1 ~20 polished_basalt",
+    "fill ~14 ~-6 ~21 ~20 ~8 ~25 basalt",
+    "fill ~15 ~9 ~22 ~18 ~10 ~24 blackstone",
+    "fill ~13 ~-6 ~23 ~13 ~8 ~23 lava",
+    "fill ~10 ~-6 ~23 ~10 ~1 ~23 polished_basalt",
+    "setblock ~10 ~2 ~23 magma_block",
+    "fill ~12 ~-6 ~23 ~12 ~-1 ~23 polished_basalt",
+    "setblock ~12 ~0 ~23 magma_block",
+    "fill ~12 ~-6 ~24 ~18 ~13 ~28 basalt",
+    "fill ~13 ~14 ~25 ~16 ~15 ~27 blackstone",
+    "fill ~10 ~-6 ~26 ~10 ~-4 ~26 polished_basalt",
+    "fill ~12 ~-6 ~26 ~12 ~-3 ~26 polished_basalt",
+    "fill ~11 ~-6 ~27 ~17 ~10 ~31 basalt",
+    "fill ~12 ~11 ~28 ~15 ~12 ~30 blackstone",
+    "fill ~10 ~-6 ~29 ~10 ~10 ~29 lava",
+    "fill ~10 ~-6 ~29 ~10 ~-4 ~29 polished_basalt",
+    "setblock ~10 ~-3 ~29 magma_block",
+    "fill ~12 ~-6 ~29 ~12 ~-5 ~29 polished_basalt",
+    "setblock ~12 ~-4 ~29 magma_block",
+    "fill ~14 ~-6 ~30 ~20 ~17 ~34 basalt",
+    "fill ~15 ~18 ~31 ~18 ~19 ~33 blackstone",
+    "fill ~13 ~-6 ~32 ~13 ~17 ~32 lava",
+    "fill ~10 ~-6 ~32 ~10 ~0 ~32 polished_basalt",
+    "fill ~12 ~-6 ~32 ~12 ~-5 ~32 polished_basalt",
+    "fill ~3 ~-5 ~-21 ~7 ~10 ~-17 polished_blackstone_bricks",
+    "fill ~3 ~8 ~-21 ~7 ~8 ~-17 warped_planks",
+    "fill ~4 ~1 ~-22 ~6 ~6 ~-22 red_concrete",
+    "fill ~5 ~3 ~-22 ~5 ~5 ~-22 gold_block",
+    "fill ~3 ~10 ~-21 ~3 ~12 ~-21 chiseled_polished_blackstone",
+    "setblock ~3 ~13 ~-21 soul_campfire",
+    "fill ~3 ~10 ~-17 ~3 ~12 ~-17 chiseled_polished_blackstone",
+    "setblock ~3 ~13 ~-17 soul_campfire",
+    "fill ~7 ~10 ~-21 ~7 ~12 ~-21 chiseled_polished_blackstone",
+    "setblock ~7 ~13 ~-21 soul_campfire",
+    "fill ~7 ~10 ~-17 ~7 ~12 ~-17 chiseled_polished_blackstone",
+    "setblock ~7 ~13 ~-17 soul_campfire",
+    "fill ~4 ~11 ~-20 ~6 ~11 ~-18 lava",
+    "fill ~2 ~7 ~-19 ~2 ~8 ~-19 iron_bars",
+    "setblock ~2 ~6 ~-19 soul_lantern[hanging=true]",
+    "fill ~-5 ~9 ~-19 ~5 ~10 ~-19 warped_planks",
+    "fill ~-2 ~8 ~-19 ~2 ~8 ~-19 gilded_blackstone",
+    "fill ~3 ~-5 ~13 ~7 ~10 ~17 polished_blackstone_bricks",
+    "fill ~3 ~8 ~13 ~7 ~8 ~17 warped_planks",
+    "fill ~4 ~1 ~12 ~6 ~6 ~12 red_concrete",
+    "fill ~5 ~3 ~12 ~5 ~5 ~12 gold_block",
+    "fill ~3 ~10 ~13 ~3 ~12 ~13 chiseled_polished_blackstone",
+    "setblock ~3 ~13 ~13 soul_campfire",
+    "fill ~3 ~10 ~17 ~3 ~12 ~17 chiseled_polished_blackstone",
+    "setblock ~3 ~13 ~17 soul_campfire",
+    "fill ~7 ~10 ~13 ~7 ~12 ~13 chiseled_polished_blackstone",
+    "setblock ~7 ~13 ~13 soul_campfire",
+    "fill ~7 ~10 ~17 ~7 ~12 ~17 chiseled_polished_blackstone",
+    "setblock ~7 ~13 ~17 soul_campfire",
+    "fill ~4 ~11 ~14 ~6 ~11 ~16 lava",
+    "fill ~2 ~7 ~15 ~2 ~8 ~15 iron_bars",
+    "setblock ~2 ~6 ~15 soul_lantern[hanging=true]",
+    "fill ~-5 ~9 ~15 ~5 ~10 ~15 warped_planks",
+    "fill ~-2 ~8 ~15 ~2 ~8 ~15 gilded_blackstone",
+    "fill ~5 ~-6 ~-11 ~5 ~2 ~-11 polished_blackstone_bricks",
+    "setblock ~5 ~3 ~-11 fire",
+    "fill ~5 ~-6 ~9 ~5 ~2 ~9 polished_blackstone_bricks",
+    "setblock ~5 ~3 ~9 fire",
+    "item replace entity @p weapon.mainhand with netherite_axe",
+    "item replace entity @e[tag=fox,limit=1] weapon.mainhand with diamond_sword",
+    "item replace entity @p armor.head with netherite_helmet",
+    "item replace entity @p armor.chest with netherite_chestplate",
+    "item replace entity @p armor.feet with netherite_boots",
+    "team add duel",
+    "team modify duel collisionRule never",
+    "team join duel @p",
+    "team join duel @e[tag=fox,limit=1]"
+  ],
+  "people": [
+    {
+      "id": "fox",
+      "at": [
+        0.35,
+        0,
+        0
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "!face tag:fox 0 -4"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "item replace entity @e[tag=fox,limit=1] weapon.offhand with totem_of_undying"
+      ]
+    },
+    {
+      "t": 18,
+      "cmd": [
+        "!pose tag:fox CROUCHING"
+      ]
+    },
+    {
+      "t": 23,
+      "cmd": [
+        "!pose tag:fox STANDING"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "!pose tag:fox CROUCHING"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "!pose tag:fox STANDING"
+      ]
+    },
+    {
+      "t": 39,
+      "cmd": [
+        "!face tag:fox 0 -4"
+      ]
+    },
+    {
+      "t": 63,
+      "cmd": [
+        "damage @e[tag=fox,limit=1] 3 player_attack by @p"
+      ]
+    },
+    {
+      "t": 64,
+      "cmd": [
+        "particle crit ~0 ~1 ~0 0.32 0.47 0.26 0.08 21 force"
+      ]
+    },
+    {
+      "t": 64,
+      "cmd": [
+        "item replace entity @e[tag=fox,limit=1] weapon.offhand with air"
+      ]
+    },
+    {
+      "t": 65,
+      "cmd": [
+        "particle totem_of_undying ~0.4 ~1 ~0 0.32 0.47 0.26 0.08 150 force"
+      ]
+    },
+    {
+      "t": 68,
+      "cmd": [
+        "particle happy_villager ~0.4 ~1 ~0 0.32 0.47 0.26 0.08 32 force"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "particle totem_of_undying ~0.4 ~1 ~0 0.32 0.47 0.26 0.08 90 force"
+      ]
+    },
+    {
+      "t": 75,
+      "cmd": [
+        "!walkmob tag:fox -0.34 -1.45 0.165"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "!face tag:fox -.43 -3"
+      ]
+    },
+    {
+      "t": 87,
+      "cmd": [
+        "!face tag:fox -.43 -3"
+      ]
+    },
+    {
+      "t": 88,
+      "cmd": [
+        "particle sweep_attack ~-.45 ~1.22 ~-2.1 0 0 0 0 1 force"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "particle crit ~-0.46 ~1.2 ~-2.32 0.32 0.47 0.26 0.08 32 force"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "execute as @p run data get entity @s Health"
+      ]
+    },
+    {
+      "t": 106,
+      "cmd": [
+        "!face tag:fox -6 -2.4"
+      ]
+    },
+    {
+      "t": 119,
+      "cmd": [
+        "particle lava ~-4 ~-4 ~-2.45 0.32 0.47 0.26 0.08 42 force"
+      ]
+    },
+    {
+      "t": 121,
+      "cmd": [
+        "particle large_smoke ~-4 ~-4 ~-2.45 0.32 0.47 0.26 0.08 32 force"
+      ]
+    },
+    {
+      "t": 135,
+      "cmd": [
+        "!face tag:fox 0 4"
+      ]
+    },
+    {
+      "t": 135,
+      "cmd": [
+        "!pose tag:fox CROUCHING"
+      ]
+    },
+    {
+      "t": 140,
+      "cmd": [
+        "!pose tag:fox STANDING"
+      ]
+    },
+    {
+      "t": 145,
+      "cmd": [
+        "!pose tag:fox CROUCHING"
+      ]
+    },
+    {
+      "t": 150,
+      "cmd": [
+        "!pose tag:fox STANDING"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "t": 1,
+      "do": "look",
+      "at": [
+        0.35,
+        1.25,
+        0
+      ]
+    },
+    {
+      "t": 37,
+      "do": "swing"
+    },
+    {
+      "t": 62,
+      "do": "swing"
+    },
+    {
+      "t": 90,
+      "do": "swing"
+    },
+    {
+      "t": 91,
+      "do": "walk",
+      "to": [
+        -5.6,
+        0,
+        -2.65
+      ],
+      "look": "keep"
+    },
+    {
+      "t": 93,
+      "do": "jump"
+    },
+    {
+      "t": 100,
+      "do": "look",
+      "at": [
+        0.32,
+        1.25,
+        -1.45
+      ]
+    }
+  ],
+  "props": [],
+  "cameras": [
+    {
+      "name": "choiceB",
+      "from": 2,
+      "to": 37,
+      "keys": [
+        {
+          "t": 2,
+          "pos": [
+            -2.14,
+            1.25,
+            -1.24
+          ],
+          "look": [
+            0.35,
+            1,
+            0
+          ],
+          "fov": 60
+        },
+        {
+          "t": 37,
+          "pos": [
+            -1.51,
+            1.04,
+            -1.09
+          ],
+          "look": [
+            0.13,
+            0.91,
+            0
+          ],
+          "fov": 60
+        }
+      ]
+    },
+    {
+      "name": "gripB",
+      "from": 8,
+      "to": 43,
+      "keys": [
+        {
+          "t": 8,
+          "pos": [
+            1.65,
+            1.08,
+            -1.68
+          ],
+          "look": [
+            0.58,
+            1,
+            0
+          ],
+          "fov": 59
+        },
+        {
+          "t": 43,
+          "pos": [
+            1.39,
+            1.17,
+            -1.3
+          ],
+          "look": [
+            0.63,
+            0.93,
+            0
+          ],
+          "fov": 59
+        }
+      ]
+    },
+    {
+      "name": "eyesB",
+      "from": 12,
+      "to": 48,
+      "keys": [
+        {
+          "t": 12,
+          "pos": [
+            0.52,
+            1.64,
+            -1.54
+          ],
+          "look": [
+            0.35,
+            1.45,
+            0
+          ],
+          "fov": 61
+        },
+        {
+          "t": 48,
+          "pos": [
+            -0.04,
+            1.48,
+            -1.32
+          ],
+          "look": [
+            0.31,
+            1.39,
+            0
+          ],
+          "fov": 61
+        }
+      ]
+    },
+    {
+      "name": "enemyB",
+      "from": 17,
+      "to": 49,
+      "keys": [
+        {
+          "t": 17,
+          "pos": [
+            1.01,
+            1.17,
+            -0.38
+          ],
+          "look": [
+            -0.45,
+            1.2,
+            -2.38
+          ],
+          "fov": 62
+        },
+        {
+          "t": 49,
+          "pos": [
+            0.43,
+            1.54,
+            -0.58
+          ],
+          "look": [
+            -0.47,
+            1.29,
+            -2.36
+          ],
+          "fov": 62
+        }
+      ]
+    },
+    {
+      "name": "standoffB",
+      "from": 23,
+      "to": 68,
+      "keys": [
+        {
+          "t": 23,
+          "pos": [
+            5.08,
+            2.46,
+            1
+          ],
+          "look": [
+            0,
+            1,
+            -1.11
+          ],
+          "fov": 73
+        },
+        {
+          "t": 68,
+          "pos": [
+            4.16,
+            1.32,
+            -1
+          ],
+          "look": [
+            0,
+            1.08,
+            -1.06
+          ],
+          "fov": 73
+        }
+      ]
+    },
+    {
+      "name": "emptyB",
+      "from": 34,
+      "to": 64,
+      "keys": [
+        {
+          "t": 34,
+          "pos": [
+            -1.52,
+            0.91,
+            -1.93
+          ],
+          "look": [
+            0.21,
+            0.89,
+            0
+          ],
+          "fov": 67
+        },
+        {
+          "t": 64,
+          "pos": [
+            -1.17,
+            1.05,
+            -1.28
+          ],
+          "look": [
+            0.11,
+            0.97,
+            0
+          ],
+          "fov": 67
+        }
+      ]
+    },
+    {
+      "name": "bladeB",
+      "from": 38,
+      "to": 69,
+      "keys": [
+        {
+          "t": 38,
+          "pos": [
+            1.86,
+            1.39,
+            -1.79
+          ],
+          "look": [
+            0.61,
+            1,
+            0
+          ],
+          "fov": 64
+        },
+        {
+          "t": 69,
+          "pos": [
+            1.46,
+            0.74,
+            -1.31
+          ],
+          "look": [
+            0.67,
+            0.96,
+            0
+          ],
+          "fov": 64
+        }
+      ]
+    },
+    {
+      "name": "strikeB",
+      "from": 47,
+      "to": 81,
+      "keys": [
+        {
+          "t": 47,
+          "pos": [
+            -3.97,
+            1.39,
+            -1
+          ],
+          "look": [
+            0,
+            1,
+            -1.18
+          ],
+          "fov": 75
+        },
+        {
+          "t": 81,
+          "pos": [
+            -3.47,
+            0.79,
+            -0.63
+          ],
+          "look": [
+            0,
+            1.12,
+            -1.05
+          ],
+          "fov": 75
+        }
+      ]
+    },
+    {
+      "name": "popB",
+      "from": 55,
+      "to": 91,
+      "keys": [
+        {
+          "t": 55,
+          "pos": [
+            2.98,
+            1.1,
+            -2.88
+          ],
+          "look": [
+            0.23,
+            1,
+            -0.3
+          ],
+          "fov": 67
+        },
+        {
+          "t": 91,
+          "pos": [
+            2.35,
+            1.56,
+            -3.76
+          ],
+          "look": [
+            0.02,
+            1.18,
+            -0.68
+          ],
+          "fov": 67
+        }
+      ]
+    },
+    {
+      "name": "counterB",
+      "from": 73,
+      "to": 105,
+      "keys": [
+        {
+          "t": 73,
+          "pos": [
+            3.47,
+            2.03,
+            -1.07
+          ],
+          "look": [
+            -0.17,
+            1.18,
+            -1.56
+          ],
+          "fov": 74
+        },
+        {
+          "t": 105,
+          "pos": [
+            3.82,
+            1.24,
+            -2.09
+          ],
+          "look": [
+            -1.02,
+            1.14,
+            -2
+          ],
+          "fov": 74
+        }
+      ]
+    },
+    {
+      "name": "cliffB",
+      "from": 87,
+      "to": 131,
+      "keys": [
+        {
+          "t": 87,
+          "pos": [
+            -2.38,
+            6.63,
+            -2.81
+          ],
+          "look": [
+            -1,
+            0,
+            -2.16
+          ],
+          "fov": 80
+        },
+        {
+          "t": 131,
+          "pos": [
+            -3.99,
+            6.45,
+            -2.04
+          ],
+          "look": [
+            -3,
+            -1.37,
+            -2.31
+          ],
+          "fov": 80
+        }
+      ]
+    },
+    {
+      "name": "fallB",
+      "from": 99,
+      "to": 144,
+      "keys": [
+        {
+          "t": 99,
+          "pos": [
+            -8,
+            1.2,
+            0.29
+          ],
+          "look": [
+            -2.18,
+            1,
+            -2.35
+          ],
+          "fov": 78
+        },
+        {
+          "t": 144,
+          "pos": [
+            -7.81,
+            -2.4,
+            -0.46
+          ],
+          "look": [
+            -4.25,
+            -4.57,
+            -2.67
+          ],
+          "fov": 78
+        }
+      ]
+    },
+    {
+      "name": "burnB",
+      "from": 119,
+      "to": 162,
+      "keys": [
+        {
+          "t": 119,
+          "pos": [
+            -5.61,
+            -3.6,
+            -0.48
+          ],
+          "look": [
+            -4.21,
+            -4.3,
+            -2.72
+          ],
+          "fov": 79
+        },
+        {
+          "t": 162,
+          "pos": [
+            -6.63,
+            -3.18,
+            -2.6
+          ],
+          "look": [
+            -4.14,
+            -4.3,
+            -2.41
+          ],
+          "fov": 79
+        }
+      ]
+    },
+    {
+      "name": "victoryB",
+      "from": 133,
+      "to": 165,
+      "keys": [
+        {
+          "t": 133,
+          "pos": [
+            -0.19,
+            1.37,
+            2.43
+          ],
+          "look": [
+            -0.34,
+            1.06,
+            -1.45
+          ],
+          "fov": 65
+        },
+        {
+          "t": 165,
+          "pos": [
+            -0.55,
+            0.96,
+            1.55
+          ],
+          "look": [
+            -0.31,
+            1.23,
+            -1.38
+          ],
+          "fov": 65
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 12200
+  },
+  "rules": {
+    "freezeFluids": true,
+    "deadPlayerStays": true
+  }
+}
