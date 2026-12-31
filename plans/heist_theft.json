@@ -462,7 +462,8 @@
     "summon enderman ~33 ~0 ~-12 {Tags:[\"friend1\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
     "summon enderman ~34 ~0 ~-12 {Tags:[\"friend2\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
     "summon enderman ~35 ~0 ~-12 {Tags:[\"friend3\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
-    "summon enderman ~36 ~0 ~-12 {Tags:[\"friend4\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}"
+    "summon enderman ~36 ~0 ~-12 {Tags:[\"friend4\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "time set 13600"
   ],
   "people": [],
   "events": [
@@ -488,6 +489,18 @@
       "t": 39,
       "cmd": [
         "data merge entity @e[tag=sneak,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 39,
+      "cmd": [
+        "!face tag:sneak -1 6"
+      ]
+    },
+    {
+      "t": 42,
+      "cmd": [
+        "particle end_rod ~-1.11 ~1.1 ~1.48 .28 .32 .28 .05 8 force"
       ]
     },
     {
@@ -543,6 +556,18 @@
       "t": 93,
       "cmd": [
         "data merge entity @e[tag=sneak,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 93,
+      "cmd": [
+        "!face tag:sneak -1 6"
+      ]
+    },
+    {
+      "t": 96,
+      "cmd": [
+        "particle end_rod ~-1.11 ~1.1 ~1.48 .28 .32 .28 .05 8 force"
       ]
     },
     {
@@ -715,7 +740,98 @@
       ]
     }
   ],
-  "props": [],
+  "props": [
+    {
+      "id": "brick39",
+      "item": "stone_bricks",
+      "bright": true,
+      "size": 0.86,
+      "at": [
+        -2,
+        1.47,
+        0.46
+      ],
+      "in": {
+        "t": 39,
+        "anim": "none"
+      },
+      "out": {
+        "t": 55,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 7,
+          "offset": [
+            0.47,
+            0.44999999999999996,
+            0.5750000000000002
+          ]
+        },
+        {
+          "t": 15,
+          "offset": [
+            0.94,
+            -0.44999999999999996,
+            1.1500000000000001
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brick93",
+      "item": "stone_bricks",
+      "bright": true,
+      "size": 0.86,
+      "at": [
+        -2,
+        1.47,
+        0.46
+      ],
+      "in": {
+        "t": 93,
+        "anim": "none"
+      },
+      "out": {
+        "t": 109,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 7,
+          "offset": [
+            0.47,
+            0.44999999999999996,
+            0.5750000000000002
+          ]
+        },
+        {
+          "t": 15,
+          "offset": [
+            0.94,
+            -0.44999999999999996,
+            1.1500000000000001
+          ]
+        }
+      ]
+    }
+  ],
   "cameras": [
     {
       "name": "visitor",
@@ -754,71 +870,71 @@
     },
     {
       "name": "reach",
-      "from": 26,
-      "to": 57,
+      "from": 24,
+      "to": 53,
       "keys": [
         {
-          "t": 26,
+          "t": 24,
           "pos": [
-            -4.38,
-            1.5,
-            4.21
+            -1.97,
+            2.26,
+            5.36
           ],
           "look": [
-            -1.42,
-            1.51,
-            1
+            -1.29,
+            1.49,
+            0.9
           ],
-          "fov": 76
+          "fov": 68
         },
         {
-          "t": 57,
+          "t": 53,
           "pos": [
-            -3.48,
-            1.28,
-            3.75
+            -1.73,
+            2,
+            5.11
           ],
           "look": [
-            -1.35,
-            1.57,
-            0.96
+            -1.49,
+            1.37,
+            0.75
           ],
-          "fov": 76
+          "fov": 68
         }
       ]
     },
     {
       "name": "stoneLift",
       "from": 34,
-      "to": 58,
+      "to": 60,
       "keys": [
         {
           "t": 34,
           "pos": [
-            -1.76,
-            1.27,
-            3.96
+            0.44,
+            1.45,
+            4.7
           ],
           "look": [
-            -0.87,
+            -1.41,
             1.42,
-            1.04
+            0.93
           ],
-          "fov": 66
+          "fov": 71
         },
         {
-          "t": 58,
+          "t": 60,
           "pos": [
-            -1.54,
+            0.04,
             1.66,
-            3.51
+            4.14
           ],
           "look": [
-            -1.01,
-            1.55,
-            1.04
+            -1.27,
+            1.37,
+            1.18
           ],
-          "fov": 66
+          "fov": 71
         }
       ]
     },
@@ -865,30 +981,30 @@
         {
           "t": 54,
           "pos": [
-            -3.83,
-            1.7,
-            3.27
+            -0.55,
+            1.72,
+            4.33
           ],
           "look": [
             -2,
-            1.33,
-            0.53
+            1.51,
+            0.42
           ],
-          "fov": 72
+          "fov": 68
         },
         {
           "t": 83,
           "pos": [
-            -3.48,
-            1.5,
-            2.86
+            -0.89,
+            1.66,
+            3.86
           ],
           "look": [
-            -1.87,
-            1.41,
-            0.32
+            -1.97,
+            1.46,
+            0.26
           ],
-          "fov": 72
+          "fov": 68
         }
       ]
     },
@@ -930,35 +1046,35 @@
     {
       "name": "again",
       "from": 82,
-      "to": 114,
+      "to": 115,
       "keys": [
         {
           "t": 82,
           "pos": [
-            -3.33,
-            2.09,
-            4.28
+            0.78,
+            2.58,
+            4.8
           ],
           "look": [
-            -1.5,
-            1.44,
-            1.09
+            -1.19,
+            1.65,
+            1
           ],
-          "fov": 73
+          "fov": 75
         },
         {
-          "t": 114,
+          "t": 115,
           "pos": [
-            -3.73,
-            1.28,
-            3.2
+            0.19,
+            1.71,
+            4.27
           ],
           "look": [
-            -1.58,
-            1.46,
-            1.25
+            -1.24,
+            1.61,
+            1.12
           ],
-          "fov": 73
+          "fov": 75
         }
       ]
     },
@@ -1034,36 +1150,36 @@
     },
     {
       "name": "heads",
-      "from": 137,
-      "to": 168,
+      "from": 138,
+      "to": 169,
       "keys": [
         {
-          "t": 137,
+          "t": 138,
           "pos": [
-            -2.76,
-            3.4,
-            6
+            2.05,
+            2.17,
+            8.16
           ],
           "look": [
-            -0.45,
-            1.78,
-            3.74
+            -0.29,
+            1.75,
+            3.67
           ],
-          "fov": 68
+          "fov": 67
         },
         {
-          "t": 168,
+          "t": 169,
           "pos": [
-            -2.27,
-            1.74,
-            5.87
+            1.04,
+            1.57,
+            7.13
           ],
           "look": [
-            -0.5,
-            2.07,
-            3.69
+            -0.46,
+            2.01,
+            3.77
           ],
-          "fov": 68
+          "fov": 67
         }
       ]
     }
@@ -1072,6 +1188,6 @@
     "width": 720,
     "height": 1280,
     "fps": 60,
-    "timeOfDay": 16350
+    "timeOfDay": 13600
   }
 }

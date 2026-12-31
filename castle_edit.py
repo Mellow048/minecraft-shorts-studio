@@ -143,7 +143,7 @@ def sign(im,words,y=172):
     im[y:y+h,x:x+w]=b
 
 def price(frame):
-    sign(frame,"1 EMERALD",150)
+    sign(frame,"PER BLOCK",150)
     icon(frame,'emerald',274,775,108)
     text_at(frame,'=',360,776,5.5,GOLD)
     icon(frame,'stone_bricks',446,775,110)
@@ -178,7 +178,7 @@ def main():
         "-f", "rawvideo", "-pixel_format", "bgr24", "-video_size", f"{W}x{H}", "-framerate", str(FPS), "-i", "-",
         "-i", "siege.wav",
         "-c:v", "libx264", "-crf", "17", "-threads", "3", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=8,volume=0.85dB",
+        "-af", "loudnorm=I=-14:TP=-1.5:LRA=8,volume=0.15dB",
         "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart",
         out_mp4,
     ], stdin=sp.PIPE)
@@ -228,10 +228,10 @@ def main():
                 zoom=1+.09*phase
                 w,h=int(360/zoom),int(640/zoom)
                 im=cv2.resize(im[640-h:640+h,360-w:360+w],(720,1280))
-            if not cover_saved and clip=="reach" and phase>=.53:
+            if not cover_saved and clip=="backup" and phase>=.88:
                 poster=im.copy()
                 cv2.imwrite("result/SmartMobs-clean.jpg",cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
-                sign(poster,"SMARTER MOBS?",180)
+                sign(poster,"THEY STOLE IT!",180)
                 cv2.imwrite("result/SmartMobs-cover.jpg",cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
             if j==0: sign(im,"SMART MOBS?",158)
@@ -240,7 +240,7 @@ def main():
             if clip=="stack":
                 count=int(pos>=30)+int(pos>=75)+int(pos>=120)
                 if count:text_at(im,str(count)+" / 3",360,181,6.6,GOLD)
-            if clip=="button" and phase>.42:sign(im,"WOOD",154)
+            if clip=="button" and phase>.35:sign(im,"WOOD",154)
             if clip=="stone" and phase>.32:sign(im,"STONE",154)
             # Word-highlighted bouncing captions during Brian's speech; comment hook on payoff tail!
             if real <= spoken_end:
