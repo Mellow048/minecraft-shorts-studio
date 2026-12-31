@@ -40,10 +40,13 @@ jobs:
           gh run download "$VOICE_RUN" -n Brian -D voice
           cp voice/short.mp3 voice/b.mp3
           cp voice/short.json voice/b.json
-          for id in $RUNS; do
-            [[ "$id" =~ ^[0-9]+$ ]]
-            gh run download "$id" -D "raw/$id"
-          done
+          read -r castle village pit boat <<< "$RUNS"
+          gh run download "$castle" -D "raw/$castle"
+          gh run download "$village" -D "raw/$village"
+          mv "raw/$village/footage-brains_pit" "$RUNNER_TEMP/oldpit"
+          mv "raw/$village/footage-brains_boat" "$RUNNER_TEMP/oldboat"
+          gh run download "$pit" -n footage-brains_pit -D raw/pitfinal
+          gh run download "$boat" -n footage-brains_boat -D raw/boatfinal
           python3 - <<'PY'
           import hashlib, json, urllib.request as net, zipfile, io
           from pathlib import Path
