@@ -419,12 +419,11 @@ def build_under():
     add_ev(p, A(22.80), "!pose tag:friend STANDING")
     add_ev(p, A(22.95), "!pose tag:friend CROUCHING")
     add_ev(p, A(23.07), "!pose tag:friend STANDING")
-    act(p, A(21.9), "sneak", on=True)
-    act(p, A(21.95), "walk", to=[-0.75, 0, 3.20], speed=1.2)
     add_ev(p, A(22.85), "particle happy_villager ~0.0 ~1.7 ~-0.45 0.3 0.2 0.2 0.04 6")
 
     # 23.25 cut to chamber: hero is beside the chain, points at hopper B, reroutes it north into MY chest
-    add_ev(p, A(23.26), "tp @p ~3.10 ~-4 ~3.55")
+    # (v4: no surface sneak-walk before the teleport: the stale walk kept crossing the swap_close lens)
+    add_ev(p, A(23.26), "tp @p ~2.80 ~-4 ~3.45")
     act(p, A(23.24), "sneak", on=False)
     act(p, A(23.26), "look", at=[1.5, -3.15, 2.5], speed=16)
     act(p, A(23.36), "swing")
@@ -455,7 +454,7 @@ def build_under():
     cam(p, "friend_bait", A(20.82), A(22.40), [0.32, 2.20, 2.98], [0.05, 1.50, -0.70], [0.24, 2.10, 2.70], [0.05, 1.50, -0.70], 42)
     cam(p, "brag_sneak", A(22.22), A(23.32), [0.75, 2.08, 2.88], [0.02, 1.50, -0.72], [0.60, 2.00, 2.58], [0.02, 1.50, -0.72], 44)
     cam(p, "swap_hero", A(23.18), A(25.70), [-3.70, -1.72, 6.90], [1.35, -2.72, 2.85], [-3.10, -1.84, 6.30], [1.30, -2.78, 2.75], 58)
-    cam(p, "swap_close", A(23.68), A(25.70), [-1.20, -1.93, 3.58], [1.43, -2.95, 1.82], [-1.05, -1.97, 3.45], [1.43, -2.95, 1.86], 56)
+    cam(p, "swap_close", A(23.68), A(25.70), [-0.30, -1.48, 3.90], [1.55, -2.95, 1.55], [0.05, -1.58, 3.50], [1.55, -2.95, 1.65], 46)
 
     DEBUG[p["name"]] = {
         "inspect_floor": [("heroHead", (0.45, 1.45, 3.42)), ("heroHeadStand", (0.45, 1.75, 3.42)), ("heroChest", (0.45, 1.0, 3.42))],
@@ -468,8 +467,8 @@ def build_under():
         "stash_diamonds": [("HISfront", (2.5, -3.2, 3.0)), ("HISbottom", (2.5, -4.0, 3.0)), ("HISback", (2.5, -3.125, 2.1)), ("bait1", (2.15, -2.18, 3.10)), ("bait2", (2.45, -2.10, 3.17))],
         "friend_bait": [("friendHead", (0, 1.62, -0.75)), ("friendChest", (0, 1.25, -0.75)), ("bait1", (0.18, 1.28, 0.42)), ("bait2", (0.48, 1.42, 0.50))],
         "brag_sneak": [("friendHead", (0, 1.62, -0.75)), ("friendChest", (0, 1.25, -0.75))],
-        "swap_hero": [("heroHead", (3.10, -2.38, 3.55)), ("heroChest", (3.10, -2.8, 3.55)), ("B", (1.5, -2.9, 2.5)), ("HIS", (2.5, -2.9, 2.5)), ("MY", (1.5, -3.0, 1.5)), ("A", (0.5, -2.9, 2.5))],
-        "swap_close": [("Btop", (1.5, -3.0, 2.5)), ("MYtop", (1.5, -3.0, 1.5)), ("MYnorth", (1.5, -3.0, 1.0)), ("heroHead", (3.10, -2.38, 3.55))],
+        "swap_hero": [("heroHead", (2.80, -2.40, 3.45)), ("heroChest", (2.80, -2.8, 3.45)), ("B", (1.5, -2.9, 2.5)), ("HIS", (2.5, -2.9, 2.5)), ("MY", (1.5, -3.0, 1.5)), ("A", (0.5, -2.9, 2.5))],
+        "swap_close": [("Btop", (1.5, -3.0, 2.5)), ("MYtop", (1.5, -3.0, 1.5)), ("MYnorth", (1.5, -3.0, 1.0)), ("heroHead", (2.80, -2.40, 3.45))],
     }
     return p
 
