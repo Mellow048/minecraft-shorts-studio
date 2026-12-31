@@ -28,15 +28,19 @@ def locate(clip_name):
 
 
 def chunk_words(ws):
-    lines = []
-    for t0, dur, w in ws:
-        end_p = w.endswith((".", "?", "!", ","))
-        if not lines or len(lines[-1]) >= 3 or len(" ".join([x[2] for x in lines[-1]] + [w])) > 18 or t0 - lines[-1][-1][0] > 0.45:
-            lines.append([])
-        lines[-1].append((t0, dur, w))
-        if end_p:
-            lines.append([])
-    return [ln for ln in lines if ln]
+    chunks=[]
+    line=[]
+    for t,dur,word in ws:
+        if line and (len(line)>=3 or len(" ".join([x[2] for x in line]+[word]))>18 or t-line[-1][0]>.45):
+            chunks.append(line)
+            line=[]
+        line.append((t,dur,word))
+        if word.endswith((".", "?", "!", ",")):
+            chunks.append(line)
+            line=[]
+    if line:
+        chunks.append(line)
+    return chunks
 
 
 @lru_cache(maxsize=1200)
@@ -176,8 +180,8 @@ def embellish(im,t,badge,t0):
         moment=max(x for x in (3.06,8.43,26.51,40.53,42.11) if x<=t)
         z=math.exp(-(t-moment)*11)
         im[:]=cv2.addWeighted(im,1-.32*z, np.full_like(im,(85,255,255) if moment==40.53 else (29,29,255)),.47*z,0)
-    if t>=44.74:
-        text_at(im,'GG!',360,186,6.4,GOLD)
+    if t>=44.96:
+        text_at(im,'1 HEART LEFT',360,179,5.9,GOLD)
 
 
 def main():
@@ -199,7 +203,7 @@ def main():
         cap.release()
         t1 = CUTS[i + 1][0] if i + 1 < len(CUTS) else n_frames / FPS
         raw_qa[f"{i:02d}_{clip}"] = {"path": path, "meta": info, "use_s": round(t1 - t0, 3)}
-    print("VERIFIED ALL 46 SHOTS:", json.dumps(raw_qa, indent=1), flush=True)
+    print("VERIFIED ALL 47 SHOTS:", json.dumps(raw_qa, indent=1), flush=True)
     Path("result/cameras.json").write_text(json.dumps(raw_qa, indent=2))
 
     out_mp4 = "result/LastHeart.mp4"
@@ -221,7 +225,7 @@ def main():
     sme_imgs = {name: Image.new("RGB", (3 * 144, (hi - lo) * 256), (18, 18, 26)) for lo, hi, name in sme_groups}
     sme_draws = {name: ImageDraw.Draw(img) for name, img in sme_imgs.items()}
     cover_saved = False
-    key_stills = {t:f"st-{t}.jpg" for t in [.05,.55,1.65,2.89,3.26,5.15,6.94,8.41,9.57,10.78,12.6,17.89,20.95,22.89,25.33,26.87,27.99,38.1,40.82,42.35,43.77,45.02]}
+    key_stills = {t:f"st-{t}.jpg" for t in [.05,.55,1.65,2.89,3.26,5.15,6.94,8.41,9.57,10.78,12.6,17.89,20.95,22.89,25.33,26.87,27.99,38.1,40.82,42.35,43.77,44.36,45.35]}
     saved_stills = set()
 
     # The action occurs on precisely the same ticks in these two performances.
@@ -282,7 +286,7 @@ def main():
             if zoom>1:
                 ww,hh=int(360/zoom),int(640/zoom)
                 im=cv2.resize(im[640-hh:640+hh,360-ww:360+ww],(720,1280))
-            if j in (2,3,10,23,27,40,42,43):
+            if j in (2,3,10,23,27,40,42,43,45):
                 # One small recoil and immediate recovery on contact.
                 for impact in (3.06,8.43,22.58,26.56,40.1,42.14):
                     dt=t-impact
@@ -328,7 +332,7 @@ def main():
                 paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 1030 if 12.98<=t<15.12 else 950)
             else:
                 # Warm ending payoff card -> drives comments!
-                paste_center(im, render_line(("SWORD OR TOTEM?",), 0, 5.2, "#72ff80", 0), 960)
+                paste_center(im, render_line(("WOULD YOU SWAP?",), 0, 5.2, "#72ff80", 0), 960)
 
             # Review grid + start/mid/end strips + key stills
             f_mid = (f0 + f1) // 2
