@@ -1,4 +1,4 @@
-name: Cut and review Smart Mobs
+name: Cut and review Last Cast
 on:
   workflow_dispatch:
     inputs:
@@ -40,13 +40,7 @@ jobs:
           gh run download "$VOICE_RUN" -n Brian -D voice
           cp voice/short.mp3 voice/b.mp3
           cp voice/short.json voice/b.json
-          read -r castle village pit boat <<< "$RUNS"
-          gh run download "$castle" -D "raw/$castle"
-          gh run download "$village" -D "raw/$village"
-          mv "raw/$village/footage-brains_pit" "$RUNNER_TEMP/oldpit"
-          mv "raw/$village/footage-brains_boat" "$RUNNER_TEMP/oldboat"
-          gh run download "$pit" -n footage-brains_pit -D raw/pitfinal
-          gh run download "$boat" -n footage-brains_boat -D raw/boatfinal
+          gh run download "$RUNS" -D raw
           python3 - <<'PY'
           import hashlib, json, urllib.request as net, zipfile, io
           from pathlib import Path
@@ -66,7 +60,7 @@ jobs:
               for n,kind in [('emerald','item'),('stone_bricks','block')]:
                   Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
-          txt = Path('castle_mix.py').read_text()
+          txt = Path('cast_mix.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
               short = k[17:-4]
@@ -78,29 +72,29 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result/plans
-          cp plans/heist*.json plans/brains*.json result/plans/
-          cp fortress.txt result/
-          python3 set_tempo.py
-          python3 heist_cut.py
+          cp plans/cast*.json result/plans/
+          cp obituary.txt result/
+          python3 cast_tempo.py
+          python3 cast_cut.py
           cp recut_castle.json result/
           cp voice/b.json result/words.json
-          python3 castle_mix.py
-          python3 castle_edit.py
+          python3 cast_mix.py
+          python3 cast_edit.py
           python3 - <<'PY'
           import json, subprocess
           takes = json.load(open('recut_castle.json'))
-          for i in [26,32,37,42,47,52,57,63,69]:
+          for i in [0,9,12,21,25,32,37,44,49,53,57,59]:
               t=takes[i][0]
-              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/SmartMobs.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/LastCast.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
           PY
-          python3 castle_qa.py
-          ffmpeg -loglevel error -y -i result/SmartMobs.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
-          ffmpeg -loglevel error -sseof -5 -y -i result/SmartMobs.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
-          find raw -name 'brains_*.jpg' -exec cp {} result/ \;
+          python3 cast_qa.py
+          ffmpeg -loglevel error -y -i result/LastCast.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
+          ffmpeg -loglevel error -sseof -5 -y -i result/LastCast.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
+          find raw -name 'cast_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: clever-master
+          name: last-cast
           if-no-files-found: error
           path: result/
           retention-days: 5
