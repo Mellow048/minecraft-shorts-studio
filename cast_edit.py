@@ -143,13 +143,6 @@ def sign(im,words,y=172):
     cv2.rectangle(im,(x-4,y-4),(x+w+3,y+h+4),(15,16,24),-1)
     im[y:y+h,x:x+w]=b
 
-def price(frame):
-    sign(frame,"PER BLOCK",150)
-    icon(frame,'emerald',274,775,108)
-    text_at(frame,'=',360,776,5.5,GOLD)
-    icon(frame,'stone_bricks',446,775,110)
-
-
 def main():
     Path("result").mkdir(exist_ok=True)
     ws, n_frames = fetch_words()
@@ -237,13 +230,14 @@ def main():
                 cover_saved=True
             if j<2:sign(im,"FAKE A DEATH?",160)
             elif badge:sign(im,badge,170)
-            if clip in ("over","empty","quit","returning"):
+            if clip in ("over","empty","quit","returning","winner"):
                 names=["Raze","Red"]
                 if clip=="empty" or (clip in ("over","quit") and phase>.55) or (clip=="returning" and phase<.26):names.pop()
+                if clip=="winner":names=["Red"]
                 for ix,user in enumerate(names):
                     y=156+ix*67
                     im[y-31:y+31,158:562]=(im[y-31:y+31,158:562]*.29).astype(np.uint8)
-                    text_at(im,user,314,y,4.9,"#ff6969" if ix==1 else "#eeeeee")
+                    text_at(im,user,314,y,4.9,"#ff6969" if user=="Red" else "#eeeeee")
                     for col in range(5):
                         cv2.rectangle(im,(476+col*11,y+15-col*7),(483+col*11,y+20),(70,231,95),-1)
             if clip=="low":text_at(im,"HALF A HEART",360,182,5.3,RED)
@@ -260,14 +254,14 @@ def main():
                 b_px = round(14 * math.sin(min(1.0, dt / 0.16) * math.pi))
                 hot = ln[ai][2].lower().strip(".,!?")
                 ink = (
-                    "#68ffff" if hot in ("netherite","hay","hook","sword","tunnel","players","castle","stairs","emerald","villagers","button","stone","friends","bow","crossbow","cod","fish","cat")
+                    "#68ffff" if hot in ("netherite","hay","hook","sword","tunnel","players","bridge","fishing","kept","hook")
                     else "#ff6565" if hot in ("hardcore","death","lava","life","jump","sweat","burn","steals","enderman","mistake","block","shut","disappears","zombie","digging","creepers","hole")
                     else "#ffe455"
                 )
                 paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 947)
             else:
                 # Warm ending payoff card -> drives comments!
-                paste_center(im, render_line(("CAUGHT HIM.",), 0, 5.2, "#72ff80", 0), 960)
+                paste_center(im, render_line(("HOOKED.",), 0, 5.2, "#72ff80", 0), 960)
 
             # Review grid + start/mid/end strips + key stills
             f_mid = (f0 + f1) // 2
