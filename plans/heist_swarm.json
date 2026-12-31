@@ -1,0 +1,2291 @@
+{
+  "name": "heist_swarm",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      2,
+      0,
+      9
+    ],
+    "face": [
+      0,
+      3,
+      0
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {}
+  },
+  "setup": [
+    "time set 17500",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_daylight_cycle false",
+    "gamerule do_fire_tick false",
+    "gamerule do_tile_drops false",
+    "team add story",
+    "team modify story collisionRule never",
+    "team join story @p",
+    "fill ~-45 ~-1 ~-42 ~45 ~-1 ~40 grass_block",
+    "fill ~-2 ~-1 ~-18 ~2 ~-1 ~31 dirt_path",
+    "fill ~-2 ~-1 ~-8 ~2 ~-1 ~14 packed_mud",
+    "fill ~-16 ~-1 ~-27 ~-12 ~-1 ~-23 farmland[moisture=7]",
+    "fill ~-16 ~0 ~-27 ~-12 ~0 ~-23 wheat[age=7]",
+    "setblock ~-14 ~-1 ~-25 water",
+    "fill ~-16 ~-1 ~-20 ~-12 ~-1 ~-16 farmland[moisture=7]",
+    "fill ~-16 ~0 ~-20 ~-12 ~0 ~-16 wheat[age=7]",
+    "setblock ~-14 ~-1 ~-18 water",
+    "fill ~-16 ~-1 ~-13 ~-12 ~-1 ~-9 farmland[moisture=7]",
+    "fill ~-16 ~0 ~-13 ~-12 ~0 ~-9 wheat[age=7]",
+    "setblock ~-14 ~-1 ~-11 water",
+    "fill ~-16 ~-1 ~-6 ~-12 ~-1 ~-2 farmland[moisture=7]",
+    "fill ~-16 ~0 ~-6 ~-12 ~0 ~-2 wheat[age=7]",
+    "setblock ~-14 ~-1 ~-4 water",
+    "fill ~-16 ~-1 ~1 ~-12 ~-1 ~5 farmland[moisture=7]",
+    "fill ~-16 ~0 ~1 ~-12 ~0 ~5 wheat[age=7]",
+    "setblock ~-14 ~-1 ~3 water",
+    "fill ~-16 ~-1 ~8 ~-12 ~-1 ~12 farmland[moisture=7]",
+    "fill ~-16 ~0 ~8 ~-12 ~0 ~12 wheat[age=7]",
+    "setblock ~-14 ~-1 ~10 water",
+    "fill ~-16 ~-1 ~15 ~-12 ~-1 ~19 farmland[moisture=7]",
+    "fill ~-16 ~0 ~15 ~-12 ~0 ~19 wheat[age=7]",
+    "setblock ~-14 ~-1 ~17 water",
+    "fill ~-16 ~-1 ~22 ~-12 ~-1 ~26 farmland[moisture=7]",
+    "fill ~-16 ~0 ~22 ~-12 ~0 ~26 wheat[age=7]",
+    "setblock ~-14 ~-1 ~24 water",
+    "fill ~-13 ~0 ~-19 ~-7 ~3 ~-13 white_terracotta",
+    "fill ~-13 ~0 ~-19 ~-13 ~4 ~-19 spruce_log",
+    "fill ~-13 ~0 ~-13 ~-13 ~4 ~-13 spruce_log",
+    "fill ~-7 ~0 ~-19 ~-7 ~4 ~-19 spruce_log",
+    "fill ~-7 ~0 ~-13 ~-7 ~4 ~-13 spruce_log",
+    "fill ~-14 ~4 ~-20 ~-6 ~4 ~-12 bricks",
+    "fill ~-13 ~5 ~-20 ~-7 ~5 ~-12 bricks",
+    "fill ~-12 ~6 ~-20 ~-8 ~6 ~-12 bricks",
+    "fill ~-11 ~7 ~-20 ~-9 ~7 ~-12 bricks",
+    "fill ~-7 ~1 ~-17 ~-7 ~2 ~-15 glass",
+    "fill ~-11 ~1 ~-13 ~-9 ~2 ~-13 glass",
+    "setblock ~-6 ~3 ~-15 lantern",
+    "setblock ~-6 ~3 ~-17 lantern",
+    "fill ~-13 ~1 ~-17 ~-13 ~2 ~-15 glass",
+    "fill ~-11 ~1 ~-19 ~-9 ~2 ~-19 glass",
+    "setblock ~-14 ~3 ~-15 lantern",
+    "setblock ~-14 ~3 ~-17 lantern",
+    "fill ~-9 ~5 ~-16 ~-9 ~8 ~-16 stone_bricks",
+    "setblock ~-9 ~9 ~-16 campfire",
+    "fill ~-14 ~0 ~-10 ~-8 ~3 ~-4 white_terracotta",
+    "fill ~-14 ~0 ~-10 ~-14 ~4 ~-10 spruce_log",
+    "fill ~-14 ~0 ~-4 ~-14 ~4 ~-4 spruce_log",
+    "fill ~-8 ~0 ~-10 ~-8 ~4 ~-10 spruce_log",
+    "fill ~-8 ~0 ~-4 ~-8 ~4 ~-4 spruce_log",
+    "fill ~-15 ~4 ~-11 ~-7 ~4 ~-3 spruce_planks",
+    "fill ~-14 ~5 ~-11 ~-8 ~5 ~-3 spruce_planks",
+    "fill ~-13 ~6 ~-11 ~-9 ~6 ~-3 spruce_planks",
+    "fill ~-12 ~7 ~-11 ~-10 ~7 ~-3 spruce_planks",
+    "fill ~-8 ~1 ~-8 ~-8 ~2 ~-6 glass",
+    "fill ~-12 ~1 ~-4 ~-10 ~2 ~-4 glass",
+    "setblock ~-7 ~3 ~-6 lantern",
+    "setblock ~-7 ~3 ~-8 lantern",
+    "fill ~-14 ~1 ~-8 ~-14 ~2 ~-6 glass",
+    "fill ~-12 ~1 ~-10 ~-10 ~2 ~-10 glass",
+    "setblock ~-15 ~3 ~-6 lantern",
+    "setblock ~-15 ~3 ~-8 lantern",
+    "fill ~-10 ~5 ~-7 ~-10 ~8 ~-7 stone_bricks",
+    "setblock ~-10 ~9 ~-7 campfire",
+    "fill ~-13 ~0 ~0 ~-7 ~3 ~6 white_terracotta",
+    "fill ~-13 ~0 ~0 ~-13 ~4 ~0 spruce_log",
+    "fill ~-13 ~0 ~6 ~-13 ~4 ~6 spruce_log",
+    "fill ~-7 ~0 ~0 ~-7 ~4 ~0 spruce_log",
+    "fill ~-7 ~0 ~6 ~-7 ~4 ~6 spruce_log",
+    "fill ~-14 ~4 ~-1 ~-6 ~4 ~7 bricks",
+    "fill ~-13 ~5 ~-1 ~-7 ~5 ~7 bricks",
+    "fill ~-12 ~6 ~-1 ~-8 ~6 ~7 bricks",
+    "fill ~-11 ~7 ~-1 ~-9 ~7 ~7 bricks",
+    "fill ~-7 ~1 ~2 ~-7 ~2 ~4 glass",
+    "fill ~-11 ~1 ~6 ~-9 ~2 ~6 glass",
+    "setblock ~-6 ~3 ~4 lantern",
+    "setblock ~-6 ~3 ~2 lantern",
+    "fill ~-13 ~1 ~2 ~-13 ~2 ~4 glass",
+    "fill ~-11 ~1 ~0 ~-9 ~2 ~0 glass",
+    "setblock ~-14 ~3 ~4 lantern",
+    "setblock ~-14 ~3 ~2 lantern",
+    "fill ~-9 ~5 ~3 ~-9 ~8 ~3 stone_bricks",
+    "setblock ~-9 ~9 ~3 campfire",
+    "fill ~-14 ~0 ~11 ~-8 ~3 ~17 white_terracotta",
+    "fill ~-14 ~0 ~11 ~-14 ~4 ~11 spruce_log",
+    "fill ~-14 ~0 ~17 ~-14 ~4 ~17 spruce_log",
+    "fill ~-8 ~0 ~11 ~-8 ~4 ~11 spruce_log",
+    "fill ~-8 ~0 ~17 ~-8 ~4 ~17 spruce_log",
+    "fill ~-15 ~4 ~10 ~-7 ~4 ~18 spruce_planks",
+    "fill ~-14 ~5 ~10 ~-8 ~5 ~18 spruce_planks",
+    "fill ~-13 ~6 ~10 ~-9 ~6 ~18 spruce_planks",
+    "fill ~-12 ~7 ~10 ~-10 ~7 ~18 spruce_planks",
+    "fill ~-8 ~1 ~13 ~-8 ~2 ~15 glass",
+    "fill ~-12 ~1 ~17 ~-10 ~2 ~17 glass",
+    "setblock ~-7 ~3 ~15 lantern",
+    "setblock ~-7 ~3 ~13 lantern",
+    "fill ~-14 ~1 ~13 ~-14 ~2 ~15 glass",
+    "fill ~-12 ~1 ~11 ~-10 ~2 ~11 glass",
+    "setblock ~-15 ~3 ~15 lantern",
+    "setblock ~-15 ~3 ~13 lantern",
+    "fill ~-10 ~5 ~14 ~-10 ~8 ~14 stone_bricks",
+    "setblock ~-10 ~9 ~14 campfire",
+    "fill ~-13 ~0 ~20 ~-7 ~3 ~26 white_terracotta",
+    "fill ~-13 ~0 ~20 ~-13 ~4 ~20 spruce_log",
+    "fill ~-13 ~0 ~26 ~-13 ~4 ~26 spruce_log",
+    "fill ~-7 ~0 ~20 ~-7 ~4 ~20 spruce_log",
+    "fill ~-7 ~0 ~26 ~-7 ~4 ~26 spruce_log",
+    "fill ~-14 ~4 ~19 ~-6 ~4 ~27 bricks",
+    "fill ~-13 ~5 ~19 ~-7 ~5 ~27 bricks",
+    "fill ~-12 ~6 ~19 ~-8 ~6 ~27 bricks",
+    "fill ~-11 ~7 ~19 ~-9 ~7 ~27 bricks",
+    "fill ~-7 ~1 ~22 ~-7 ~2 ~24 glass",
+    "fill ~-11 ~1 ~26 ~-9 ~2 ~26 glass",
+    "setblock ~-6 ~3 ~24 lantern",
+    "setblock ~-6 ~3 ~22 lantern",
+    "fill ~-13 ~1 ~22 ~-13 ~2 ~24 glass",
+    "fill ~-11 ~1 ~20 ~-9 ~2 ~20 glass",
+    "setblock ~-14 ~3 ~24 lantern",
+    "setblock ~-14 ~3 ~22 lantern",
+    "fill ~-9 ~5 ~23 ~-9 ~8 ~23 stone_bricks",
+    "setblock ~-9 ~9 ~23 campfire",
+    "fill ~12 ~-1 ~-27 ~16 ~-1 ~-23 farmland[moisture=7]",
+    "fill ~12 ~0 ~-27 ~16 ~0 ~-23 wheat[age=7]",
+    "setblock ~14 ~-1 ~-25 water",
+    "fill ~12 ~-1 ~-20 ~16 ~-1 ~-16 farmland[moisture=7]",
+    "fill ~12 ~0 ~-20 ~16 ~0 ~-16 wheat[age=7]",
+    "setblock ~14 ~-1 ~-18 water",
+    "fill ~12 ~-1 ~-13 ~16 ~-1 ~-9 farmland[moisture=7]",
+    "fill ~12 ~0 ~-13 ~16 ~0 ~-9 wheat[age=7]",
+    "setblock ~14 ~-1 ~-11 water",
+    "fill ~12 ~-1 ~-6 ~16 ~-1 ~-2 farmland[moisture=7]",
+    "fill ~12 ~0 ~-6 ~16 ~0 ~-2 wheat[age=7]",
+    "setblock ~14 ~-1 ~-4 water",
+    "fill ~12 ~-1 ~1 ~16 ~-1 ~5 farmland[moisture=7]",
+    "fill ~12 ~0 ~1 ~16 ~0 ~5 wheat[age=7]",
+    "setblock ~14 ~-1 ~3 water",
+    "fill ~12 ~-1 ~8 ~16 ~-1 ~12 farmland[moisture=7]",
+    "fill ~12 ~0 ~8 ~16 ~0 ~12 wheat[age=7]",
+    "setblock ~14 ~-1 ~10 water",
+    "fill ~12 ~-1 ~15 ~16 ~-1 ~19 farmland[moisture=7]",
+    "fill ~12 ~0 ~15 ~16 ~0 ~19 wheat[age=7]",
+    "setblock ~14 ~-1 ~17 water",
+    "fill ~12 ~-1 ~22 ~16 ~-1 ~26 farmland[moisture=7]",
+    "fill ~12 ~0 ~22 ~16 ~0 ~26 wheat[age=7]",
+    "setblock ~14 ~-1 ~24 water",
+    "fill ~7 ~0 ~-19 ~13 ~3 ~-13 white_terracotta",
+    "fill ~7 ~0 ~-19 ~7 ~4 ~-19 spruce_log",
+    "fill ~7 ~0 ~-13 ~7 ~4 ~-13 spruce_log",
+    "fill ~13 ~0 ~-19 ~13 ~4 ~-19 spruce_log",
+    "fill ~13 ~0 ~-13 ~13 ~4 ~-13 spruce_log",
+    "fill ~6 ~4 ~-20 ~14 ~4 ~-12 bricks",
+    "fill ~7 ~5 ~-20 ~13 ~5 ~-12 bricks",
+    "fill ~8 ~6 ~-20 ~12 ~6 ~-12 bricks",
+    "fill ~9 ~7 ~-20 ~11 ~7 ~-12 bricks",
+    "fill ~13 ~1 ~-17 ~13 ~2 ~-15 glass",
+    "fill ~9 ~1 ~-13 ~11 ~2 ~-13 glass",
+    "setblock ~14 ~3 ~-15 lantern",
+    "setblock ~14 ~3 ~-17 lantern",
+    "fill ~7 ~1 ~-17 ~7 ~2 ~-15 glass",
+    "fill ~9 ~1 ~-19 ~11 ~2 ~-19 glass",
+    "setblock ~6 ~3 ~-15 lantern",
+    "setblock ~6 ~3 ~-17 lantern",
+    "fill ~11 ~5 ~-16 ~11 ~8 ~-16 stone_bricks",
+    "setblock ~11 ~9 ~-16 campfire",
+    "fill ~8 ~0 ~-10 ~14 ~3 ~-4 white_terracotta",
+    "fill ~8 ~0 ~-10 ~8 ~4 ~-10 spruce_log",
+    "fill ~8 ~0 ~-4 ~8 ~4 ~-4 spruce_log",
+    "fill ~14 ~0 ~-10 ~14 ~4 ~-10 spruce_log",
+    "fill ~14 ~0 ~-4 ~14 ~4 ~-4 spruce_log",
+    "fill ~7 ~4 ~-11 ~15 ~4 ~-3 spruce_planks",
+    "fill ~8 ~5 ~-11 ~14 ~5 ~-3 spruce_planks",
+    "fill ~9 ~6 ~-11 ~13 ~6 ~-3 spruce_planks",
+    "fill ~10 ~7 ~-11 ~12 ~7 ~-3 spruce_planks",
+    "fill ~14 ~1 ~-8 ~14 ~2 ~-6 glass",
+    "fill ~10 ~1 ~-4 ~12 ~2 ~-4 glass",
+    "setblock ~15 ~3 ~-6 lantern",
+    "setblock ~15 ~3 ~-8 lantern",
+    "fill ~8 ~1 ~-8 ~8 ~2 ~-6 glass",
+    "fill ~10 ~1 ~-10 ~12 ~2 ~-10 glass",
+    "setblock ~7 ~3 ~-6 lantern",
+    "setblock ~7 ~3 ~-8 lantern",
+    "fill ~12 ~5 ~-7 ~12 ~8 ~-7 stone_bricks",
+    "setblock ~12 ~9 ~-7 campfire",
+    "fill ~7 ~0 ~0 ~13 ~3 ~6 white_terracotta",
+    "fill ~7 ~0 ~0 ~7 ~4 ~0 spruce_log",
+    "fill ~7 ~0 ~6 ~7 ~4 ~6 spruce_log",
+    "fill ~13 ~0 ~0 ~13 ~4 ~0 spruce_log",
+    "fill ~13 ~0 ~6 ~13 ~4 ~6 spruce_log",
+    "fill ~6 ~4 ~-1 ~14 ~4 ~7 bricks",
+    "fill ~7 ~5 ~-1 ~13 ~5 ~7 bricks",
+    "fill ~8 ~6 ~-1 ~12 ~6 ~7 bricks",
+    "fill ~9 ~7 ~-1 ~11 ~7 ~7 bricks",
+    "fill ~13 ~1 ~2 ~13 ~2 ~4 glass",
+    "fill ~9 ~1 ~6 ~11 ~2 ~6 glass",
+    "setblock ~14 ~3 ~4 lantern",
+    "setblock ~14 ~3 ~2 lantern",
+    "fill ~7 ~1 ~2 ~7 ~2 ~4 glass",
+    "fill ~9 ~1 ~0 ~11 ~2 ~0 glass",
+    "setblock ~6 ~3 ~4 lantern",
+    "setblock ~6 ~3 ~2 lantern",
+    "fill ~11 ~5 ~3 ~11 ~8 ~3 stone_bricks",
+    "setblock ~11 ~9 ~3 campfire",
+    "fill ~8 ~0 ~11 ~14 ~3 ~17 white_terracotta",
+    "fill ~8 ~0 ~11 ~8 ~4 ~11 spruce_log",
+    "fill ~8 ~0 ~17 ~8 ~4 ~17 spruce_log",
+    "fill ~14 ~0 ~11 ~14 ~4 ~11 spruce_log",
+    "fill ~14 ~0 ~17 ~14 ~4 ~17 spruce_log",
+    "fill ~7 ~4 ~10 ~15 ~4 ~18 spruce_planks",
+    "fill ~8 ~5 ~10 ~14 ~5 ~18 spruce_planks",
+    "fill ~9 ~6 ~10 ~13 ~6 ~18 spruce_planks",
+    "fill ~10 ~7 ~10 ~12 ~7 ~18 spruce_planks",
+    "fill ~14 ~1 ~13 ~14 ~2 ~15 glass",
+    "fill ~10 ~1 ~17 ~12 ~2 ~17 glass",
+    "setblock ~15 ~3 ~15 lantern",
+    "setblock ~15 ~3 ~13 lantern",
+    "fill ~8 ~1 ~13 ~8 ~2 ~15 glass",
+    "fill ~10 ~1 ~11 ~12 ~2 ~11 glass",
+    "setblock ~7 ~3 ~15 lantern",
+    "setblock ~7 ~3 ~13 lantern",
+    "fill ~12 ~5 ~14 ~12 ~8 ~14 stone_bricks",
+    "setblock ~12 ~9 ~14 campfire",
+    "fill ~7 ~0 ~20 ~13 ~3 ~26 white_terracotta",
+    "fill ~7 ~0 ~20 ~7 ~4 ~20 spruce_log",
+    "fill ~7 ~0 ~26 ~7 ~4 ~26 spruce_log",
+    "fill ~13 ~0 ~20 ~13 ~4 ~20 spruce_log",
+    "fill ~13 ~0 ~26 ~13 ~4 ~26 spruce_log",
+    "fill ~6 ~4 ~19 ~14 ~4 ~27 bricks",
+    "fill ~7 ~5 ~19 ~13 ~5 ~27 bricks",
+    "fill ~8 ~6 ~19 ~12 ~6 ~27 bricks",
+    "fill ~9 ~7 ~19 ~11 ~7 ~27 bricks",
+    "fill ~13 ~1 ~22 ~13 ~2 ~24 glass",
+    "fill ~9 ~1 ~26 ~11 ~2 ~26 glass",
+    "setblock ~14 ~3 ~24 lantern",
+    "setblock ~14 ~3 ~22 lantern",
+    "fill ~7 ~1 ~22 ~7 ~2 ~24 glass",
+    "fill ~9 ~1 ~20 ~11 ~2 ~20 glass",
+    "setblock ~6 ~3 ~24 lantern",
+    "setblock ~6 ~3 ~22 lantern",
+    "fill ~11 ~5 ~23 ~11 ~8 ~23 stone_bricks",
+    "setblock ~11 ~9 ~23 campfire",
+    "fill ~-39 ~0 ~-22 ~-24 ~12 ~-14 air",
+    "fill ~28 ~0 ~-14 ~42 ~14 ~-7 air",
+    "fill ~-3 ~0 ~25 ~-3 ~6 ~25 oak_log",
+    "fill ~-5 ~4 ~23 ~-1 ~6 ~27 oak_leaves[persistent=true]",
+    "fill ~-4 ~7 ~24 ~-2 ~7 ~26 oak_leaves[persistent=true]",
+    "fill ~-4 ~0 ~30 ~-4 ~4 ~30 oak_log",
+    "fill ~-6 ~2 ~28 ~-2 ~4 ~32 oak_leaves[persistent=true]",
+    "fill ~-5 ~5 ~29 ~-3 ~5 ~31 oak_leaves[persistent=true]",
+    "fill ~7 ~0 ~-25 ~7 ~4 ~-25 oak_log",
+    "fill ~5 ~2 ~-27 ~9 ~4 ~-23 oak_leaves[persistent=true]",
+    "fill ~6 ~5 ~-26 ~8 ~5 ~-24 oak_leaves[persistent=true]",
+    "fill ~22 ~0 ~13 ~22 ~4 ~13 oak_log",
+    "fill ~20 ~2 ~11 ~24 ~4 ~15 oak_leaves[persistent=true]",
+    "fill ~21 ~5 ~12 ~23 ~5 ~14 oak_leaves[persistent=true]",
+    "fill ~20 ~0 ~-8 ~20 ~6 ~-8 oak_log",
+    "fill ~18 ~4 ~-10 ~22 ~6 ~-6 oak_leaves[persistent=true]",
+    "fill ~19 ~7 ~-9 ~21 ~7 ~-7 oak_leaves[persistent=true]",
+    "fill ~3 ~0 ~26 ~3 ~7 ~26 oak_log",
+    "fill ~1 ~5 ~24 ~5 ~7 ~28 oak_leaves[persistent=true]",
+    "fill ~2 ~8 ~25 ~4 ~8 ~27 oak_leaves[persistent=true]",
+    "fill ~22 ~0 ~7 ~22 ~6 ~7 oak_log",
+    "fill ~20 ~4 ~5 ~24 ~6 ~9 oak_leaves[persistent=true]",
+    "fill ~21 ~7 ~6 ~23 ~7 ~8 oak_leaves[persistent=true]",
+    "fill ~22 ~0 ~2 ~22 ~6 ~2 oak_log",
+    "fill ~20 ~4 ~0 ~24 ~6 ~4 oak_leaves[persistent=true]",
+    "fill ~21 ~7 ~1 ~23 ~7 ~3 oak_leaves[persistent=true]",
+    "fill ~13 ~0 ~-25 ~13 ~6 ~-25 oak_log",
+    "fill ~11 ~4 ~-27 ~15 ~6 ~-23 oak_leaves[persistent=true]",
+    "fill ~12 ~7 ~-26 ~14 ~7 ~-24 oak_leaves[persistent=true]",
+    "fill ~-18 ~0 ~3 ~-18 ~5 ~3 oak_log",
+    "fill ~-20 ~3 ~1 ~-16 ~5 ~5 oak_leaves[persistent=true]",
+    "fill ~-19 ~6 ~2 ~-17 ~6 ~4 oak_leaves[persistent=true]",
+    "fill ~18 ~0 ~5 ~18 ~7 ~5 oak_log",
+    "fill ~16 ~5 ~3 ~20 ~7 ~7 oak_leaves[persistent=true]",
+    "fill ~17 ~8 ~4 ~19 ~8 ~6 oak_leaves[persistent=true]",
+    "fill ~22 ~0 ~18 ~22 ~4 ~18 oak_log",
+    "fill ~20 ~2 ~16 ~24 ~4 ~20 oak_leaves[persistent=true]",
+    "fill ~21 ~5 ~17 ~23 ~5 ~19 oak_leaves[persistent=true]",
+    "fill ~-18 ~0 ~-8 ~-18 ~4 ~-8 oak_log",
+    "fill ~-20 ~2 ~-10 ~-16 ~4 ~-6 oak_leaves[persistent=true]",
+    "fill ~-19 ~5 ~-9 ~-17 ~5 ~-7 oak_leaves[persistent=true]",
+    "fill ~-18 ~0 ~8 ~-18 ~5 ~8 oak_log",
+    "fill ~-20 ~3 ~6 ~-16 ~5 ~10 oak_leaves[persistent=true]",
+    "fill ~-19 ~6 ~7 ~-17 ~6 ~9 oak_leaves[persistent=true]",
+    "fill ~-3 ~0 ~-26 ~-3 ~6 ~-26 oak_log",
+    "fill ~-5 ~4 ~-28 ~-1 ~6 ~-24 oak_leaves[persistent=true]",
+    "fill ~-4 ~7 ~-27 ~-2 ~7 ~-25 oak_leaves[persistent=true]",
+    "fill ~3 ~0 ~27 ~3 ~5 ~27 oak_log",
+    "fill ~1 ~3 ~25 ~5 ~5 ~29 oak_leaves[persistent=true]",
+    "fill ~2 ~6 ~26 ~4 ~6 ~28 oak_leaves[persistent=true]",
+    "fill ~9 ~0 ~-30 ~9 ~4 ~-30 oak_log",
+    "fill ~7 ~2 ~-32 ~11 ~4 ~-28 oak_leaves[persistent=true]",
+    "fill ~8 ~5 ~-31 ~10 ~5 ~-29 oak_leaves[persistent=true]",
+    "fill ~16 ~0 ~27 ~16 ~5 ~27 oak_log",
+    "fill ~14 ~3 ~25 ~18 ~5 ~29 oak_leaves[persistent=true]",
+    "fill ~15 ~6 ~26 ~17 ~6 ~28 oak_leaves[persistent=true]",
+    "fill ~-20 ~0 ~-19 ~-20 ~4 ~-19 oak_log",
+    "fill ~-22 ~2 ~-21 ~-18 ~4 ~-17 oak_leaves[persistent=true]",
+    "fill ~-21 ~5 ~-20 ~-19 ~5 ~-18 oak_leaves[persistent=true]",
+    "fill ~-10 ~0 ~-30 ~-10 ~4 ~-30 oak_log",
+    "fill ~-12 ~2 ~-32 ~-8 ~4 ~-28 oak_leaves[persistent=true]",
+    "fill ~-11 ~5 ~-31 ~-9 ~5 ~-29 oak_leaves[persistent=true]",
+    "fill ~22 ~0 ~22 ~22 ~4 ~22 oak_log",
+    "fill ~20 ~2 ~20 ~24 ~4 ~24 oak_leaves[persistent=true]",
+    "fill ~21 ~5 ~21 ~23 ~5 ~23 oak_leaves[persistent=true]",
+    "fill ~-20 ~0 ~17 ~-20 ~4 ~17 oak_log",
+    "fill ~-22 ~2 ~15 ~-18 ~4 ~19 oak_leaves[persistent=true]",
+    "fill ~-21 ~5 ~16 ~-19 ~5 ~18 oak_leaves[persistent=true]",
+    "fill ~13 ~0 ~-24 ~13 ~8 ~-24 oak_log",
+    "fill ~11 ~6 ~-26 ~15 ~8 ~-22 oak_leaves[persistent=true]",
+    "fill ~12 ~9 ~-25 ~14 ~9 ~-23 oak_leaves[persistent=true]",
+    "fill ~-5 ~0 ~-29 ~-5 ~7 ~-29 oak_log",
+    "fill ~-7 ~5 ~-31 ~-3 ~7 ~-27 oak_leaves[persistent=true]",
+    "fill ~-6 ~8 ~-30 ~-4 ~8 ~-28 oak_leaves[persistent=true]",
+    "fill ~19 ~0 ~-6 ~19 ~6 ~-6 oak_log",
+    "fill ~17 ~4 ~-8 ~21 ~6 ~-4 oak_leaves[persistent=true]",
+    "fill ~18 ~7 ~-7 ~20 ~7 ~-5 oak_leaves[persistent=true]",
+    "fill ~-7 ~0 ~27 ~-7 ~4 ~27 oak_log",
+    "fill ~-9 ~2 ~25 ~-5 ~4 ~29 oak_leaves[persistent=true]",
+    "fill ~-8 ~5 ~26 ~-6 ~5 ~28 oak_leaves[persistent=true]",
+    "fill ~21 ~0 ~6 ~21 ~7 ~6 oak_log",
+    "fill ~19 ~5 ~4 ~23 ~7 ~8 oak_leaves[persistent=true]",
+    "fill ~20 ~8 ~5 ~22 ~8 ~7 oak_leaves[persistent=true]",
+    "fill ~-10 ~0 ~29 ~-10 ~7 ~29 oak_log",
+    "fill ~-12 ~5 ~27 ~-8 ~7 ~31 oak_leaves[persistent=true]",
+    "fill ~-11 ~8 ~28 ~-9 ~8 ~30 oak_leaves[persistent=true]",
+    "fill ~9 ~0 ~27 ~9 ~5 ~27 oak_log",
+    "fill ~7 ~3 ~25 ~11 ~5 ~29 oak_leaves[persistent=true]",
+    "fill ~8 ~6 ~26 ~10 ~6 ~28 oak_leaves[persistent=true]",
+    "fill ~-5 ~0 ~7 ~-5 ~2 ~7 spruce_fence",
+    "setblock ~-5 ~3 ~7 lantern",
+    "setblock ~-5 ~0 ~8 poppy",
+    "setblock ~-5 ~0 ~6 oxeye_daisy",
+    "fill ~-5 ~0 ~14 ~-5 ~2 ~14 spruce_fence",
+    "setblock ~-5 ~3 ~14 lantern",
+    "setblock ~-5 ~0 ~15 poppy",
+    "setblock ~-5 ~0 ~13 oxeye_daisy",
+    "fill ~-5 ~0 ~21 ~-5 ~2 ~21 spruce_fence",
+    "setblock ~-5 ~3 ~21 lantern",
+    "setblock ~-5 ~0 ~22 poppy",
+    "setblock ~-5 ~0 ~20 oxeye_daisy",
+    "fill ~-5 ~0 ~-12 ~-5 ~2 ~-12 spruce_fence",
+    "setblock ~-5 ~3 ~-12 lantern",
+    "setblock ~-5 ~0 ~-11 poppy",
+    "setblock ~-5 ~0 ~-13 oxeye_daisy",
+    "fill ~5 ~0 ~7 ~5 ~2 ~7 spruce_fence",
+    "setblock ~5 ~3 ~7 lantern",
+    "setblock ~5 ~0 ~8 poppy",
+    "setblock ~5 ~0 ~6 oxeye_daisy",
+    "fill ~5 ~0 ~14 ~5 ~2 ~14 spruce_fence",
+    "setblock ~5 ~3 ~14 lantern",
+    "setblock ~5 ~0 ~15 poppy",
+    "setblock ~5 ~0 ~13 oxeye_daisy",
+    "fill ~5 ~0 ~21 ~5 ~2 ~21 spruce_fence",
+    "setblock ~5 ~3 ~21 lantern",
+    "setblock ~5 ~0 ~22 poppy",
+    "setblock ~5 ~0 ~20 oxeye_daisy",
+    "fill ~5 ~0 ~-12 ~5 ~2 ~-12 spruce_fence",
+    "setblock ~5 ~3 ~-12 lantern",
+    "setblock ~5 ~0 ~-11 poppy",
+    "setblock ~5 ~0 ~-13 oxeye_daisy",
+    "fill ~-18 ~0 ~-24 ~18 ~0 ~-23 grass_block",
+    "fill ~-17 ~1 ~-23 ~17 ~1 ~-22 grass_block",
+    "fill ~-16 ~2 ~-22 ~16 ~2 ~-21 grass_block",
+    "fill ~-15 ~3 ~-21 ~15 ~3 ~-20 grass_block",
+    "fill ~-14 ~4 ~-20 ~14 ~4 ~-19 grass_block",
+    "fill ~-13 ~5 ~-19 ~13 ~5 ~-18 grass_block",
+    "fill ~-18 ~0 ~24 ~18 ~0 ~25 grass_block",
+    "fill ~-17 ~1 ~25 ~17 ~1 ~26 grass_block",
+    "fill ~-16 ~2 ~26 ~16 ~2 ~27 grass_block",
+    "fill ~-15 ~3 ~27 ~15 ~3 ~28 grass_block",
+    "fill ~-14 ~4 ~28 ~14 ~4 ~29 grass_block",
+    "fill ~-13 ~5 ~29 ~13 ~5 ~30 grass_block",
+    "fill ~-2 ~0 ~0 ~-5 ~4 ~0 stone_bricks",
+    "fill ~-6 ~0 ~-8 ~-6 ~4 ~0 stone_bricks",
+    "fill ~-4 ~0 ~-2 ~-6 ~7 ~0 stone_bricks",
+    "fill ~-4 ~4 ~0 ~-6 ~4 ~0 polished_andesite",
+    "fill ~-5 ~2 ~0 ~-5 ~3 ~0 iron_bars",
+    "setblock ~-4 ~8 ~0 stone_bricks",
+    "setblock ~-4 ~8 ~-2 stone_bricks",
+    "setblock ~-6 ~8 ~0 stone_bricks",
+    "setblock ~-6 ~8 ~-2 stone_bricks",
+    "fill ~-5 ~8 ~-1 ~-5 ~11 ~-1 oak_fence",
+    "fill ~-5 ~10 ~-1 ~-3 ~11 ~-1 red_wool",
+    "setblock ~-5 ~6 ~1 red_wall_banner[facing=south]",
+    "setblock ~-3 ~5 ~0 stone_bricks",
+    "setblock ~-3 ~2 ~1 lantern[hanging=true]",
+    "setblock ~-3 ~3 ~1 oak_planks",
+    "setblock ~-2 ~1 ~1 wall_torch[facing=south]",
+    "fill ~2 ~0 ~0 ~5 ~4 ~0 stone_bricks",
+    "fill ~6 ~0 ~-8 ~6 ~4 ~0 stone_bricks",
+    "fill ~4 ~0 ~-2 ~6 ~7 ~0 stone_bricks",
+    "fill ~4 ~4 ~0 ~6 ~4 ~0 polished_andesite",
+    "fill ~5 ~2 ~0 ~5 ~3 ~0 iron_bars",
+    "setblock ~4 ~8 ~0 stone_bricks",
+    "setblock ~4 ~8 ~-2 stone_bricks",
+    "setblock ~6 ~8 ~0 stone_bricks",
+    "setblock ~6 ~8 ~-2 stone_bricks",
+    "fill ~5 ~8 ~-1 ~5 ~11 ~-1 oak_fence",
+    "fill ~5 ~10 ~-1 ~7 ~11 ~-1 red_wool",
+    "setblock ~5 ~6 ~1 red_wall_banner[facing=south]",
+    "setblock ~3 ~5 ~0 stone_bricks",
+    "setblock ~3 ~2 ~1 lantern[hanging=true]",
+    "setblock ~3 ~3 ~1 oak_planks",
+    "setblock ~2 ~1 ~1 wall_torch[facing=south]",
+    "fill ~-6 ~0 ~-9 ~6 ~5 ~-9 stone_bricks",
+    "fill ~-2 ~3 ~0 ~2 ~5 ~0 stone_bricks",
+    "setblock ~-2 ~6 ~0 stone_bricks",
+    "setblock ~0 ~6 ~0 stone_bricks",
+    "setblock ~2 ~6 ~0 stone_bricks",
+    "setblock ~0 ~4 ~0 chiseled_stone_bricks",
+    "setblock ~0 ~4 ~1 bell[attachment=single_wall,facing=south]",
+    "fill ~-1 ~0 ~0 ~1 ~2 ~0 iron_bars",
+    "fill ~-3 ~0 ~-8 ~3 ~6 ~-6 stone_bricks",
+    "fill ~-4 ~7 ~-9 ~4 ~7 ~-5 red_concrete",
+    "fill ~-3 ~8 ~-9 ~3 ~8 ~-5 red_concrete",
+    "fill ~-2 ~9 ~-9 ~2 ~9 ~-5 red_concrete",
+    "fill ~-1 ~10 ~-9 ~1 ~10 ~-5 red_concrete",
+    "fill ~-4 ~0 ~1 ~-3 ~2 ~1 stone_brick_stairs[facing=north]",
+    "fill ~-4 ~0 ~2 ~-3 ~1 ~2 stone_brick_stairs[facing=north]",
+    "fill ~-4 ~0 ~3 ~-3 ~0 ~3 stone_brick_stairs[facing=north]",
+    "summon enderman ~-34 ~0 ~-18 {Tags:[\"e0\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-33 ~0 ~-18 {Tags:[\"e1\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-32 ~0 ~-18 {Tags:[\"e2\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-31 ~0 ~-18 {Tags:[\"e3\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-30 ~0 ~-18 {Tags:[\"e4\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-29 ~0 ~-18 {Tags:[\"e5\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-28 ~0 ~-18 {Tags:[\"e6\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-27 ~0 ~-18 {Tags:[\"e7\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-26 ~0 ~-18 {Tags:[\"e8\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-34 ~0 ~-19 {Tags:[\"e9\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-33 ~0 ~-19 {Tags:[\"e10\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-32 ~0 ~-19 {Tags:[\"e11\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-31 ~0 ~-19 {Tags:[\"e12\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-30 ~0 ~-19 {Tags:[\"e13\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-29 ~0 ~-19 {Tags:[\"e14\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-28 ~0 ~-19 {Tags:[\"e15\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-27 ~0 ~-19 {Tags:[\"e16\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-26 ~0 ~-19 {Tags:[\"e17\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-34 ~0 ~-20 {Tags:[\"e18\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-33 ~0 ~-20 {Tags:[\"e19\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-32 ~0 ~-20 {Tags:[\"e20\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-31 ~0 ~-20 {Tags:[\"e21\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-30 ~0 ~-20 {Tags:[\"e22\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-29 ~0 ~-20 {Tags:[\"e23\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-28 ~0 ~-20 {Tags:[\"e24\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-27 ~0 ~-20 {Tags:[\"e25\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-26 ~0 ~-20 {Tags:[\"e26\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-34 ~0 ~-21 {Tags:[\"e27\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f]}",
+    "summon enderman ~-2.15 ~0 ~6.4 {Tags:[\"last\"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Rotation:[-90f,0f],carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+  ],
+  "people": [],
+  "events": [
+    {
+      "t": 3,
+      "cmd": [
+        "tp @e[tag=e0,limit=1] ~-1.22 ~0 ~1.33 180 0"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "particle portal ~-1.22 ~1.2 ~1.33 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "setblock ~-2 ~1 ~0 air"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "data merge entity @e[tag=e0,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "particle cloud ~-2 ~1.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 14,
+      "cmd": [
+        "particle portal ~-1.22 ~1.25 ~1.33 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 15,
+      "cmd": [
+        "tp @e[tag=e0,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "tp @e[tag=e1,limit=1] ~-1.22 ~0 ~1.33 180 0"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "particle portal ~-1.22 ~1.2 ~1.33 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "setblock ~-2 ~2 ~0 air"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "data merge entity @e[tag=e1,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "particle cloud ~-2 ~2.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 19,
+      "cmd": [
+        "particle portal ~-1.22 ~1.25 ~1.33 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 20,
+      "cmd": [
+        "tp @e[tag=e1,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 13,
+      "cmd": [
+        "tp @e[tag=e2,limit=1] ~-1.22 ~0 ~1.33 180 0"
+      ]
+    },
+    {
+      "t": 13,
+      "cmd": [
+        "particle portal ~-1.22 ~1.2 ~1.33 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 17,
+      "cmd": [
+        "setblock ~-2 ~0 ~0 air"
+      ]
+    },
+    {
+      "t": 17,
+      "cmd": [
+        "data merge entity @e[tag=e2,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 17,
+      "cmd": [
+        "particle cloud ~-2 ~0.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 24,
+      "cmd": [
+        "particle portal ~-1.22 ~1.25 ~1.33 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 25,
+      "cmd": [
+        "tp @e[tag=e2,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 18,
+      "cmd": [
+        "tp @e[tag=e3,limit=1] ~1.22 ~0 ~1.33 180 0"
+      ]
+    },
+    {
+      "t": 18,
+      "cmd": [
+        "particle portal ~1.22 ~1.2 ~1.33 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 22,
+      "cmd": [
+        "setblock ~2 ~1 ~0 air"
+      ]
+    },
+    {
+      "t": 22,
+      "cmd": [
+        "data merge entity @e[tag=e3,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 22,
+      "cmd": [
+        "particle cloud ~2 ~1.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 29,
+      "cmd": [
+        "particle portal ~1.22 ~1.25 ~1.33 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 30,
+      "cmd": [
+        "tp @e[tag=e3,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 23,
+      "cmd": [
+        "tp @e[tag=e4,limit=1] ~1.22 ~0 ~1.33 180 0"
+      ]
+    },
+    {
+      "t": 23,
+      "cmd": [
+        "particle portal ~1.22 ~1.2 ~1.33 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 27,
+      "cmd": [
+        "setblock ~2 ~2 ~0 air"
+      ]
+    },
+    {
+      "t": 27,
+      "cmd": [
+        "data merge entity @e[tag=e4,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 27,
+      "cmd": [
+        "particle cloud ~2 ~2.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 34,
+      "cmd": [
+        "particle portal ~1.22 ~1.25 ~1.33 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 35,
+      "cmd": [
+        "tp @e[tag=e4,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "tp @e[tag=e5,limit=1] ~1.22 ~0 ~1.33 180 0"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "particle portal ~1.22 ~1.2 ~1.33 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "setblock ~2 ~0 ~0 air"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "data merge entity @e[tag=e5,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "particle cloud ~2 ~0.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 39,
+      "cmd": [
+        "particle portal ~1.22 ~1.25 ~1.33 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "tp @e[tag=e5,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 34,
+      "cmd": [
+        "tp @e[tag=e6,limit=1] ~-2.19 ~0 ~1.43 180 0"
+      ]
+    },
+    {
+      "t": 34,
+      "cmd": [
+        "particle portal ~-2.19 ~1.2 ~1.43 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "setblock ~-3 ~3 ~0 air"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "data merge entity @e[tag=e6,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "particle cloud ~-3 ~3.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "particle portal ~-2.19 ~1.25 ~1.43 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "tp @e[tag=e6,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 37,
+      "cmd": [
+        "tp @e[tag=e7,limit=1] ~-1.46 ~0 ~1.43 180 0"
+      ]
+    },
+    {
+      "t": 37,
+      "cmd": [
+        "particle portal ~-1.46 ~1.2 ~1.43 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 41,
+      "cmd": [
+        "setblock ~-2 ~4 ~0 air"
+      ]
+    },
+    {
+      "t": 41,
+      "cmd": [
+        "data merge entity @e[tag=e7,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 41,
+      "cmd": [
+        "particle cloud ~-2 ~4.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 48,
+      "cmd": [
+        "particle portal ~-1.46 ~1.25 ~1.43 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "tp @e[tag=e7,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "tp @e[tag=e8,limit=1] ~-0.73 ~0 ~1.43 180 0"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "particle portal ~-0.73 ~1.2 ~1.43 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 44,
+      "cmd": [
+        "setblock ~-1 ~4 ~0 air"
+      ]
+    },
+    {
+      "t": 44,
+      "cmd": [
+        "data merge entity @e[tag=e8,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 44,
+      "cmd": [
+        "particle cloud ~-1 ~4.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 51,
+      "cmd": [
+        "particle portal ~-0.73 ~1.25 ~1.43 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 52,
+      "cmd": [
+        "tp @e[tag=e8,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "tp @e[tag=e9,limit=1] ~0.0 ~0 ~1.43 180 0"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "particle portal ~0.0 ~1.2 ~1.43 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 47,
+      "cmd": [
+        "setblock ~0 ~4 ~0 air"
+      ]
+    },
+    {
+      "t": 47,
+      "cmd": [
+        "data merge entity @e[tag=e9,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 47,
+      "cmd": [
+        "particle cloud ~0 ~4.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 54,
+      "cmd": [
+        "particle portal ~0.0 ~1.25 ~1.43 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 55,
+      "cmd": [
+        "tp @e[tag=e9,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "tp @e[tag=e10,limit=1] ~0.73 ~0 ~1.43 180 0"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "particle portal ~0.73 ~1.2 ~1.43 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "setblock ~1 ~4 ~0 air"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "data merge entity @e[tag=e10,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "particle cloud ~1 ~4.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 57,
+      "cmd": [
+        "particle portal ~0.73 ~1.25 ~1.43 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 58,
+      "cmd": [
+        "tp @e[tag=e10,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "tp @e[tag=e11,limit=1] ~1.46 ~0 ~1.43 180 0"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "particle portal ~1.46 ~1.2 ~1.43 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 53,
+      "cmd": [
+        "setblock ~2 ~4 ~0 air"
+      ]
+    },
+    {
+      "t": 53,
+      "cmd": [
+        "data merge entity @e[tag=e11,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 53,
+      "cmd": [
+        "particle cloud ~2 ~4.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 60,
+      "cmd": [
+        "particle portal ~1.46 ~1.25 ~1.43 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 61,
+      "cmd": [
+        "tp @e[tag=e11,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "fill ~-3 ~6 ~0 ~3 ~6 ~0 air"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "fill ~-3 ~6 ~1 ~3 ~6 ~1 air"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "fill ~-3 ~5 ~0 ~3 ~5 ~0 air"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "fill ~-3 ~5 ~1 ~3 ~5 ~1 air"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "fill ~-3 ~4 ~0 ~3 ~4 ~0 air"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "fill ~-3 ~4 ~1 ~3 ~4 ~1 air"
+      ]
+    },
+    {
+      "t": 52,
+      "cmd": [
+        "fill ~-3 ~3 ~0 ~3 ~3 ~0 air"
+      ]
+    },
+    {
+      "t": 52,
+      "cmd": [
+        "fill ~-3 ~3 ~1 ~3 ~3 ~1 air"
+      ]
+    },
+    {
+      "t": 55,
+      "cmd": [
+        "fill ~-3 ~2 ~0 ~3 ~2 ~0 air"
+      ]
+    },
+    {
+      "t": 55,
+      "cmd": [
+        "fill ~-3 ~2 ~1 ~3 ~2 ~1 air"
+      ]
+    },
+    {
+      "t": 58,
+      "cmd": [
+        "fill ~-3 ~1 ~0 ~3 ~1 ~0 air"
+      ]
+    },
+    {
+      "t": 58,
+      "cmd": [
+        "fill ~-3 ~1 ~1 ~3 ~1 ~1 air"
+      ]
+    },
+    {
+      "t": 61,
+      "cmd": [
+        "fill ~-3 ~0 ~0 ~3 ~0 ~0 air"
+      ]
+    },
+    {
+      "t": 65,
+      "cmd": [
+        "tp @e[tag=e12,limit=1] ~-5 ~7 ~1 180 0"
+      ]
+    },
+    {
+      "t": 65,
+      "cmd": [
+        "particle portal ~-5 ~8.2 ~1 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "setblock ~-5 ~7 ~0 air"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "data merge entity @e[tag=e12,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "particle cloud ~-5 ~7.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 76,
+      "cmd": [
+        "particle portal ~-5 ~8.25 ~1 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "tp @e[tag=e12,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "tp @e[tag=e13,limit=1] ~5 ~7 ~1 180 0"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "particle portal ~5 ~8.2 ~1 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "setblock ~5 ~7 ~0 air"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "data merge entity @e[tag=e13,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "particle cloud ~5 ~7.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "particle portal ~5 ~8.25 ~1 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "tp @e[tag=e13,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "tp @e[tag=e14,limit=1] ~-5 ~6 ~1 180 0"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "particle portal ~-5 ~7.2 ~1 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "setblock ~-5 ~6 ~0 air"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "data merge entity @e[tag=e14,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "particle cloud ~-5 ~6.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 84,
+      "cmd": [
+        "particle portal ~-5 ~7.25 ~1 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "tp @e[tag=e14,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "tp @e[tag=e15,limit=1] ~5 ~6 ~1 180 0"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "particle portal ~5 ~7.2 ~1 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "setblock ~5 ~6 ~0 air"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "data merge entity @e[tag=e15,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "particle cloud ~5 ~6.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 88,
+      "cmd": [
+        "particle portal ~5 ~7.25 ~1 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "tp @e[tag=e15,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "tp @e[tag=e16,limit=1] ~-5 ~5 ~1 180 0"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "particle portal ~-5 ~6.2 ~1 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "setblock ~-5 ~5 ~0 air"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "data merge entity @e[tag=e16,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "particle cloud ~-5 ~5.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "particle portal ~-5 ~6.25 ~1 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 93,
+      "cmd": [
+        "tp @e[tag=e16,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "tp @e[tag=e17,limit=1] ~5 ~5 ~1 180 0"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "particle portal ~5 ~6.2 ~1 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "setblock ~5 ~5 ~0 air"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "data merge entity @e[tag=e17,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "particle cloud ~5 ~5.4 ~0 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 96,
+      "cmd": [
+        "particle portal ~5 ~6.25 ~1 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 97,
+      "cmd": [
+        "tp @e[tag=e17,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 68,
+      "cmd": [
+        "fill ~-4 ~12 ~-2 ~-4 ~12 ~1 air"
+      ]
+    },
+    {
+      "t": 68,
+      "cmd": [
+        "particle portal ~-5 ~12 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 71,
+      "cmd": [
+        "fill ~4 ~12 ~-2 ~8 ~12 ~1 air"
+      ]
+    },
+    {
+      "t": 71,
+      "cmd": [
+        "particle portal ~5 ~12 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 71,
+      "cmd": [
+        "fill ~-4 ~11 ~-2 ~-4 ~11 ~1 air"
+      ]
+    },
+    {
+      "t": 71,
+      "cmd": [
+        "particle portal ~-5 ~11 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 74,
+      "cmd": [
+        "fill ~4 ~11 ~-2 ~8 ~11 ~1 air"
+      ]
+    },
+    {
+      "t": 74,
+      "cmd": [
+        "particle portal ~5 ~11 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 74,
+      "cmd": [
+        "fill ~-4 ~10 ~-2 ~-4 ~10 ~1 air"
+      ]
+    },
+    {
+      "t": 74,
+      "cmd": [
+        "particle portal ~-5 ~10 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "fill ~4 ~10 ~-2 ~8 ~10 ~1 air"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "particle portal ~5 ~10 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "fill ~-4 ~9 ~-2 ~-4 ~9 ~1 air"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "particle portal ~-5 ~9 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "fill ~4 ~9 ~-2 ~8 ~9 ~1 air"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "particle portal ~5 ~9 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "fill ~-4 ~8 ~-2 ~-4 ~8 ~1 air"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "particle portal ~-5 ~8 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 83,
+      "cmd": [
+        "fill ~4 ~8 ~-2 ~8 ~8 ~1 air"
+      ]
+    },
+    {
+      "t": 83,
+      "cmd": [
+        "particle portal ~5 ~8 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 83,
+      "cmd": [
+        "fill ~-4 ~7 ~-2 ~-4 ~7 ~1 air"
+      ]
+    },
+    {
+      "t": 83,
+      "cmd": [
+        "particle portal ~-5 ~7 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "fill ~4 ~7 ~-2 ~8 ~7 ~1 air"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "particle portal ~5 ~7 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "fill ~-4 ~6 ~-2 ~-4 ~6 ~1 air"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "particle portal ~-5 ~6 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "fill ~4 ~6 ~-2 ~8 ~6 ~1 air"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "particle portal ~5 ~6 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "fill ~-4 ~5 ~-2 ~-4 ~5 ~1 air"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "particle portal ~-5 ~5 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "fill ~4 ~5 ~-2 ~8 ~5 ~1 air"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "particle portal ~5 ~5 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "fill ~-4 ~4 ~-2 ~-4 ~4 ~1 air"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "particle portal ~-5 ~4 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "fill ~4 ~4 ~-2 ~8 ~4 ~1 air"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "particle portal ~5 ~4 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "fill ~-4 ~3 ~-2 ~-4 ~3 ~1 air"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "particle portal ~-5 ~3 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 98,
+      "cmd": [
+        "fill ~4 ~3 ~-2 ~8 ~3 ~1 air"
+      ]
+    },
+    {
+      "t": 98,
+      "cmd": [
+        "particle portal ~5 ~3 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 98,
+      "cmd": [
+        "fill ~-4 ~2 ~-2 ~-4 ~2 ~1 air"
+      ]
+    },
+    {
+      "t": 98,
+      "cmd": [
+        "particle portal ~-5 ~2 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 101,
+      "cmd": [
+        "fill ~4 ~2 ~-2 ~8 ~2 ~1 air"
+      ]
+    },
+    {
+      "t": 101,
+      "cmd": [
+        "particle portal ~5 ~2 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 101,
+      "cmd": [
+        "fill ~-4 ~1 ~-2 ~-4 ~1 ~1 air"
+      ]
+    },
+    {
+      "t": 101,
+      "cmd": [
+        "particle portal ~-5 ~1 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 104,
+      "cmd": [
+        "fill ~4 ~1 ~-2 ~8 ~1 ~1 air"
+      ]
+    },
+    {
+      "t": 104,
+      "cmd": [
+        "particle portal ~5 ~1 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 104,
+      "cmd": [
+        "fill ~-4 ~0 ~-2 ~-4 ~0 ~1 air"
+      ]
+    },
+    {
+      "t": 104,
+      "cmd": [
+        "particle portal ~-5 ~0.3 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 107,
+      "cmd": [
+        "fill ~4 ~0 ~-2 ~8 ~0 ~1 air"
+      ]
+    },
+    {
+      "t": 107,
+      "cmd": [
+        "particle portal ~5 ~0.3 ~0 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "fill ~-7 ~12 ~-10 ~8 ~12 ~-1 air"
+      ]
+    },
+    {
+      "t": 87,
+      "cmd": [
+        "fill ~-7 ~11 ~-10 ~8 ~11 ~-1 air"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "fill ~-7 ~10 ~-10 ~8 ~10 ~-1 air"
+      ]
+    },
+    {
+      "t": 91,
+      "cmd": [
+        "fill ~-7 ~9 ~-10 ~8 ~9 ~-1 air"
+      ]
+    },
+    {
+      "t": 93,
+      "cmd": [
+        "fill ~-7 ~8 ~-10 ~8 ~8 ~-1 air"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "fill ~-7 ~7 ~-10 ~8 ~7 ~-1 air"
+      ]
+    },
+    {
+      "t": 97,
+      "cmd": [
+        "fill ~-7 ~6 ~-10 ~8 ~6 ~-1 air"
+      ]
+    },
+    {
+      "t": 99,
+      "cmd": [
+        "fill ~-7 ~5 ~-10 ~8 ~5 ~-1 air"
+      ]
+    },
+    {
+      "t": 101,
+      "cmd": [
+        "fill ~-7 ~4 ~-10 ~8 ~4 ~-1 air"
+      ]
+    },
+    {
+      "t": 103,
+      "cmd": [
+        "fill ~-7 ~3 ~-10 ~8 ~3 ~-1 air"
+      ]
+    },
+    {
+      "t": 105,
+      "cmd": [
+        "fill ~-7 ~2 ~-10 ~8 ~2 ~-1 air"
+      ]
+    },
+    {
+      "t": 107,
+      "cmd": [
+        "fill ~-7 ~1 ~-10 ~8 ~1 ~-1 air"
+      ]
+    },
+    {
+      "t": 109,
+      "cmd": [
+        "fill ~-7 ~0 ~-10 ~8 ~0 ~-1 air"
+      ]
+    },
+    {
+      "t": 106,
+      "cmd": [
+        "tp @e[tag=e18,limit=1] ~-2.09 ~0 ~2.36 180 0"
+      ]
+    },
+    {
+      "t": 106,
+      "cmd": [
+        "particle portal ~-2.09 ~1.2 ~2.36 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 110,
+      "cmd": [
+        "setblock ~-3 ~0 ~1 air"
+      ]
+    },
+    {
+      "t": 110,
+      "cmd": [
+        "data merge entity @e[tag=e18,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 110,
+      "cmd": [
+        "particle cloud ~-3 ~0.4 ~1 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 117,
+      "cmd": [
+        "particle portal ~-2.09 ~1.25 ~2.36 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 118,
+      "cmd": [
+        "tp @e[tag=e18,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 111,
+      "cmd": [
+        "tp @e[tag=e19,limit=1] ~-2.09 ~0 ~2.36 180 0"
+      ]
+    },
+    {
+      "t": 111,
+      "cmd": [
+        "particle portal ~-2.09 ~1.2 ~2.36 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 115,
+      "cmd": [
+        "setblock ~-4 ~0 ~2 air"
+      ]
+    },
+    {
+      "t": 115,
+      "cmd": [
+        "data merge entity @e[tag=e19,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 115,
+      "cmd": [
+        "particle cloud ~-4 ~0.4 ~2 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 122,
+      "cmd": [
+        "particle portal ~-2.09 ~1.25 ~2.36 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 123,
+      "cmd": [
+        "tp @e[tag=e19,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 116,
+      "cmd": [
+        "tp @e[tag=e20,limit=1] ~-2.09 ~0 ~2.36 180 0"
+      ]
+    },
+    {
+      "t": 116,
+      "cmd": [
+        "particle portal ~-2.09 ~1.2 ~2.36 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 120,
+      "cmd": [
+        "setblock ~-3 ~0 ~3 air"
+      ]
+    },
+    {
+      "t": 120,
+      "cmd": [
+        "data merge entity @e[tag=e20,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 120,
+      "cmd": [
+        "particle cloud ~-3 ~0.4 ~3 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 127,
+      "cmd": [
+        "particle portal ~-2.09 ~1.25 ~2.36 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 128,
+      "cmd": [
+        "tp @e[tag=e20,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 121,
+      "cmd": [
+        "tp @e[tag=e21,limit=1] ~-2.09 ~0 ~2.36 180 0"
+      ]
+    },
+    {
+      "t": 121,
+      "cmd": [
+        "particle portal ~-2.09 ~1.2 ~2.36 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 125,
+      "cmd": [
+        "setblock ~-4 ~0 ~1 air"
+      ]
+    },
+    {
+      "t": 125,
+      "cmd": [
+        "data merge entity @e[tag=e21,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 125,
+      "cmd": [
+        "particle cloud ~-4 ~0.4 ~1 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 132,
+      "cmd": [
+        "particle portal ~-2.09 ~1.25 ~2.36 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 133,
+      "cmd": [
+        "tp @e[tag=e21,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 126,
+      "cmd": [
+        "tp @e[tag=e22,limit=1] ~-2.09 ~0 ~2.36 180 0"
+      ]
+    },
+    {
+      "t": 126,
+      "cmd": [
+        "particle portal ~-2.09 ~1.2 ~2.36 .28 .32 .28 .05 30 force"
+      ]
+    },
+    {
+      "t": 130,
+      "cmd": [
+        "setblock ~-3 ~0 ~2 air"
+      ]
+    },
+    {
+      "t": 130,
+      "cmd": [
+        "data merge entity @e[tag=e22,limit=1] {carriedBlockState:{Name:\"minecraft:stone_bricks\"}}"
+      ]
+    },
+    {
+      "t": 130,
+      "cmd": [
+        "particle cloud ~-3 ~0.4 ~2 .28 .32 .28 .05 7 force"
+      ]
+    },
+    {
+      "t": 137,
+      "cmd": [
+        "particle portal ~-2.09 ~1.25 ~2.36 .28 .32 .28 .05 70 force"
+      ]
+    },
+    {
+      "t": 138,
+      "cmd": [
+        "tp @e[tag=e22,limit=1] ~29 ~0 ~-8"
+      ]
+    },
+    {
+      "t": 134,
+      "cmd": [
+        "fill ~-6 ~0 ~-11 ~8 ~14 ~3 air"
+      ]
+    },
+    {
+      "t": 136,
+      "cmd": [
+        "kill @e[type=item]"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "tp @e[tag=last,limit=1] ~20 ~0 ~8"
+      ]
+    },
+    {
+      "t": 136,
+      "cmd": [
+        "tp @e[tag=last,limit=1] ~-2 ~0 ~2 0 0"
+      ]
+    },
+    {
+      "t": 136,
+      "cmd": [
+        "!path tag:last 44 -2 0 2 0 0 4.78 0.04 0 7.55 -0.2 0 10.74"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "t": 144,
+      "do": "look",
+      "at": [
+        -0.16,
+        1.51,
+        8.32
+      ]
+    }
+  ],
+  "props": [],
+  "cameras": [
+    {
+      "name": "pair",
+      "from": 1,
+      "to": 37,
+      "keys": [
+        {
+          "t": 1,
+          "pos": [
+            -0.72,
+            2.21,
+            5.9
+          ],
+          "look": [
+            -1.19,
+            1.41,
+            0.6
+          ],
+          "fov": 78
+        },
+        {
+          "t": 37,
+          "pos": [
+            0.34,
+            1.84,
+            5.11
+          ],
+          "look": [
+            -0.75,
+            1.46,
+            0.5
+          ],
+          "fov": 78
+        }
+      ]
+    },
+    {
+      "name": "theftLine",
+      "from": 4,
+      "to": 43,
+      "keys": [
+        {
+          "t": 4,
+          "pos": [
+            -3,
+            1.7,
+            4.85
+          ],
+          "look": [
+            -0.7,
+            1.56,
+            1.2
+          ],
+          "fov": 76
+        },
+        {
+          "t": 43,
+          "pos": [
+            2.25,
+            1.43,
+            4.65
+          ],
+          "look": [
+            1,
+            1.48,
+            0.89
+          ],
+          "fov": 76
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "from": 21,
+      "to": 57,
+      "keys": [
+        {
+          "t": 21,
+          "pos": [
+            0.23,
+            1.01,
+            -3.99
+          ],
+          "look": [
+            -1.28,
+            1.43,
+            0
+          ],
+          "fov": 80
+        },
+        {
+          "t": 57,
+          "pos": [
+            -0.61,
+            1.44,
+            -3.25
+          ],
+          "look": [
+            -1,
+            1.45,
+            0.12
+          ],
+          "fov": 80
+        }
+      ]
+    },
+    {
+      "name": "collapse",
+      "from": 31,
+      "to": 73,
+      "keys": [
+        {
+          "t": 31,
+          "pos": [
+            1.64,
+            3.14,
+            11
+          ],
+          "look": [
+            0,
+            2.36,
+            0.16
+          ],
+          "fov": 86
+        },
+        {
+          "t": 73,
+          "pos": [
+            -1.73,
+            3.41,
+            10.34
+          ],
+          "look": [
+            0,
+            1.8,
+            0
+          ],
+          "fov": 86
+        }
+      ]
+    },
+    {
+      "name": "spire",
+      "from": 59,
+      "to": 98,
+      "keys": [
+        {
+          "t": 59,
+          "pos": [
+            1.94,
+            8.51,
+            6.92
+          ],
+          "look": [
+            -4,
+            7,
+            -0.11
+          ],
+          "fov": 78
+        },
+        {
+          "t": 98,
+          "pos": [
+            -0.44,
+            5.22,
+            5.7
+          ],
+          "look": [
+            -4.54,
+            2.82,
+            -0.02
+          ],
+          "fov": 78
+        }
+      ]
+    },
+    {
+      "name": "vanish",
+      "from": 63,
+      "to": 110,
+      "keys": [
+        {
+          "t": 63,
+          "pos": [
+            -0.68,
+            5.52,
+            15.27
+          ],
+          "look": [
+            0.2,
+            4.15,
+            -0.07
+          ],
+          "fov": 87
+        },
+        {
+          "t": 110,
+          "pos": [
+            2.31,
+            5.09,
+            12.34
+          ],
+          "look": [
+            0.12,
+            1.17,
+            -1
+          ],
+          "fov": 87
+        }
+      ]
+    },
+    {
+      "name": "lastStep",
+      "from": 103,
+      "to": 139,
+      "keys": [
+        {
+          "t": 103,
+          "pos": [
+            -1.02,
+            1.23,
+            5.32
+          ],
+          "look": [
+            -3.33,
+            1.01,
+            2
+          ],
+          "fov": 79
+        },
+        {
+          "t": 139,
+          "pos": [
+            -1.27,
+            1.51,
+            4.25
+          ],
+          "look": [
+            -3.21,
+            0.63,
+            1.69
+          ],
+          "fov": 79
+        }
+      ]
+    },
+    {
+      "name": "tracks",
+      "from": 133,
+      "to": 176,
+      "keys": [
+        {
+          "t": 133,
+          "pos": [
+            0.43,
+            4.76,
+            7.94
+          ],
+          "look": [
+            0,
+            0.62,
+            2.81
+          ],
+          "fov": 72
+        },
+        {
+          "t": 176,
+          "pos": [
+            2.18,
+            3.36,
+            12.46
+          ],
+          "look": [
+            0,
+            1.43,
+            8.4
+          ],
+          "fov": 72
+        }
+      ]
+    },
+    {
+      "name": "road",
+      "from": 138,
+      "to": 180,
+      "keys": [
+        {
+          "t": 138,
+          "pos": [
+            0.48,
+            1.24,
+            6.91
+          ],
+          "look": [
+            -1.59,
+            1.11,
+            2.29
+          ],
+          "fov": 64
+        },
+        {
+          "t": 180,
+          "pos": [
+            -0.29,
+            1.51,
+            14.62
+          ],
+          "look": [
+            -0.08,
+            1.49,
+            9.85
+          ],
+          "fov": 64
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 17500
+  }
+}

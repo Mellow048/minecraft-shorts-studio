@@ -6,7 +6,7 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [blaze, ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
+        options: [heist, heist_steps, heist_build, heist_raid, heist_theft, heist_swarm, heist_deal, blaze, ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        take: ${{ fromJSON(inputs.stage == 'blaze' && '["blaze_run","blaze_books","blaze_signal"]' || inputs.stage == 'ember'  && '["ember_run","ember_hit","ember_duel","ember_save"]' || format('["{0}"]', inputs.stage)) }}
+        take: ${{ fromJSON(inputs.stage == 'heist' && '["heist_steps","heist_build","heist_raid","heist_theft","heist_swarm","heist_deal"]' || inputs.stage == 'blaze' && '["blaze_run","blaze_books","blaze_signal"]' || inputs.stage == 'ember'  && '["ember_run","ember_hit","ember_duel","ember_save"]' || format('["{0}"]', inputs.stage)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
@@ -46,7 +46,7 @@ jobs:
           sudo apt-get install -y xvfb xauth libegl1 libegl-mesa0 libvulkan1 mesa-vulkan-drivers libglx-mesa0 x11-xserver-utils ffmpeg libgl1-mesa-dri libopenal1
           pip install numpy pillow opencv-python-headless
           cd camera/engine
-          if [[ "${{ matrix.take }}" == ember_* || "${{ matrix.take }}" == blaze_* ]]; then
+          if [[ "${{ matrix.take }}" == heist_* || "${{ matrix.take }}" == ember_* || "${{ matrix.take }}" == blaze_* ]]; then
             # Allow a full six-block drop below the flat world's walking surface.
             sed -i 's/new FlatLayerInfo(3, Blocks.DIRT)/new FlatLayerInfo(18, Blocks.DIRT)/' src/main/java/dev/sceneengine/Director.java
             grep -q 'FlatLayerInfo(18, Blocks.DIRT)' src/main/java/dev/sceneengine/Director.java
