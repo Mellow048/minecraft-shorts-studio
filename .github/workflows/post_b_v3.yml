@@ -57,7 +57,7 @@ jobs:
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
               Path('items').mkdir(exist_ok=True)
-              for n,kind in [('emerald','item'),('stone_bricks','block')]:
+              for n,kind in [('diamond_sword','item'),('netherite_sword','item')]:
                   Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
           txt = Path('cast_mix.py').read_text()

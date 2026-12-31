@@ -219,6 +219,18 @@ def main():
             real = f / FPS
             t=real
             tick=cams[clip]["from"]+pos/hz*20
+            if clip in ('floatUp','treasure','prize','survive','melt','splash'):
+                # A filmed dropped entity can sink below the lava in the staged flat world.
+                # Match the item from the throw using the client sprite at the surface.
+                bob=round(15*math.sin(phase*4.1+t*1.9))
+                if clip=='melt':
+                    u=min(1,phase*2.35)
+                    if u<1:icon(im,'diamond_sword',350,int(410+261*u*u),round(222-131*u))
+                elif clip=='splash':
+                    if phase>.55:icon(im,'netherite_sword',363,round(833-(phase-.55)*363),int(87+(phase-.55)*242))
+                else:
+                    size=round((194 if clip=='prize' else 264)+26*math.sin(phase*math.pi))
+                    icon(im,'netherite_sword',round(356+24*math.sin(phase*4)),641+bob,size)
             motion(im,clip,tick)
             if clip in ("dig","bore","hide","returning","quit","buried"):
                 im=cv2.LUT(im,np.minimum(255,7+248*(np.arange(256)/255.)**.69).astype(np.uint8))
