@@ -43,8 +43,8 @@ def motion(im,clip,tick,phase,real,text,icon,sign):
         elif real<end_time: card("Red's Head",'red','#ffe16c',181)
         else:
             card('KILL VERIFIED','red','#79ff93',181)
-            message('<Raze> I saw him die.',775)
-    if clip=='type' and phase>.11:message('<Raze> nice try.')
+            message('<Raze> I saw him die.',737)
+    if clip=='type' and tick<166:message('<Raze> Nice try.')
     
     if clip in ('shine','bright') and tick>=51:
         for j in range(7):
@@ -54,20 +54,21 @@ def motion(im,clip,tick,phase,real,text,icon,sign):
         sign(im,'GLOWING',175)
     if clip in ('vanishRed','aloneTab','logout'):
         roster(clip!='aloneTab' and (tick<110 if clip=='vanishRed' else tick<103))
-    if clip=='stream' and real>15:
+    if (clip=='type' and tick>=166) or (clip=='stream' and real>14.2):
         inspect(['iron_sword','iron_chestplate','golden_apple','iron_boots','?'],4)
     if clip in ('itemDrop','keepLoot','found','claimed','handIn','find','swap','bounty'):
         if clip=='bounty' and real>44:message('<Raze> Confirmed.')
         else:card("Red's Head",'red','#ffe16c',196)
     if clip=='poster':card('HEAD REQUIRED','red','#ffe16c',194)
+    if clip=='buyer' and real<7:sign(im,'STILL ALIVE',180)
     if clip=='green' and tick>=64:
         for j in range(3):
             if tick>=64+j*7:icon(im,'emerald',265+j*95,216,81)
-    if clip=='buyer':card('POSTED BY RED','red','#ffe576',199)
+    if clip=='buyer' and real>45:card('POSTED BY RED','red','#ffe576',199)
     if clip=='whoPaid':message('<Raze> Who paid?')
     if clip=='paid' and real>47:card('BOUNTY PAID','diamond_block','#91ebff',201)
     if clip=='timers':sign(im,'DELAY')
-    if clip=='closeTrap':icon(im,'ender_pearl',360,218,85)
+    if clip=='closeTrap':sign(im,'TRAPDOOR')
     if clip=='dropper':
         inspect(['iron_chestplate','red','iron_sword'],1)
     if clip in ('bang','burst') and 151<=tick<=157:

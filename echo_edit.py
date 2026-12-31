@@ -228,7 +228,7 @@ def main():
                 ww,hh=round(360/z),round(640/z)
                 y=max(hh,min(1280-hh,y))
                 im=cv2.resize(im[y-hh:y+hh,x-ww:x+ww],(720,1280),interpolation=cv2.INTER_LINEAR)
-            if not cover_saved and clip=="blastOff" and phase>=.69:
+            if not cover_saved and clip=="blastOff" and phase>=.4:
                 poster=im.copy()
                 cv2.imwrite("result/DayZero-clean.jpg",cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 sign(poster,"I FAKED IT",172)
@@ -254,7 +254,7 @@ def main():
                 paste_center(im, render_line(tuple(x[2] for x in ln), ai, 6.3, ink, b_px), 947)
             else:
                 # Warm ending payoff card -> drives comments!
-                paste_center(im, render_line(("I FOOLED HIM",), 0, 4.6, "#72ff80", 0), 960)
+                paste_center(im, render_line(("CASE CLOSED.",), 0, 4.6, "#72ff80", 0), 960)
 
             # Review grid + start/mid/end strips + key stills
             f_mid = (f0 + f1) // 2
