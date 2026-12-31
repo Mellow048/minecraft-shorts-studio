@@ -1,0 +1,5484 @@
+{
+  "name": "doubler_test",
+  "length": 366,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      0.95,
+      0,
+      3.15
+    ],
+    "face": [
+      0.0,
+      1.35,
+      0.0
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "friend": "../skins/friend.png"
+    }
+  },
+  "setup": [
+    "time set 1500",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_mob_spawning false",
+    "fill ~-30 ~-1 ~-30 ~30 ~-1 ~30 grass_block",
+    "fill ~-12 ~-1 ~-8 ~12 ~-1 ~14 stone_bricks",
+    "fill ~-12 ~-1 ~6 ~12 ~-1 ~6 polished_andesite",
+    "fill ~-12 ~-1 ~8 ~12 ~-1 ~8 polished_andesite",
+    "fill ~-7 ~-4 ~1 ~8 ~-2 ~8 air",
+    "fill ~-8 ~-5 ~0 ~9 ~-5 ~9 stone_bricks",
+    "fill ~-8 ~-4 ~0 ~9 ~-2 ~0 deepslate_bricks",
+    "fill ~-8 ~-4 ~9 ~9 ~-2 ~9 deepslate_bricks",
+    "fill ~-8 ~-4 ~1 ~-8 ~-2 ~8 deepslate_bricks",
+    "fill ~9 ~-4 ~1 ~9 ~-2 ~8 deepslate_bricks",
+    "fill ~-1 ~-5 ~1 ~3 ~-5 ~3 polished_deepslate",
+    "fill ~-8 ~-1 ~0 ~9 ~-1 ~9 stone_bricks",
+    "setblock ~-6 ~-2 ~0 sea_lantern",
+    "setblock ~-2 ~-2 ~0 sea_lantern",
+    "setblock ~5 ~-2 ~0 sea_lantern",
+    "setblock ~8 ~-2 ~0 sea_lantern",
+    "setblock ~-8 ~-2 ~4 sea_lantern",
+    "setblock ~9 ~-2 ~4 sea_lantern",
+    "setblock ~-3 ~-2 ~5 lantern[hanging=true]",
+    "setblock ~4 ~-2 ~5 lantern[hanging=true]",
+    "fill ~-4 ~-1 ~-2 ~4 ~-1 ~5 oak_planks",
+    "fill ~-1 ~-1 ~1 ~1 ~-1 ~3 polished_blackstone",
+    "setblock ~-1 ~-1 ~1 gold_block",
+    "setblock ~1 ~-1 ~1 gold_block",
+    "setblock ~-1 ~-1 ~3 gold_block",
+    "setblock ~1 ~-1 ~3 gold_block",
+    "setblock ~0 ~-1 ~2 air",
+    "setblock ~0 ~-4 ~2 hopper[facing=east]",
+    "setblock ~1 ~-4 ~2 hopper[facing=north]",
+    "setblock ~2 ~-4 ~2 chest[facing=south]",
+    "setblock ~1 ~-4 ~1 chest[facing=south]",
+    "fill ~-3 ~0 ~-2 ~3 ~1 ~-2 spruce_planks",
+    "fill ~-3 ~2 ~-2 ~3 ~4 ~-2 dark_oak_planks",
+    "fill ~-3 ~0 ~-2 ~-3 ~4 ~-2 spruce_log",
+    "fill ~3 ~0 ~-2 ~3 ~4 ~-2 spruce_log",
+    "setblock ~-2 ~1 ~-1 barrel",
+    "setblock ~2 ~1 ~-1 barrel",
+    "setblock ~-3 ~2 ~0 lantern",
+    "setblock ~3 ~2 ~0 lantern",
+    "fill ~-2 ~0 ~0 ~2 ~0 ~0 dark_oak_planks",
+    "setblock ~-2 ~1 ~0 flower_pot",
+    "fill ~-3 ~0 ~1 ~-3 ~2 ~1 oak_fence",
+    "setblock ~-3 ~3 ~1 lantern",
+    "fill ~3 ~0 ~1 ~3 ~2 ~1 oak_fence",
+    "setblock ~3 ~3 ~1 lantern",
+    "fill ~-3 ~4 ~-2 ~-3 ~4 ~1 white_wool",
+    "fill ~-2 ~4 ~-2 ~-2 ~4 ~1 red_wool",
+    "fill ~-1 ~4 ~-2 ~-1 ~4 ~1 white_wool",
+    "fill ~0 ~4 ~-2 ~0 ~4 ~1 red_wool",
+    "fill ~1 ~4 ~-2 ~1 ~4 ~1 white_wool",
+    "fill ~2 ~4 ~-2 ~2 ~4 ~1 red_wool",
+    "fill ~3 ~4 ~-2 ~3 ~4 ~1 white_wool",
+    "setblock ~-2 ~3 ~1 red_wool",
+    "setblock ~-1 ~3 ~1 white_wool",
+    "setblock ~0 ~3 ~1 red_wool",
+    "setblock ~1 ~3 ~1 white_wool",
+    "setblock ~2 ~3 ~1 red_wool",
+    "fill ~-14 ~0 ~-7 ~-9 ~3 ~-2 oak_planks",
+    "fill ~-14 ~0 ~-7 ~-14 ~3 ~-7 spruce_log",
+    "fill ~-14 ~0 ~-2 ~-14 ~3 ~-2 spruce_log",
+    "fill ~-9 ~0 ~-7 ~-9 ~3 ~-7 spruce_log",
+    "fill ~-9 ~0 ~-2 ~-9 ~3 ~-2 spruce_log",
+    "setblock ~-12 ~0 ~-2 oak_door[half=lower]",
+    "setblock ~-12 ~1 ~-2 oak_door[half=upper]",
+    "setblock ~-13 ~1 ~-2 glass",
+    "setblock ~-13 ~1 ~-7 glass",
+    "setblock ~-10 ~1 ~-2 glass",
+    "setblock ~-10 ~1 ~-7 glass",
+    "setblock ~-9 ~1 ~-4 glass",
+    "setblock ~-14 ~1 ~-4 glass",
+    "fill ~-15 ~3 ~-8 ~-8 ~3 ~-1 bricks",
+    "fill ~-14 ~4 ~-8 ~-9 ~4 ~-1 bricks",
+    "fill ~-13 ~5 ~-8 ~-10 ~5 ~-1 bricks",
+    "fill ~-10 ~6 ~-4 ~-10 ~7 ~-4 bricks",
+    "setblock ~-10 ~8 ~-4 campfire",
+    "setblock ~-12 ~6 ~-2 lantern[hanging=true]",
+    "fill ~9 ~0 ~-7 ~14 ~3 ~-2 birch_planks",
+    "fill ~9 ~0 ~-7 ~9 ~3 ~-7 spruce_log",
+    "fill ~9 ~0 ~-2 ~9 ~3 ~-2 spruce_log",
+    "fill ~14 ~0 ~-7 ~14 ~3 ~-7 spruce_log",
+    "fill ~14 ~0 ~-2 ~14 ~3 ~-2 spruce_log",
+    "setblock ~11 ~0 ~-2 oak_door[half=lower]",
+    "setblock ~11 ~1 ~-2 oak_door[half=upper]",
+    "setblock ~10 ~1 ~-2 glass",
+    "setblock ~10 ~1 ~-7 glass",
+    "setblock ~13 ~1 ~-2 glass",
+    "setblock ~13 ~1 ~-7 glass",
+    "setblock ~14 ~1 ~-4 glass",
+    "setblock ~9 ~1 ~-4 glass",
+    "fill ~8 ~3 ~-8 ~15 ~3 ~-1 deepslate_tiles",
+    "fill ~9 ~4 ~-8 ~14 ~4 ~-1 deepslate_tiles",
+    "fill ~10 ~5 ~-8 ~13 ~5 ~-1 deepslate_tiles",
+    "fill ~13 ~6 ~-4 ~13 ~7 ~-4 bricks",
+    "setblock ~13 ~8 ~-4 campfire",
+    "setblock ~11 ~6 ~-2 lantern[hanging=true]",
+    "fill ~-15 ~0 ~6 ~-10 ~2 ~10 spruce_planks",
+    "fill ~-15 ~0 ~6 ~-15 ~2 ~6 spruce_log",
+    "fill ~-15 ~0 ~10 ~-15 ~2 ~10 spruce_log",
+    "fill ~-10 ~0 ~6 ~-10 ~2 ~6 spruce_log",
+    "fill ~-10 ~0 ~10 ~-10 ~2 ~10 spruce_log",
+    "setblock ~-13 ~0 ~10 oak_door[half=lower]",
+    "setblock ~-13 ~1 ~10 oak_door[half=upper]",
+    "setblock ~-14 ~1 ~10 glass",
+    "setblock ~-14 ~1 ~6 glass",
+    "setblock ~-11 ~1 ~10 glass",
+    "setblock ~-11 ~1 ~6 glass",
+    "setblock ~-10 ~1 ~8 glass",
+    "setblock ~-15 ~1 ~8 glass",
+    "fill ~-16 ~2 ~5 ~-9 ~2 ~11 bricks",
+    "fill ~-15 ~3 ~5 ~-10 ~3 ~11 bricks",
+    "fill ~-14 ~4 ~5 ~-11 ~4 ~11 bricks",
+    "fill ~-11 ~5 ~8 ~-11 ~6 ~8 bricks",
+    "setblock ~-11 ~7 ~8 campfire",
+    "setblock ~-13 ~5 ~10 lantern[hanging=true]",
+    "fill ~10 ~0 ~7 ~15 ~2 ~11 oak_planks",
+    "fill ~10 ~0 ~7 ~10 ~2 ~7 spruce_log",
+    "fill ~10 ~0 ~11 ~10 ~2 ~11 spruce_log",
+    "fill ~15 ~0 ~7 ~15 ~2 ~7 spruce_log",
+    "fill ~15 ~0 ~11 ~15 ~2 ~11 spruce_log",
+    "setblock ~12 ~0 ~11 oak_door[half=lower]",
+    "setblock ~12 ~1 ~11 oak_door[half=upper]",
+    "setblock ~11 ~1 ~11 glass",
+    "setblock ~11 ~1 ~7 glass",
+    "setblock ~14 ~1 ~11 glass",
+    "setblock ~14 ~1 ~7 glass",
+    "setblock ~15 ~1 ~9 glass",
+    "setblock ~10 ~1 ~9 glass",
+    "fill ~9 ~2 ~6 ~16 ~2 ~12 deepslate_tiles",
+    "fill ~10 ~3 ~6 ~15 ~3 ~12 deepslate_tiles",
+    "fill ~11 ~4 ~6 ~14 ~4 ~12 deepslate_tiles",
+    "fill ~14 ~5 ~9 ~14 ~6 ~9 bricks",
+    "setblock ~14 ~7 ~9 campfire",
+    "setblock ~12 ~5 ~11 lantern[hanging=true]",
+    "fill ~-8 ~0 ~4 ~-6 ~0 ~4 spruce_planks",
+    "setblock ~-8 ~1 ~4 barrel",
+    "setblock ~-6 ~1 ~4 hay_block",
+    "fill ~-8 ~0 ~3 ~-8 ~2 ~3 oak_fence",
+    "fill ~-8 ~0 ~5 ~-8 ~2 ~5 oak_fence",
+    "fill ~-6 ~0 ~3 ~-6 ~2 ~3 oak_fence",
+    "fill ~-6 ~0 ~5 ~-6 ~2 ~5 oak_fence",
+    "fill ~-9 ~3 ~3 ~-9 ~3 ~5 blue_wool",
+    "fill ~-8 ~3 ~3 ~-8 ~3 ~5 white_wool",
+    "fill ~-7 ~3 ~3 ~-7 ~3 ~5 blue_wool",
+    "fill ~-6 ~3 ~3 ~-6 ~3 ~5 white_wool",
+    "fill ~-5 ~3 ~3 ~-5 ~3 ~5 blue_wool",
+    "setblock ~-7 ~2 ~4 lantern[hanging=true]",
+    "setblock ~-8 ~1 ~3 melon",
+    "setblock ~-6 ~1 ~3 pumpkin",
+    "fill ~6 ~0 ~5 ~8 ~0 ~5 spruce_planks",
+    "setblock ~6 ~1 ~5 barrel",
+    "setblock ~8 ~1 ~5 hay_block",
+    "fill ~6 ~0 ~4 ~6 ~2 ~4 oak_fence",
+    "fill ~6 ~0 ~6 ~6 ~2 ~6 oak_fence",
+    "fill ~8 ~0 ~4 ~8 ~2 ~4 oak_fence",
+    "fill ~8 ~0 ~6 ~8 ~2 ~6 oak_fence",
+    "fill ~5 ~3 ~4 ~5 ~3 ~6 yellow_wool",
+    "fill ~6 ~3 ~4 ~6 ~3 ~6 white_wool",
+    "fill ~7 ~3 ~4 ~7 ~3 ~6 yellow_wool",
+    "fill ~8 ~3 ~4 ~8 ~3 ~6 white_wool",
+    "fill ~9 ~3 ~4 ~9 ~3 ~6 yellow_wool",
+    "setblock ~7 ~2 ~5 lantern[hanging=true]",
+    "setblock ~6 ~1 ~4 melon",
+    "setblock ~8 ~1 ~4 pumpkin",
+    "fill ~-7 ~0 ~-8 ~-5 ~0 ~-8 spruce_planks",
+    "setblock ~-7 ~1 ~-8 barrel",
+    "setblock ~-5 ~1 ~-8 hay_block",
+    "fill ~-7 ~0 ~-9 ~-7 ~2 ~-9 oak_fence",
+    "fill ~-7 ~0 ~-7 ~-7 ~2 ~-7 oak_fence",
+    "fill ~-5 ~0 ~-9 ~-5 ~2 ~-9 oak_fence",
+    "fill ~-5 ~0 ~-7 ~-5 ~2 ~-7 oak_fence",
+    "fill ~-8 ~3 ~-9 ~-8 ~3 ~-7 green_wool",
+    "fill ~-7 ~3 ~-9 ~-7 ~3 ~-7 white_wool",
+    "fill ~-6 ~3 ~-9 ~-6 ~3 ~-7 green_wool",
+    "fill ~-5 ~3 ~-9 ~-5 ~3 ~-7 white_wool",
+    "fill ~-4 ~3 ~-9 ~-4 ~3 ~-7 green_wool",
+    "setblock ~-6 ~2 ~-8 lantern[hanging=true]",
+    "setblock ~-7 ~1 ~-9 melon",
+    "setblock ~-5 ~1 ~-9 pumpkin",
+    "fill ~5 ~0 ~-8 ~7 ~0 ~-8 spruce_planks",
+    "setblock ~5 ~1 ~-8 barrel",
+    "setblock ~7 ~1 ~-8 hay_block",
+    "fill ~5 ~0 ~-9 ~5 ~2 ~-9 oak_fence",
+    "fill ~5 ~0 ~-7 ~5 ~2 ~-7 oak_fence",
+    "fill ~7 ~0 ~-9 ~7 ~2 ~-9 oak_fence",
+    "fill ~7 ~0 ~-7 ~7 ~2 ~-7 oak_fence",
+    "fill ~4 ~3 ~-9 ~4 ~3 ~-7 orange_wool",
+    "fill ~5 ~3 ~-9 ~5 ~3 ~-7 white_wool",
+    "fill ~6 ~3 ~-9 ~6 ~3 ~-7 orange_wool",
+    "fill ~7 ~3 ~-9 ~7 ~3 ~-7 white_wool",
+    "fill ~8 ~3 ~-9 ~8 ~3 ~-7 orange_wool",
+    "setblock ~6 ~2 ~-8 lantern[hanging=true]",
+    "setblock ~5 ~1 ~-9 melon",
+    "setblock ~7 ~1 ~-9 pumpkin",
+    "fill ~-7 ~0 ~-12 ~-7 ~6 ~-12 spruce_log",
+    "fill ~-9 ~5 ~-14 ~-5 ~6 ~-10 spruce_leaves[persistent=true]",
+    "fill ~-8 ~7 ~-13 ~-6 ~8 ~-11 spruce_leaves[persistent=true]",
+    "setblock ~-7 ~9 ~-12 spruce_leaves[persistent=true]",
+    "fill ~7 ~0 ~-12 ~7 ~6 ~-12 oak_log",
+    "fill ~5 ~5 ~-14 ~9 ~6 ~-10 oak_leaves[persistent=true]",
+    "fill ~6 ~7 ~-13 ~8 ~8 ~-11 oak_leaves[persistent=true]",
+    "setblock ~7 ~9 ~-12 oak_leaves[persistent=true]",
+    "fill ~0 ~0 ~-13 ~0 ~7 ~-13 spruce_log",
+    "fill ~-2 ~6 ~-15 ~2 ~7 ~-11 spruce_leaves[persistent=true]",
+    "fill ~-1 ~8 ~-14 ~1 ~9 ~-12 spruce_leaves[persistent=true]",
+    "setblock ~0 ~10 ~-13 spruce_leaves[persistent=true]",
+    "fill ~-14 ~0 ~-14 ~-14 ~7 ~-14 oak_log",
+    "fill ~-16 ~6 ~-16 ~-12 ~7 ~-12 oak_leaves[persistent=true]",
+    "fill ~-15 ~8 ~-15 ~-13 ~9 ~-13 oak_leaves[persistent=true]",
+    "setblock ~-14 ~10 ~-14 oak_leaves[persistent=true]",
+    "fill ~14 ~0 ~-14 ~14 ~7 ~-14 spruce_log",
+    "fill ~12 ~6 ~-16 ~16 ~7 ~-12 spruce_leaves[persistent=true]",
+    "fill ~13 ~8 ~-15 ~15 ~9 ~-13 spruce_leaves[persistent=true]",
+    "setblock ~14 ~10 ~-14 spruce_leaves[persistent=true]",
+    "fill ~-18 ~0 ~2 ~-18 ~6 ~2 spruce_log",
+    "fill ~-20 ~5 ~0 ~-16 ~6 ~4 spruce_leaves[persistent=true]",
+    "fill ~-19 ~7 ~1 ~-17 ~8 ~3 spruce_leaves[persistent=true]",
+    "setblock ~-18 ~9 ~2 spruce_leaves[persistent=true]",
+    "fill ~18 ~0 ~2 ~18 ~6 ~2 oak_log",
+    "fill ~16 ~5 ~0 ~20 ~6 ~4 oak_leaves[persistent=true]",
+    "fill ~17 ~7 ~1 ~19 ~8 ~3 oak_leaves[persistent=true]",
+    "setblock ~18 ~9 ~2 oak_leaves[persistent=true]",
+    "fill ~-10 ~0 ~16 ~-10 ~6 ~16 oak_log",
+    "fill ~-12 ~5 ~14 ~-8 ~6 ~18 oak_leaves[persistent=true]",
+    "fill ~-11 ~7 ~15 ~-9 ~8 ~17 oak_leaves[persistent=true]",
+    "setblock ~-10 ~9 ~16 oak_leaves[persistent=true]",
+    "fill ~10 ~0 ~16 ~10 ~6 ~16 spruce_log",
+    "fill ~8 ~5 ~14 ~12 ~6 ~18 spruce_leaves[persistent=true]",
+    "fill ~9 ~7 ~15 ~11 ~8 ~17 spruce_leaves[persistent=true]",
+    "setblock ~10 ~9 ~16 spruce_leaves[persistent=true]",
+    "fill ~0 ~0 ~16 ~0 ~7 ~16 oak_log",
+    "fill ~-2 ~6 ~14 ~2 ~7 ~18 oak_leaves[persistent=true]",
+    "fill ~-1 ~8 ~15 ~1 ~9 ~17 oak_leaves[persistent=true]",
+    "setblock ~0 ~10 ~16 oak_leaves[persistent=true]",
+    "fill ~-5 ~0 ~6 ~-5 ~2 ~6 oak_fence",
+    "setblock ~-5 ~3 ~6 lantern",
+    "fill ~6 ~0 ~7 ~6 ~2 ~7 oak_fence",
+    "setblock ~6 ~3 ~7 lantern",
+    "fill ~-5 ~0 ~0 ~-5 ~2 ~0 oak_fence",
+    "setblock ~-5 ~3 ~0 lantern",
+    "fill ~6 ~0 ~0 ~6 ~2 ~0 oak_fence",
+    "setblock ~6 ~3 ~0 lantern",
+    "setblock ~-6 ~0 ~2 barrel",
+    "setblock ~-6 ~0 ~3 melon",
+    "setblock ~7 ~0 ~2 hay_block",
+    "setblock ~7 ~0 ~3 barrel",
+    "setblock ~-4 ~0 ~-4 composter",
+    "setblock ~4 ~0 ~-4 composter",
+    "summon villager ~-8 ~0 ~1 {PersistenceRequired:1b,NoAI:1b,Rotation:[90f,0f]}",
+    "summon villager ~8 ~0 ~2 {PersistenceRequired:1b,NoAI:1b,Rotation:[-90f,0f]}"
+  ],
+  "people": [
+    {
+      "id": "friend",
+      "at": [
+        0.0,
+        0.0,
+        -0.75
+      ],
+      "yaw": 0.0,
+      "skin": true
+    }
+  ],
+  "events": [
+    {
+      "t": 6,
+      "cmd": [
+        "!face tag:friend 0.95 3.15"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 15,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "item replace entity @e[tag:friend,limit=1] weapon.mainhand with diamond"
+      ]
+    },
+    {
+      "t": 34,
+      "cmd": [
+        "particle happy_villager ~0.0 ~1.7 ~-0.55 0.4 0.3 0.3 0.05 16"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 63,
+      "cmd": [
+        "particle portal ~0 ~0.12 ~2 0.20 0.18 0.20 0.05 16",
+        "particle smoke ~0 ~0.22 ~2 0.16 0.08 0.16 0.01 6"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "particle portal ~0 ~0.12 ~2 0.20 0.18 0.20 0.05 16",
+        "particle smoke ~0 ~0.22 ~2 0.16 0.08 0.16 0.01 6"
+      ]
+    },
+    {
+      "t": 75,
+      "cmd": [
+        "particle portal ~0 ~0.12 ~2 0.20 0.18 0.20 0.05 16",
+        "particle smoke ~0 ~0.22 ~2 0.16 0.08 0.16 0.01 6"
+      ]
+    },
+    {
+      "t": 81,
+      "cmd": [
+        "particle portal ~0 ~0.12 ~2 0.20 0.18 0.20 0.05 16",
+        "particle smoke ~0 ~0.22 ~2 0.16 0.08 0.16 0.01 6"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "particle portal ~0 ~0.12 ~2 0.20 0.18 0.20 0.05 16",
+        "particle smoke ~0 ~0.22 ~2 0.16 0.08 0.16 0.01 6"
+      ]
+    },
+    {
+      "t": 91,
+      "cmd": [
+        "particle portal ~0 ~0.12 ~2 0.20 0.18 0.20 0.05 16",
+        "particle smoke ~0 ~0.22 ~2 0.16 0.08 0.16 0.01 6"
+      ]
+    },
+    {
+      "t": 58,
+      "cmd": [
+        "!face tag:friend 0.15 3.0"
+      ]
+    },
+    {
+      "t": 62,
+      "cmd": [
+        "!pose tag:friend CROUCHING"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 75,
+      "cmd": [
+        "item replace entity @e[tag=friend,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 99,
+      "cmd": [
+        "tp @e[tag=friend,limit=1] ~3.15 ~-4 ~2.72",
+        "!face tag:friend 2.0 2.0",
+        "!pose tag:friend STANDING",
+        "item replace entity @e[tag=friend,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 102,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 108,
+      "cmd": [
+        "!pose tag=friend STANDING"
+      ]
+    },
+    {
+      "t": 104,
+      "cmd": [
+        "particle poof ~2.0 ~-2.95 ~2.35 0.12 0.10 0.12 0.01 5"
+      ]
+    },
+    {
+      "t": 140,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 146,
+      "cmd": [
+        "!pose tag=friend STANDING"
+      ]
+    },
+    {
+      "t": 144,
+      "cmd": [
+        "!face tag:friend 2.0 2.0"
+      ]
+    },
+    {
+      "t": 153,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 159,
+      "cmd": [
+        "!pose tag=friend STANDING"
+      ]
+    },
+    {
+      "t": 177,
+      "cmd": [
+        "tp @e[tag=friend,limit=1] ~0.0 ~0 ~-0.75",
+        "!face tag:friend 0.5 4.5",
+        "tp @p ~1.88 ~-4 ~3.48"
+      ]
+    },
+    {
+      "t": 183,
+      "cmd": [
+        "particle happy_villager ~1.0 ~-2.75 ~1.2 0.3 0.25 0.3 0.05 20",
+        "particle portal ~1.0 ~-2.8 ~1.2 0.25 0.2 0.25 0.05 18",
+        "particle end_rod ~1.0 ~-2.55 ~1.25 0.35 0.3 0.35 0.08 18"
+      ]
+    },
+    {
+      "t": 191,
+      "cmd": [
+        "particle happy_villager ~1.0 ~-2.7 ~1.2 0.3 0.25 0.3 0.05 18"
+      ]
+    },
+    {
+      "t": 199,
+      "cmd": [
+        "tp @p ~0.95 ~0 ~3.15"
+      ]
+    },
+    {
+      "t": 196,
+      "cmd": [
+        "particle happy_villager ~0.6 ~2.4 ~1.6 1.2 0.7 0.2 0.05 30"
+      ]
+    },
+    {
+      "t": 228,
+      "cmd": [
+        "particle happy_villager ~0.95 ~1.5 ~3.1 0.4 0.3 0.3 0.05 18"
+      ]
+    },
+    {
+      "t": 248,
+      "cmd": [
+        "!face tag:friend 0.95 4.8",
+        "item replace entity @p weapon.mainhand with diamond"
+      ]
+    },
+    {
+      "t": 254,
+      "cmd": [
+        "!pose tag:friend CROUCHING"
+      ]
+    },
+    {
+      "t": 261,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 262,
+      "cmd": [
+        "particle happy_villager ~0.95 ~1.4 ~3.0 0.35 0.25 0.25 0.05 14"
+      ]
+    },
+    {
+      "t": 270,
+      "cmd": [
+        "particle happy_villager ~0.0 ~1.4 ~-0.4 0.25 0.2 0.25 0.05 8"
+      ]
+    },
+    {
+      "t": 289,
+      "cmd": [
+        "tp @p ~0.0 ~0 ~-0.75",
+        "item replace entity @p weapon.mainhand with diamond",
+        "tp @e[tag=friend,limit=1] ~-1.25 ~0 ~2.35",
+        "!face tag=friend 0.4 6.0",
+        "!pose tag:friend STANDING",
+        "item replace entity @e[tag=friend,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 306,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 311,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 324,
+      "cmd": [
+        "particle happy_villager ~0.0 ~1.55 ~-0.3 0.4 0.3 0.3 0.05 16"
+      ]
+    },
+    {
+      "t": 338,
+      "cmd": [
+        "particle happy_villager ~0.0 ~1.6 ~-0.3 0.4 0.3 0.3 0.05 16"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "t": 1,
+      "do": "look",
+      "at": [
+        0.0,
+        1.35,
+        -0.75
+      ],
+      "speed": 10
+    },
+    {
+      "t": 14,
+      "do": "swing"
+    },
+    {
+      "t": 17,
+      "do": "look",
+      "at": [
+        0.0,
+        0.4,
+        2.0
+      ],
+      "speed": 12
+    },
+    {
+      "t": 23,
+      "do": "look",
+      "at": [
+        0.0,
+        1.35,
+        -0.75
+      ],
+      "speed": 10
+    },
+    {
+      "t": 57,
+      "do": "look",
+      "at": [
+        0.0,
+        0.35,
+        2.0
+      ],
+      "speed": 14
+    },
+    {
+      "t": 88,
+      "do": "look",
+      "at": [
+        0.0,
+        0.25,
+        2.0
+      ],
+      "speed": 8
+    },
+    {
+      "t": 177,
+      "do": "look",
+      "at": [
+        1.0,
+        -2.55,
+        1.0
+      ],
+      "speed": 16
+    },
+    {
+      "t": 182,
+      "do": "swing"
+    },
+    {
+      "t": 184,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 188,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 200,
+      "do": "look",
+      "at": [
+        1.15,
+        1.75,
+        6.5
+      ],
+      "speed": 16
+    },
+    {
+      "t": 212,
+      "do": "swing"
+    },
+    {
+      "t": 228,
+      "do": "jump"
+    },
+    {
+      "t": 233,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 235,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 237,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 239,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 242,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 243,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 249,
+      "do": "look",
+      "at": [
+        0.25,
+        1.35,
+        6.5
+      ],
+      "speed": 10
+    },
+    {
+      "t": 250,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 257,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 259,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 266,
+      "do": "swing"
+    },
+    {
+      "t": 289,
+      "do": "look",
+      "at": [
+        0.35,
+        1.75,
+        6.5
+      ],
+      "speed": 14
+    },
+    {
+      "t": 308,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 310,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 317,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 319,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 328,
+      "do": "jump"
+    },
+    {
+      "t": 336,
+      "do": "jump"
+    },
+    {
+      "t": 345,
+      "do": "swing"
+    },
+    {
+      "t": 294,
+      "do": "sneak",
+      "on": false
+    }
+  ],
+  "props": [
+    {
+      "id": "sign_top",
+      "text": "DOUBLE YOUR",
+      "color": "gold",
+      "bold": true,
+      "size": 0.205,
+      "at": [
+        0.0,
+        3.72,
+        -1.55
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "sign_bottom",
+      "text": "DIAMONDS",
+      "color": "aqua",
+      "bold": true,
+      "size": 0.245,
+      "at": [
+        0.0,
+        3.18,
+        -1.55
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "sign_drop",
+      "text": "DROP 1 -> GET 2",
+      "color": "yellow",
+      "bold": true,
+      "size": 0.105,
+      "at": [
+        0.0,
+        0.64,
+        0.56
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own0",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.0,
+        1.45,
+        -0.55
+      ],
+      "in": {
+        "t": 28,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own1",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.2431,
+        1.6400000000000001,
+        -0.33000000000000007
+      ],
+      "in": {
+        "t": 29,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own2",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        -0.25410000000000005,
+        1.83,
+        -0.55
+      ],
+      "in": {
+        "t": 30,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own3",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.0,
+        2.02,
+        -0.33000000000000007
+      ],
+      "in": {
+        "t": 31,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own4",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        -0.12705000000000002,
+        1.69,
+        -0.55
+      ],
+      "in": {
+        "t": 32,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own5",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.4862,
+        1.8800000000000001,
+        -0.33000000000000007
+      ],
+      "in": {
+        "t": 33,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own6",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.0,
+        2.07,
+        -0.55
+      ],
+      "in": {
+        "t": 34,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own7",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.2431,
+        2.26,
+        -0.33000000000000007
+      ],
+      "in": {
+        "t": 35,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own8",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        -0.25410000000000005,
+        1.93,
+        -0.55
+      ],
+      "in": {
+        "t": 36,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own9",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.0,
+        2.12,
+        -0.33000000000000007
+      ],
+      "in": {
+        "t": 37,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "own_hand",
+      "item": "diamond",
+      "size": 0.3,
+      "at": [
+        0.22,
+        1.22,
+        0.18
+      ],
+      "in": {
+        "t": 32,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 58,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s0",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.16738472290740664,
+        1.466965077271752,
+        0.027807235782435658
+      ],
+      "in": {
+        "t": 58,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.2239750621345224,
+            0.4964644066479089,
+            0.9976381425067655
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.08504277099481408,
+            -1.3140575219120496,
+            1.9952762850135313
+          ]
+        }
+      ],
+      "out": {
+        "t": 70,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s1",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.18608855862582938,
+        1.475084391395915,
+        0.06013623307994626
+      ],
+      "in": {
+        "t": 58,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.001204473384631366,
+            0.48334686781749125,
+            0.9202753041663517
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.18465128679174536,
+            -1.2828381887189397,
+            1.8405506083327037
+          ]
+        }
+      ],
+      "out": {
+        "t": 67,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s2",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.3081873510095301,
+        1.4522957341164366,
+        0.04212607742837837
+      ],
+      "in": {
+        "t": 59,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.2629515945212909,
+            0.5659916247453312,
+            0.9716068710522227
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.359684995537257,
+            -1.3403252863402328,
+            1.943213742104445
+          ]
+        }
+      ],
+      "out": {
+        "t": 71,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.08387715206960267,
+        1.457961373923472,
+        0.14876383184561623
+      ],
+      "in": {
+        "t": 59,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.1960869578620108,
+            0.6455242338205147,
+            0.9743624569092805
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.050463543114752124,
+            -1.3098853960000079,
+            1.9487249138185612
+          ]
+        }
+      ],
+      "out": {
+        "t": 68,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.17197857787093285,
+        1.4410139276654506,
+        0.08962666367908904
+      ],
+      "in": {
+        "t": 59,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.2625283223913746,
+            0.6978112951408142,
+            0.9349426559816558
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.12147406745377351,
+            -1.272582232443652,
+            1.8698853119633116
+          ]
+        }
+      ],
+      "out": {
+        "t": 68,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.32410352478332727,
+        1.3951075008577603,
+        0.19643601915569228
+      ],
+      "in": {
+        "t": 60,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.3695537114930735,
+            0.5226001735712018,
+            0.9210833058857365
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.44370198958547913,
+            -1.240363361482867,
+            1.842166611771473
+          ]
+        }
+      ],
+      "out": {
+        "t": 70,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s6",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.3684667254874391,
+        1.3900439267101763,
+        0.07666207762662289
+      ],
+      "in": {
+        "t": 60,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.37373825770566926,
+            0.8368771361393705,
+            0.9741350727758713
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.48506574309618644,
+            -1.2357921906784002,
+            1.9482701455517428
+          ]
+        }
+      ],
+      "out": {
+        "t": 70,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.030620591766056915,
+        1.383749079068181,
+        0.08433244395802457
+      ],
+      "in": {
+        "t": 61,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.09653224988589929,
+            0.7741172111602934,
+            0.944582524861607
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.006873202420519753,
+            -1.1850479383868895,
+            1.8891650497232138
+          ]
+        }
+      ],
+      "out": {
+        "t": 70,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.2817533846737059,
+        1.5153475458886314,
+        0.03325212454318022
+      ],
+      "in": {
+        "t": 61,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.1424410818747248,
+            0.7468400816387413,
+            1.016094781152002
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.1827479013250759,
+            -1.342267688196583,
+            2.032189562304004
+          ]
+        }
+      ],
+      "out": {
+        "t": 71,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.13642173000467986,
+        1.4325359930344945,
+        0.043034211645943454
+      ],
+      "in": {
+        "t": 61,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.20571805002167373,
+            0.45651433836184463,
+            1.007768709616652
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.02179864512952201,
+            -1.2678542700787707,
+            2.015537419233304
+          ]
+        }
+      ],
+      "out": {
+        "t": 73,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s10",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.29930599638681077,
+        1.3490003434422246,
+        0.1064931823879863
+      ],
+      "in": {
+        "t": 62,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.13139737807179602,
+            0.5591126412921288,
+            0.976006693445249
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.3984617360551739,
+            -1.2264279501724344,
+            1.952013386890498
+          ]
+        }
+      ],
+      "out": {
+        "t": 71,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s11",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        -0.016234879625165954,
+        1.40280652287012,
+        0.17510032463020056
+      ],
+      "in": {
+        "t": 62,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.27227520985113307,
+            0.7017458398363439,
+            0.9131082096436569
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            0.05076593663356352,
+            -1.2756461064643685,
+            1.8262164192873138
+          ]
+        }
+      ],
+      "out": {
+        "t": 71,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s12",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.25303269098846526,
+        1.428907938110784,
+        0.16561738067635998
+      ],
+      "in": {
+        "t": 62,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.19480044771351918,
+            0.8075613072725243,
+            0.8766276397471114
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.2402158849320797,
+            -1.2322072225026648,
+            1.753255279494223
+          ]
+        }
+      ],
+      "out": {
+        "t": 71,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s13",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.17636597791119316,
+        1.34709751514582,
+        0.09877807712706506
+      ],
+      "in": {
+        "t": 63,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.13395659223678522,
+            0.6058087645705614,
+            0.9418785920614671
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.22409473972163352,
+            -1.230651407309785,
+            1.8837571841229344
+          ]
+        }
+      ],
+      "out": {
+        "t": 72,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s14",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.05614041273015227,
+        1.4638022543338354,
+        0.2103514734413256
+      ],
+      "in": {
+        "t": 63,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.04972766973914784,
+            0.709134008195824,
+            0.8665285247218453
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            0.00982832280944737,
+            -1.3136405119916073,
+            1.7330570494436905
+          ]
+        }
+      ],
+      "out": {
+        "t": 74,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s15",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.262496327084458,
+        1.4891051127452026,
+        0.08616379202018443
+      ],
+      "in": {
+        "t": 64,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.10520675026194104,
+            0.6531170392443604,
+            0.9795520047813971
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.3207802011062957,
+            -1.3339533058512891,
+            1.959104009562794
+          ]
+        }
+      ],
+      "out": {
+        "t": 73,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s16",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.2650492456314426,
+        1.3475852715096153,
+        0.039542880550146736
+      ],
+      "in": {
+        "t": 64,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.2820509648339515,
+            0.735995716427384,
+            1.0059309336955755
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.31281957528025994,
+            -1.2007287209033368,
+            2.0118618673911515
+          ]
+        }
+      ],
+      "out": {
+        "t": 75,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s17",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.17847885556901505,
+        1.4116688494723562,
+        0.13932803114398207
+      ],
+      "in": {
+        "t": 64,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.12678371412724623,
+            0.7426973302232689,
+            0.9271467771347061
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.17325333866807713,
+            -1.2087357083644379,
+            1.854293554269412
+          ]
+        }
+      ],
+      "out": {
+        "t": 74,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s18",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.056081275235585065,
+        1.3634391820647915,
+        0.09326865203460485
+      ],
+      "in": {
+        "t": 65,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.11948452281790933,
+            0.6307821394488557,
+            0.9574971083961148
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.06241893839344183,
+            -1.167543308948397,
+            1.9149942167922298
+          ]
+        }
+      ],
+      "out": {
+        "t": 77,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s19",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.2704510484960092,
+        1.4083971695190314,
+        0.024776655180592744
+      ],
+      "in": {
+        "t": 65,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.19112554070809332,
+            0.7560921996776975,
+            0.9975378697914856
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.3086099059931542,
+            -1.2162798174291982,
+            1.9950757395829715
+          ]
+        }
+      ],
+      "out": {
+        "t": 77,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s20",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.24649087888909568,
+        1.5172180201291532,
+        0.15851904323950633
+      ],
+      "in": {
+        "t": 65,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.10676185885530168,
+            0.6070501466860927,
+            0.8768316721995162
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.3507569893063569,
+            -1.3555043299086917,
+            1.7536633443990324
+          ]
+        }
+      ],
+      "out": {
+        "t": 76,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s21",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.27118161376372085,
+        1.4448027919377637,
+        0.17611706444670575
+      ],
+      "in": {
+        "t": 66,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.177680355684942,
+            0.5981738965330428,
+            0.9380783411382593
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.24216539339730736,
+            -1.280049231407617,
+            1.8761566822765183
+          ]
+        }
+      ],
+      "out": {
+        "t": 78,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s22",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.26360611111322774,
+        1.4177634981738687,
+        0.15088190435057217
+      ],
+      "in": {
+        "t": 66,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.3381918810321546,
+            0.6972750951966611,
+            0.9406241504399601
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.19547899264055354,
+            -1.21780932046925,
+            1.88124830087992
+          ]
+        }
+      ],
+      "out": {
+        "t": 78,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s23",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.38741060040261777,
+        1.4775391842299959,
+        0.17479608148456985
+      ],
+      "in": {
+        "t": 67,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.3751372105781364,
+            0.7934049383399127,
+            0.864893327181245
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.48474204776401786,
+            -1.2763431164704007,
+            1.7297866543624898
+          ]
+        }
+      ],
+      "out": {
+        "t": 78,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s24",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.07182079537562384,
+        1.3441818978154023,
+        0.19244268037093376
+      ],
+      "in": {
+        "t": 67,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.06455410526358309,
+            0.7841658225672745,
+            0.9007728021494101
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.07590350101592712,
+            -1.2214529096006392,
+            1.8015456042988203
+          ]
+        }
+      ],
+      "out": {
+        "t": 79,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s25",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.221917387261752,
+        1.3415697707377863,
+        0.08947635732956483
+      ],
+      "in": {
+        "t": 67,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.27425846382882885,
+            0.5762542951187806,
+            0.9629350202991726
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.2936121497456823,
+            -1.1755111655914328,
+            1.9258700405983449
+          ]
+        }
+      ],
+      "out": {
+        "t": 79,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s26",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.28412441270823574,
+        1.4267395215254697,
+        0.20246665055886545
+      ],
+      "in": {
+        "t": 68,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.11116520453072043,
+            0.7574859648207044,
+            0.9426491409559707
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.36745687969070007,
+            -1.2604445043391035,
+            1.8852982819119417
+          ]
+        }
+      ],
+      "out": {
+        "t": 77,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s27",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.30617096760500584,
+        1.4741287384386408,
+        0.06395783629501078
+      ],
+      "in": {
+        "t": 68,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.09197326518434054,
+            0.6569340851295604,
+            0.9465494672256254
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.3107280545871541,
+            -1.3318670065884608,
+            1.8930989344512508
+          ]
+        }
+      ],
+      "out": {
+        "t": 77,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s28",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.3057633227147152,
+        1.4937691714941297,
+        0.1785527840719778
+      ],
+      "in": {
+        "t": 68,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.05776565050297372,
+            0.6155516968123098,
+            0.8777184908257567
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.24799592456279448,
+            -1.297167051009949,
+            1.7554369816515136
+          ]
+        }
+      ],
+      "out": {
+        "t": 80,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s29",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.33058032615649535,
+        1.4912225946232187,
+        0.17129996207609766
+      ],
+      "in": {
+        "t": 69,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.20647355318424912,
+            0.544731126286762,
+            0.8760976062705558
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.34370912370625145,
+            -1.294439511430828,
+            1.7521952125411118
+          ]
+        }
+      ],
+      "out": {
+        "t": 78,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s30",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.2503656361409774,
+        1.4730497269506266,
+        0.032527277317137226
+      ],
+      "in": {
+        "t": 69,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.021681147282847535,
+            0.6958739007150323,
+            0.9558544910638527
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.21205733333540314,
+            -1.3252466344491278,
+            1.9117089821277053
+          ]
+        }
+      ],
+      "out": {
+        "t": 79,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s31",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.28433430615803046,
+        1.4158458519447201,
+        0.14999854027192602
+      ],
+      "in": {
+        "t": 69,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.20828757882467233,
+            0.4810831819098029,
+            0.8843783300125413
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.17131752908097161,
+            -1.2582887848833604,
+            1.7687566600250828
+          ]
+        }
+      ],
+      "out": {
+        "t": 81,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s32",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.22826915070984335,
+        1.51781228498018,
+        0.1595839355149526
+      ],
+      "in": {
+        "t": 70,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.2353747781373398,
+            0.6052405855968139,
+            0.8879538983938577
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.32286335429358837,
+            -1.3222167172727484,
+            1.7759077967877157
+          ]
+        }
+      ],
+      "out": {
+        "t": 81,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s33",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.1490806288696008,
+        1.3827180431753825,
+        0.21443646875213607
+      ],
+      "in": {
+        "t": 70,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.14781926769277676,
+            0.6781860604935077,
+            0.9116617345185916
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.09647647956184632,
+            -1.2174783839582257,
+            1.823323469037183
+          ]
+        }
+      ],
+      "out": {
+        "t": 80,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s34",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.009049021700245519,
+        1.4045607535455515,
+        0.03702055859124026
+      ],
+      "in": {
+        "t": 71,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.017389558792218505,
+            0.8326072081585274,
+            0.9545698136513543
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.10854868087044829,
+            -1.2003462587779121,
+            1.9091396273027088
+          ]
+        }
+      ],
+      "out": {
+        "t": 81,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s35",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.28183307511504796,
+        1.4631961679302172,
+        0.1422748085773316
+      ],
+      "in": {
+        "t": 71,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.18501476333122946,
+            0.8311833620229336,
+            0.9488668295819143
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.34992825416348694,
+            -1.3210545455991962,
+            1.8977336591638283
+          ]
+        }
+      ],
+      "out": {
+        "t": 82,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s36",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.3297555927644986,
+        1.362607490451149,
+        0.07201392744013282
+      ],
+      "in": {
+        "t": 71,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.10612670074189304,
+            0.7049716397673167,
+            0.9566835041915243
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.4383781780538349,
+            -1.173370724328318,
+            1.9133670083830485
+          ]
+        }
+      ],
+      "out": {
+        "t": 83,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s37",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.2992815606199858,
+        1.4737804624548396,
+        0.036915367341514876
+      ],
+      "in": {
+        "t": 72,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.3211034699460895,
+            0.7046798569624568,
+            0.9624816594061552
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.28808195359250055,
+            -1.3357555543558068,
+            1.9249633188123105
+          ]
+        }
+      ],
+      "out": {
+        "t": 83,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s38",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        -0.0028457934810800223,
+        1.4847515430505591,
+        0.13996576223071128
+      ],
+      "in": {
+        "t": 72,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.15545666090654794,
+            0.5222292109479343,
+            0.9472941373702859
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.04250843625861628,
+            -1.3648045187275046,
+            1.894588274740572
+          ]
+        }
+      ],
+      "out": {
+        "t": 82,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s39",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        -0.036143481117919485,
+        1.398474382385115,
+        0.08318542032654401
+      ],
+      "in": {
+        "t": 72,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.0495617566397038,
+            0.8258906320684192,
+            0.9500605193213448
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            0.011714847189900499,
+            -1.2316234431265702,
+            1.9001210386426894
+          ]
+        }
+      ],
+      "out": {
+        "t": 83,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s40",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.16277860889031665,
+        1.4646153508881785,
+        0.05076740944748072
+      ],
+      "in": {
+        "t": 73,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.10201359385484224,
+            0.8058790739285555,
+            0.9390165924850615
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.170455552018264,
+            -1.2882542512523256,
+            1.8780331849701228
+          ]
+        }
+      ],
+      "out": {
+        "t": 85,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s41",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.292407037906513,
+        1.3838494581593321,
+        0.0823148722759101
+      ],
+      "in": {
+        "t": 73,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.29828779324481175,
+            0.7483535608943057,
+            0.9777242041315223
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.30790350953884343,
+            -1.2317604940778044,
+            1.9554484082630446
+          ]
+        }
+      ],
+      "out": {
+        "t": 82,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s42",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.1447518277168449,
+        1.4417146811438137,
+        0.12822619340241506
+      ],
+      "in": {
+        "t": 74,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.05475125004066608,
+            0.5777018531156315,
+            0.9513940264361914
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.029154859237606606,
+            -1.273960744119054,
+            1.9027880528723826
+          ]
+        }
+      ],
+      "out": {
+        "t": 85,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s43",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.327929652387314,
+        1.3528309727306365,
+        0.046578136235649215
+      ],
+      "in": {
+        "t": 74,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.34737233635455766,
+            0.546427215442036,
+            1.0010019764471736
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.2758805829526708,
+            -1.1920344983441544,
+            2.002003952894347
+          ]
+        }
+      ],
+      "out": {
+        "t": 86,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s44",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        -0.0321963130522831,
+        1.5110954111293373,
+        0.0691428870332711
+      ],
+      "in": {
+        "t": 74,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.013511666261968446,
+            0.6405575226344475,
+            0.956384984770996
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.06022648040655405,
+            -1.318477402509468,
+            1.912769969541992
+          ]
+        }
+      ],
+      "out": {
+        "t": 86,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s45",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.05227791741272725,
+        1.3729250556522876,
+        0.20557623407057987
+      ],
+      "in": {
+        "t": 75,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.0993082637251381,
+            0.7055158795486376,
+            0.926723226391473
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.054420582789623306,
+            -1.2567795691769639,
+            1.853446452782946
+          ]
+        }
+      ],
+      "out": {
+        "t": 85,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s46",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.029780255447706072,
+        1.3964977855442318,
+        0.17079206406221695
+      ],
+      "in": {
+        "t": 75,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            -0.0711901185891479,
+            0.790375083390239,
+            0.869792906072675
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.0562954618305717,
+            -1.2261192784321582,
+            1.7395858121453498
+          ]
+        }
+      ],
+      "out": {
+        "t": 84,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s47",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.10771445159068885,
+        1.4280602105172993,
+        0.040914908684619944
+      ],
+      "in": {
+        "t": 75,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.09274091687518325,
+            0.6101132938667144,
+            0.9591789465853942
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.10142973767683675,
+            -1.3120832143641927,
+            1.9183578931707883
+          ]
+        }
+      ],
+      "out": {
+        "t": 87,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s48",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.04155229310615238,
+        1.388100496582417,
+        0.15047557997323052
+      ],
+      "in": {
+        "t": 76,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.12186359463634064,
+            0.66359251775522,
+            0.9012477461354256
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.1123943267372,
+            -1.2679541972988355,
+            1.8024954922708512
+          ]
+        }
+      ],
+      "out": {
+        "t": 88,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s49",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.1432801524974644,
+        1.453890086452857,
+        0.1331223378211562
+      ],
+      "in": {
+        "t": 76,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.1860926006178144,
+            0.47819781058609134,
+            0.9004450338671383
+          ]
+        },
+        {
+          "t": 11,
+          "offset": [
+            -0.029938977461419075,
+            -1.3370957722170007,
+            1.8008900677342765
+          ]
+        }
+      ],
+      "out": {
+        "t": 88,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s50",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.2991979817169137,
+        1.4490674107651154,
+        0.1104291414962909
+      ],
+      "in": {
+        "t": 77,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            0.22888750051855156,
+            0.6222273405233165,
+            0.9633203844989892
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.21991123711988853,
+            -1.336538993462762,
+            1.926640768997978
+          ]
+        }
+      ],
+      "out": {
+        "t": 88,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s51",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.05148294149806107,
+        1.4881012401320337,
+        0.19995524290253427
+      ],
+      "in": {
+        "t": 77,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.15529804065781183,
+            0.5861745335703552,
+            0.9041424668734609
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.04216207077981482,
+            -1.374309726408604,
+            1.808284933746922
+          ]
+        }
+      ],
+      "out": {
+        "t": 86,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s52",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.10427936264770027,
+        1.3607375993967263,
+        0.08600497995191421
+      ],
+      "in": {
+        "t": 77,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 5,
+          "offset": [
+            -0.07385174133842566,
+            0.6080034216903736,
+            0.9186554922113317
+          ]
+        },
+        {
+          "t": 10,
+          "offset": [
+            -0.17248676153053258,
+            -1.1539247409522113,
+            1.8373109844226634
+          ]
+        }
+      ],
+      "out": {
+        "t": 88,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s53",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.06813399379058989,
+        1.4348365854314673,
+        0.11393624707262348
+      ],
+      "in": {
+        "t": 78,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.3033003430780565,
+            0.760083730090175,
+            0.9677578931075472
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.0019661170210297924,
+            -1.3101287692922878,
+            1.9355157862150945
+          ]
+        }
+      ],
+      "out": {
+        "t": 88,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "s54",
+      "item": "diamond",
+      "size": 0.235,
+      "at": [
+        0.01953910559771277,
+        1.465879263813319,
+        0.14649864247203323
+      ],
+      "in": {
+        "t": 78,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.03177241613096395,
+            0.7296563969582377,
+            0.886118670390304
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            -0.1370265404401682,
+            -1.3306539310205525,
+            1.772237340780608
+          ]
+        }
+      ],
+      "out": {
+        "t": 88,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "lbl_payout",
+      "text": "HIS PAYOUT CHEST",
+      "color": "red",
+      "bold": true,
+      "size": 0.115,
+      "at": [
+        2.0,
+        -2.05,
+        2.42
+      ],
+      "in": {
+        "t": 102,
+        "anim": "pop"
+      },
+      "out": {
+        "t": 178,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "lbl_my2",
+      "text": "MY CHEST",
+      "color": "aqua",
+      "bold": true,
+      "size": 0.14,
+      "at": [
+        1.0,
+        -2.0,
+        1.28
+      ],
+      "in": {
+        "t": 179,
+        "anim": "pop"
+      },
+      "out": {
+        "t": 202,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb0",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.937,
+        -2.62,
+        1.1815
+      ],
+      "in": {
+        "t": 185,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.126,
+            0.55,
+            0.063
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb1",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        1.084,
+        -2.62,
+        1.192
+      ],
+      "in": {
+        "t": 186,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            0.16799999999999998,
+            0.65,
+            0.08399999999999999
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb2",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.895,
+        -2.62,
+        1.2025
+      ],
+      "in": {
+        "t": 187,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.21,
+            0.75,
+            0.105
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb3",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        1.126,
+        -2.62,
+        1.2129999999999999
+      ],
+      "in": {
+        "t": 188,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            0.252,
+            0.55,
+            0.126
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb4",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.853,
+        -2.62,
+        1.2234999999999998
+      ],
+      "in": {
+        "t": 189,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.294,
+            0.65,
+            0.147
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb5",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        1.168,
+        -2.62,
+        1.234
+      ],
+      "in": {
+        "t": 190,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            0.33599999999999997,
+            0.75,
+            0.16799999999999998
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb6",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        0.8109999999999999,
+        -2.62,
+        1.2445
+      ],
+      "in": {
+        "t": 191,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            -0.378,
+            0.55,
+            0.189
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "myb7",
+      "item": "diamond",
+      "size": 0.26,
+      "at": [
+        1.21,
+        -2.62,
+        1.255
+      ],
+      "in": {
+        "t": 192,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            0.42,
+            0.65,
+            0.21
+          ]
+        }
+      ],
+      "out": {
+        "t": 201,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win0",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.9800000000000001,
+        3.24,
+        1.51
+      ],
+      "in": {
+        "t": 201,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win1",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.66,
+        3.24,
+        1.55
+      ],
+      "in": {
+        "t": 201,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win2",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.33999999999999997,
+        3.24,
+        1.59
+      ],
+      "in": {
+        "t": 201,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win3",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.020000000000000018,
+        3.24,
+        1.53
+      ],
+      "in": {
+        "t": 201,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win4",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.3,
+        3.24,
+        1.57
+      ],
+      "in": {
+        "t": 202,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win5",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.62,
+        3.24,
+        1.51
+      ],
+      "in": {
+        "t": 202,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win6",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.94,
+        3.24,
+        1.55
+      ],
+      "in": {
+        "t": 202,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win7",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.26,
+        3.24,
+        1.59
+      ],
+      "in": {
+        "t": 203,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win8",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.58,
+        3.24,
+        1.53
+      ],
+      "in": {
+        "t": 203,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win9",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.9,
+        3.24,
+        1.57
+      ],
+      "in": {
+        "t": 203,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win10",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        2.22,
+        3.24,
+        1.51
+      ],
+      "in": {
+        "t": 204,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win11",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.9800000000000001,
+        2.895,
+        1.55
+      ],
+      "in": {
+        "t": 204,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win12",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.66,
+        2.895,
+        1.59
+      ],
+      "in": {
+        "t": 204,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win13",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.33999999999999997,
+        2.895,
+        1.53
+      ],
+      "in": {
+        "t": 205,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win14",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.020000000000000018,
+        2.895,
+        1.57
+      ],
+      "in": {
+        "t": 205,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win15",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.3,
+        2.895,
+        1.51
+      ],
+      "in": {
+        "t": 205,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win16",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.62,
+        2.895,
+        1.55
+      ],
+      "in": {
+        "t": 205,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win17",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.94,
+        2.895,
+        1.59
+      ],
+      "in": {
+        "t": 206,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win18",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.26,
+        2.895,
+        1.53
+      ],
+      "in": {
+        "t": 206,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win19",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.58,
+        2.895,
+        1.57
+      ],
+      "in": {
+        "t": 206,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win20",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.9,
+        2.895,
+        1.51
+      ],
+      "in": {
+        "t": 207,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win21",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        2.22,
+        2.895,
+        1.55
+      ],
+      "in": {
+        "t": 207,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win22",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.9800000000000001,
+        2.55,
+        1.59
+      ],
+      "in": {
+        "t": 207,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win23",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.66,
+        2.55,
+        1.53
+      ],
+      "in": {
+        "t": 208,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win24",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.33999999999999997,
+        2.55,
+        1.57
+      ],
+      "in": {
+        "t": 208,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win25",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.020000000000000018,
+        2.55,
+        1.51
+      ],
+      "in": {
+        "t": 208,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win26",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.3,
+        2.55,
+        1.55
+      ],
+      "in": {
+        "t": 209,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win27",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.62,
+        2.55,
+        1.59
+      ],
+      "in": {
+        "t": 209,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win28",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.94,
+        2.55,
+        1.53
+      ],
+      "in": {
+        "t": 209,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win29",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.26,
+        2.55,
+        1.57
+      ],
+      "in": {
+        "t": 209,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win30",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.58,
+        2.55,
+        1.51
+      ],
+      "in": {
+        "t": 210,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win31",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.9,
+        2.55,
+        1.55
+      ],
+      "in": {
+        "t": 210,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win32",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        2.22,
+        2.55,
+        1.59
+      ],
+      "in": {
+        "t": 210,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win33",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.9800000000000001,
+        2.205,
+        1.53
+      ],
+      "in": {
+        "t": 211,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win34",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.66,
+        2.205,
+        1.57
+      ],
+      "in": {
+        "t": 211,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win35",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.33999999999999997,
+        2.205,
+        1.51
+      ],
+      "in": {
+        "t": 211,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win36",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.020000000000000018,
+        2.205,
+        1.55
+      ],
+      "in": {
+        "t": 212,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win37",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.3,
+        2.205,
+        1.59
+      ],
+      "in": {
+        "t": 212,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win38",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.62,
+        2.205,
+        1.53
+      ],
+      "in": {
+        "t": 212,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win39",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.94,
+        2.205,
+        1.57
+      ],
+      "in": {
+        "t": 213,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win40",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.26,
+        2.205,
+        1.51
+      ],
+      "in": {
+        "t": 213,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win41",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.58,
+        2.205,
+        1.55
+      ],
+      "in": {
+        "t": 213,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win42",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.9,
+        2.205,
+        1.59
+      ],
+      "in": {
+        "t": 213,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win43",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        2.22,
+        2.205,
+        1.53
+      ],
+      "in": {
+        "t": 214,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win44",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.9800000000000001,
+        1.86,
+        1.57
+      ],
+      "in": {
+        "t": 214,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win45",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.66,
+        1.86,
+        1.51
+      ],
+      "in": {
+        "t": 214,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win46",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.33999999999999997,
+        1.86,
+        1.55
+      ],
+      "in": {
+        "t": 215,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win47",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        -0.020000000000000018,
+        1.86,
+        1.59
+      ],
+      "in": {
+        "t": 215,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win48",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.3,
+        1.86,
+        1.53
+      ],
+      "in": {
+        "t": 215,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win49",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.62,
+        1.86,
+        1.57
+      ],
+      "in": {
+        "t": 216,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win50",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        0.94,
+        1.86,
+        1.51
+      ],
+      "in": {
+        "t": 216,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win51",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.26,
+        1.86,
+        1.55
+      ],
+      "in": {
+        "t": 216,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win52",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.58,
+        1.86,
+        1.59
+      ],
+      "in": {
+        "t": 217,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win53",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        1.9,
+        1.86,
+        1.53
+      ],
+      "in": {
+        "t": 217,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "win54",
+      "item": "diamond",
+      "size": 0.215,
+      "at": [
+        2.22,
+        1.86,
+        1.57
+      ],
+      "in": {
+        "t": 217,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 246,
+        "anim": "none"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "ask",
+      "from": 0,
+      "to": 28,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            1.88,
+            1.72,
+            5.1
+          ],
+          "look": [
+            0.35,
+            1.35,
+            1.0
+          ],
+          "fov": 56
+        },
+        {
+          "t": 28,
+          "pos": [
+            1.58,
+            1.66,
+            4.62
+          ],
+          "look": [
+            0.35,
+            1.35,
+            1.0
+          ],
+          "fov": 56
+        }
+      ]
+    },
+    {
+      "name": "own_stack",
+      "from": 25,
+      "to": 57,
+      "keys": [
+        {
+          "t": 25,
+          "pos": [
+            0.66,
+            1.76,
+            3.42
+          ],
+          "look": [
+            0.0,
+            1.55,
+            -0.35
+          ],
+          "fov": 50
+        },
+        {
+          "t": 57,
+          "pos": [
+            0.52,
+            1.67,
+            2.95
+          ],
+          "look": [
+            0.0,
+            1.55,
+            -0.35
+          ],
+          "fov": 50
+        }
+      ]
+    },
+    {
+      "name": "pour55",
+      "from": 54,
+      "to": 88,
+      "keys": [
+        {
+          "t": 54,
+          "pos": [
+            2.5,
+            1.95,
+            5.55
+          ],
+          "look": [
+            0.1,
+            1.1,
+            1.55
+          ],
+          "fov": 58
+        },
+        {
+          "t": 88,
+          "pos": [
+            2.02,
+            1.8,
+            4.92
+          ],
+          "look": [
+            0.05,
+            0.92,
+            1.65
+          ],
+          "fov": 58
+        }
+      ]
+    },
+    {
+      "name": "hole_swallow",
+      "from": 85,
+      "to": 102,
+      "keys": [
+        {
+          "t": 85,
+          "pos": [
+            0.96,
+            1.06,
+            3.82
+          ],
+          "look": [
+            0.05,
+            0.4,
+            2.0
+          ],
+          "fov": 52
+        },
+        {
+          "t": 102,
+          "pos": [
+            0.7,
+            0.96,
+            3.46
+          ],
+          "look": [
+            0.05,
+            0.32,
+            2.0
+          ],
+          "fov": 52
+        }
+      ]
+    },
+    {
+      "name": "open_payout",
+      "from": 98,
+      "to": 124,
+      "keys": [
+        {
+          "t": 98,
+          "pos": [
+            4.72,
+            -1.66,
+            5.42
+          ],
+          "look": [
+            2.1,
+            -2.5,
+            2.05
+          ],
+          "fov": 56
+        },
+        {
+          "t": 124,
+          "pos": [
+            4.22,
+            -1.76,
+            4.92
+          ],
+          "look": [
+            2.1,
+            -2.5,
+            2.05
+          ],
+          "fov": 56
+        }
+      ]
+    },
+    {
+      "name": "empty_chest",
+      "from": 120,
+      "to": 182,
+      "keys": [
+        {
+          "t": 120,
+          "pos": [
+            3.06,
+            -2.0,
+            4.16
+          ],
+          "look": [
+            2.0,
+            -2.78,
+            2.05
+          ],
+          "fov": 48
+        },
+        {
+          "t": 182,
+          "pos": [
+            2.78,
+            -2.06,
+            3.78
+          ],
+          "look": [
+            2.0,
+            -2.78,
+            2.05
+          ],
+          "fov": 48
+        }
+      ]
+    },
+    {
+      "name": "check_twice",
+      "from": 134,
+      "to": 163,
+      "keys": [
+        {
+          "t": 134,
+          "pos": [
+            4.02,
+            -1.9,
+            4.32
+          ],
+          "look": [
+            2.78,
+            -2.55,
+            2.5
+          ],
+          "fov": 48
+        },
+        {
+          "t": 163,
+          "pos": [
+            3.6,
+            -1.96,
+            4.0
+          ],
+          "look": [
+            2.78,
+            -2.55,
+            2.5
+          ],
+          "fov": 48
+        }
+      ]
+    },
+    {
+      "name": "open_my_chest",
+      "from": 176,
+      "to": 203,
+      "keys": [
+        {
+          "t": 176,
+          "pos": [
+            2.82,
+            -1.76,
+            5.22
+          ],
+          "look": [
+            1.06,
+            -2.55,
+            1.62
+          ],
+          "fov": 54
+        },
+        {
+          "t": 203,
+          "pos": [
+            2.44,
+            -1.82,
+            4.76
+          ],
+          "look": [
+            1.06,
+            -2.55,
+            1.62
+          ],
+          "fov": 54
+        }
+      ]
+    },
+    {
+      "name": "diamond_wall",
+      "from": 198,
+      "to": 250,
+      "keys": [
+        {
+          "t": 198,
+          "pos": [
+            1.36,
+            2.05,
+            7.2
+          ],
+          "look": [
+            0.55,
+            1.65,
+            2.3
+          ],
+          "fov": 64
+        },
+        {
+          "t": 250,
+          "pos": [
+            1.0,
+            2.26,
+            7.85
+          ],
+          "look": [
+            0.55,
+            1.55,
+            2.4
+          ],
+          "fov": 64
+        }
+      ]
+    },
+    {
+      "name": "double_joke",
+      "from": 246,
+      "to": 290,
+      "keys": [
+        {
+          "t": 246,
+          "pos": [
+            1.72,
+            1.72,
+            5.06
+          ],
+          "look": [
+            0.3,
+            1.44,
+            1.0
+          ],
+          "fov": 56
+        },
+        {
+          "t": 290,
+          "pos": [
+            1.36,
+            1.68,
+            4.56
+          ],
+          "look": [
+            0.3,
+            1.44,
+            1.0
+          ],
+          "fov": 56
+        }
+      ]
+    },
+    {
+      "name": "final_two",
+      "from": 288,
+      "to": 366,
+      "keys": [
+        {
+          "t": 288,
+          "pos": [
+            1.25,
+            1.68,
+            5.25
+          ],
+          "look": [
+            0.0,
+            1.55,
+            1.0
+          ],
+          "fov": 56
+        },
+        {
+          "t": 366,
+          "pos": [
+            0.76,
+            1.62,
+            4.5
+          ],
+          "look": [
+            0.0,
+            1.55,
+            1.0
+          ],
+          "fov": 56
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 1500
+  }
+}

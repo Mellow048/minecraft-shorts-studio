@@ -1,0 +1,1219 @@
+{
+  "name": "doubler_hook",
+  "length": 190,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      0.95,
+      0,
+      3.15
+    ],
+    "face": [
+      0.0,
+      1.35,
+      0.0
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "friend": "../skins/friend.png"
+    }
+  },
+  "setup": [
+    "time set 1500",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_mob_spawning false",
+    "fill ~-30 ~-1 ~-30 ~30 ~-1 ~30 grass_block",
+    "fill ~-12 ~-1 ~-8 ~12 ~-1 ~14 stone_bricks",
+    "fill ~-12 ~-1 ~6 ~12 ~-1 ~6 polished_andesite",
+    "fill ~-12 ~-1 ~8 ~12 ~-1 ~8 polished_andesite",
+    "fill ~-7 ~-4 ~1 ~8 ~-2 ~8 air",
+    "fill ~-8 ~-5 ~0 ~9 ~-5 ~9 stone_bricks",
+    "fill ~-8 ~-4 ~0 ~9 ~-2 ~0 deepslate_bricks",
+    "fill ~-8 ~-4 ~9 ~9 ~-2 ~9 deepslate_bricks",
+    "fill ~-8 ~-4 ~1 ~-8 ~-2 ~8 deepslate_bricks",
+    "fill ~9 ~-4 ~1 ~9 ~-2 ~8 deepslate_bricks",
+    "fill ~-1 ~-5 ~1 ~3 ~-5 ~3 polished_deepslate",
+    "fill ~-8 ~-1 ~0 ~9 ~-1 ~9 stone_bricks",
+    "setblock ~-6 ~-2 ~0 sea_lantern",
+    "setblock ~-2 ~-2 ~0 sea_lantern",
+    "setblock ~5 ~-2 ~0 sea_lantern",
+    "setblock ~8 ~-2 ~0 sea_lantern",
+    "setblock ~-8 ~-2 ~4 sea_lantern",
+    "setblock ~9 ~-2 ~4 sea_lantern",
+    "setblock ~-3 ~-2 ~5 lantern[hanging=true]",
+    "setblock ~4 ~-2 ~5 lantern[hanging=true]",
+    "fill ~-4 ~-1 ~-2 ~4 ~-1 ~5 oak_planks",
+    "fill ~-1 ~-1 ~1 ~1 ~-1 ~3 polished_blackstone",
+    "setblock ~-1 ~-1 ~1 gold_block",
+    "setblock ~1 ~-1 ~1 gold_block",
+    "setblock ~-1 ~-1 ~3 gold_block",
+    "setblock ~1 ~-1 ~3 gold_block",
+    "setblock ~0 ~-1 ~2 air",
+    "setblock ~0 ~-4 ~2 hopper[facing=east]",
+    "setblock ~1 ~-4 ~2 hopper[facing=east]",
+    "setblock ~2 ~-4 ~2 chest[facing=south]",
+    "setblock ~1 ~-4 ~1 chest[facing=south]",
+    "fill ~-3 ~0 ~-2 ~3 ~1 ~-2 spruce_planks",
+    "fill ~-3 ~2 ~-2 ~3 ~4 ~-2 dark_oak_planks",
+    "fill ~-3 ~0 ~-2 ~-3 ~4 ~-2 spruce_log",
+    "fill ~3 ~0 ~-2 ~3 ~4 ~-2 spruce_log",
+    "setblock ~-2 ~1 ~-1 barrel",
+    "setblock ~2 ~1 ~-1 barrel",
+    "setblock ~-3 ~2 ~0 lantern",
+    "setblock ~3 ~2 ~0 lantern",
+    "fill ~-2 ~0 ~0 ~2 ~0 ~0 dark_oak_planks",
+    "setblock ~-2 ~1 ~0 flower_pot",
+    "fill ~-3 ~0 ~1 ~-3 ~2 ~1 oak_fence",
+    "setblock ~-3 ~3 ~1 lantern",
+    "fill ~3 ~0 ~1 ~3 ~2 ~1 oak_fence",
+    "setblock ~3 ~3 ~1 lantern",
+    "fill ~-3 ~4 ~-2 ~-3 ~4 ~1 white_wool",
+    "fill ~-2 ~4 ~-2 ~-2 ~4 ~1 red_wool",
+    "fill ~-1 ~4 ~-2 ~-1 ~4 ~1 white_wool",
+    "fill ~0 ~4 ~-2 ~0 ~4 ~1 red_wool",
+    "fill ~1 ~4 ~-2 ~1 ~4 ~1 white_wool",
+    "fill ~2 ~4 ~-2 ~2 ~4 ~1 red_wool",
+    "fill ~3 ~4 ~-2 ~3 ~4 ~1 white_wool",
+    "setblock ~-2 ~3 ~1 red_wool",
+    "setblock ~-1 ~3 ~1 white_wool",
+    "setblock ~0 ~3 ~1 red_wool",
+    "setblock ~1 ~3 ~1 white_wool",
+    "setblock ~2 ~3 ~1 red_wool",
+    "fill ~-14 ~0 ~-7 ~-9 ~3 ~-2 oak_planks",
+    "fill ~-14 ~0 ~-7 ~-14 ~3 ~-7 spruce_log",
+    "fill ~-14 ~0 ~-2 ~-14 ~3 ~-2 spruce_log",
+    "fill ~-9 ~0 ~-7 ~-9 ~3 ~-7 spruce_log",
+    "fill ~-9 ~0 ~-2 ~-9 ~3 ~-2 spruce_log",
+    "setblock ~-12 ~0 ~-2 oak_door[half=lower]",
+    "setblock ~-12 ~1 ~-2 oak_door[half=upper]",
+    "setblock ~-13 ~1 ~-2 glass",
+    "setblock ~-13 ~1 ~-7 glass",
+    "setblock ~-10 ~1 ~-2 glass",
+    "setblock ~-10 ~1 ~-7 glass",
+    "setblock ~-9 ~1 ~-4 glass",
+    "setblock ~-14 ~1 ~-4 glass",
+    "fill ~-15 ~3 ~-8 ~-8 ~3 ~-1 bricks",
+    "fill ~-14 ~4 ~-8 ~-9 ~4 ~-1 bricks",
+    "fill ~-13 ~5 ~-8 ~-10 ~5 ~-1 bricks",
+    "fill ~-10 ~6 ~-4 ~-10 ~7 ~-4 bricks",
+    "setblock ~-10 ~8 ~-4 campfire",
+    "setblock ~-12 ~6 ~-2 lantern[hanging=true]",
+    "fill ~9 ~0 ~-7 ~14 ~3 ~-2 birch_planks",
+    "fill ~9 ~0 ~-7 ~9 ~3 ~-7 spruce_log",
+    "fill ~9 ~0 ~-2 ~9 ~3 ~-2 spruce_log",
+    "fill ~14 ~0 ~-7 ~14 ~3 ~-7 spruce_log",
+    "fill ~14 ~0 ~-2 ~14 ~3 ~-2 spruce_log",
+    "setblock ~11 ~0 ~-2 oak_door[half=lower]",
+    "setblock ~11 ~1 ~-2 oak_door[half=upper]",
+    "setblock ~10 ~1 ~-2 glass",
+    "setblock ~10 ~1 ~-7 glass",
+    "setblock ~13 ~1 ~-2 glass",
+    "setblock ~13 ~1 ~-7 glass",
+    "setblock ~14 ~1 ~-4 glass",
+    "setblock ~9 ~1 ~-4 glass",
+    "fill ~8 ~3 ~-8 ~15 ~3 ~-1 deepslate_tiles",
+    "fill ~9 ~4 ~-8 ~14 ~4 ~-1 deepslate_tiles",
+    "fill ~10 ~5 ~-8 ~13 ~5 ~-1 deepslate_tiles",
+    "fill ~13 ~6 ~-4 ~13 ~7 ~-4 bricks",
+    "setblock ~13 ~8 ~-4 campfire",
+    "setblock ~11 ~6 ~-2 lantern[hanging=true]",
+    "fill ~-15 ~0 ~6 ~-10 ~2 ~10 spruce_planks",
+    "fill ~-15 ~0 ~6 ~-15 ~2 ~6 spruce_log",
+    "fill ~-15 ~0 ~10 ~-15 ~2 ~10 spruce_log",
+    "fill ~-10 ~0 ~6 ~-10 ~2 ~6 spruce_log",
+    "fill ~-10 ~0 ~10 ~-10 ~2 ~10 spruce_log",
+    "setblock ~-13 ~0 ~10 oak_door[half=lower]",
+    "setblock ~-13 ~1 ~10 oak_door[half=upper]",
+    "setblock ~-14 ~1 ~10 glass",
+    "setblock ~-14 ~1 ~6 glass",
+    "setblock ~-11 ~1 ~10 glass",
+    "setblock ~-11 ~1 ~6 glass",
+    "setblock ~-10 ~1 ~8 glass",
+    "setblock ~-15 ~1 ~8 glass",
+    "fill ~-16 ~2 ~5 ~-9 ~2 ~11 bricks",
+    "fill ~-15 ~3 ~5 ~-10 ~3 ~11 bricks",
+    "fill ~-14 ~4 ~5 ~-11 ~4 ~11 bricks",
+    "fill ~-11 ~5 ~8 ~-11 ~6 ~8 bricks",
+    "setblock ~-11 ~7 ~8 campfire",
+    "setblock ~-13 ~5 ~10 lantern[hanging=true]",
+    "fill ~10 ~0 ~7 ~15 ~2 ~11 oak_planks",
+    "fill ~10 ~0 ~7 ~10 ~2 ~7 spruce_log",
+    "fill ~10 ~0 ~11 ~10 ~2 ~11 spruce_log",
+    "fill ~15 ~0 ~7 ~15 ~2 ~7 spruce_log",
+    "fill ~15 ~0 ~11 ~15 ~2 ~11 spruce_log",
+    "setblock ~12 ~0 ~11 oak_door[half=lower]",
+    "setblock ~12 ~1 ~11 oak_door[half=upper]",
+    "setblock ~11 ~1 ~11 glass",
+    "setblock ~11 ~1 ~7 glass",
+    "setblock ~14 ~1 ~11 glass",
+    "setblock ~14 ~1 ~7 glass",
+    "setblock ~15 ~1 ~9 glass",
+    "setblock ~10 ~1 ~9 glass",
+    "fill ~9 ~2 ~6 ~16 ~2 ~12 deepslate_tiles",
+    "fill ~10 ~3 ~6 ~15 ~3 ~12 deepslate_tiles",
+    "fill ~11 ~4 ~6 ~14 ~4 ~12 deepslate_tiles",
+    "fill ~14 ~5 ~9 ~14 ~6 ~9 bricks",
+    "setblock ~14 ~7 ~9 campfire",
+    "setblock ~12 ~5 ~11 lantern[hanging=true]",
+    "fill ~-8 ~0 ~4 ~-6 ~0 ~4 spruce_planks",
+    "setblock ~-8 ~1 ~4 barrel",
+    "setblock ~-6 ~1 ~4 hay_block",
+    "fill ~-8 ~0 ~3 ~-8 ~2 ~3 oak_fence",
+    "fill ~-8 ~0 ~5 ~-8 ~2 ~5 oak_fence",
+    "fill ~-6 ~0 ~3 ~-6 ~2 ~3 oak_fence",
+    "fill ~-6 ~0 ~5 ~-6 ~2 ~5 oak_fence",
+    "fill ~-9 ~3 ~3 ~-9 ~3 ~5 blue_wool",
+    "fill ~-8 ~3 ~3 ~-8 ~3 ~5 white_wool",
+    "fill ~-7 ~3 ~3 ~-7 ~3 ~5 blue_wool",
+    "fill ~-6 ~3 ~3 ~-6 ~3 ~5 white_wool",
+    "fill ~-5 ~3 ~3 ~-5 ~3 ~5 blue_wool",
+    "setblock ~-7 ~2 ~4 lantern[hanging=true]",
+    "setblock ~-8 ~1 ~3 melon",
+    "setblock ~-6 ~1 ~3 pumpkin",
+    "fill ~6 ~0 ~5 ~8 ~0 ~5 spruce_planks",
+    "setblock ~6 ~1 ~5 barrel",
+    "setblock ~8 ~1 ~5 hay_block",
+    "fill ~6 ~0 ~4 ~6 ~2 ~4 oak_fence",
+    "fill ~6 ~0 ~6 ~6 ~2 ~6 oak_fence",
+    "fill ~8 ~0 ~4 ~8 ~2 ~4 oak_fence",
+    "fill ~8 ~0 ~6 ~8 ~2 ~6 oak_fence",
+    "fill ~5 ~3 ~4 ~5 ~3 ~6 yellow_wool",
+    "fill ~6 ~3 ~4 ~6 ~3 ~6 white_wool",
+    "fill ~7 ~3 ~4 ~7 ~3 ~6 yellow_wool",
+    "fill ~8 ~3 ~4 ~8 ~3 ~6 white_wool",
+    "fill ~9 ~3 ~4 ~9 ~3 ~6 yellow_wool",
+    "setblock ~7 ~2 ~5 lantern[hanging=true]",
+    "setblock ~6 ~1 ~4 melon",
+    "setblock ~8 ~1 ~4 pumpkin",
+    "fill ~-7 ~0 ~-8 ~-5 ~0 ~-8 spruce_planks",
+    "setblock ~-7 ~1 ~-8 barrel",
+    "setblock ~-5 ~1 ~-8 hay_block",
+    "fill ~-7 ~0 ~-9 ~-7 ~2 ~-9 oak_fence",
+    "fill ~-7 ~0 ~-7 ~-7 ~2 ~-7 oak_fence",
+    "fill ~-5 ~0 ~-9 ~-5 ~2 ~-9 oak_fence",
+    "fill ~-5 ~0 ~-7 ~-5 ~2 ~-7 oak_fence",
+    "fill ~-8 ~3 ~-9 ~-8 ~3 ~-7 green_wool",
+    "fill ~-7 ~3 ~-9 ~-7 ~3 ~-7 white_wool",
+    "fill ~-6 ~3 ~-9 ~-6 ~3 ~-7 green_wool",
+    "fill ~-5 ~3 ~-9 ~-5 ~3 ~-7 white_wool",
+    "fill ~-4 ~3 ~-9 ~-4 ~3 ~-7 green_wool",
+    "setblock ~-6 ~2 ~-8 lantern[hanging=true]",
+    "setblock ~-7 ~1 ~-9 melon",
+    "setblock ~-5 ~1 ~-9 pumpkin",
+    "fill ~5 ~0 ~-8 ~7 ~0 ~-8 spruce_planks",
+    "setblock ~5 ~1 ~-8 barrel",
+    "setblock ~7 ~1 ~-8 hay_block",
+    "fill ~5 ~0 ~-9 ~5 ~2 ~-9 oak_fence",
+    "fill ~5 ~0 ~-7 ~5 ~2 ~-7 oak_fence",
+    "fill ~7 ~0 ~-9 ~7 ~2 ~-9 oak_fence",
+    "fill ~7 ~0 ~-7 ~7 ~2 ~-7 oak_fence",
+    "fill ~4 ~3 ~-9 ~4 ~3 ~-7 orange_wool",
+    "fill ~5 ~3 ~-9 ~5 ~3 ~-7 white_wool",
+    "fill ~6 ~3 ~-9 ~6 ~3 ~-7 orange_wool",
+    "fill ~7 ~3 ~-9 ~7 ~3 ~-7 white_wool",
+    "fill ~8 ~3 ~-9 ~8 ~3 ~-7 orange_wool",
+    "setblock ~6 ~2 ~-8 lantern[hanging=true]",
+    "setblock ~5 ~1 ~-9 melon",
+    "setblock ~7 ~1 ~-9 pumpkin",
+    "fill ~-7 ~0 ~-12 ~-7 ~6 ~-12 spruce_log",
+    "fill ~-9 ~5 ~-14 ~-5 ~6 ~-10 spruce_leaves[persistent=true]",
+    "fill ~-8 ~7 ~-13 ~-6 ~8 ~-11 spruce_leaves[persistent=true]",
+    "setblock ~-7 ~9 ~-12 spruce_leaves[persistent=true]",
+    "fill ~7 ~0 ~-12 ~7 ~6 ~-12 oak_log",
+    "fill ~5 ~5 ~-14 ~9 ~6 ~-10 oak_leaves[persistent=true]",
+    "fill ~6 ~7 ~-13 ~8 ~8 ~-11 oak_leaves[persistent=true]",
+    "setblock ~7 ~9 ~-12 oak_leaves[persistent=true]",
+    "fill ~0 ~0 ~-13 ~0 ~7 ~-13 spruce_log",
+    "fill ~-2 ~6 ~-15 ~2 ~7 ~-11 spruce_leaves[persistent=true]",
+    "fill ~-1 ~8 ~-14 ~1 ~9 ~-12 spruce_leaves[persistent=true]",
+    "setblock ~0 ~10 ~-13 spruce_leaves[persistent=true]",
+    "fill ~-14 ~0 ~-14 ~-14 ~7 ~-14 oak_log",
+    "fill ~-16 ~6 ~-16 ~-12 ~7 ~-12 oak_leaves[persistent=true]",
+    "fill ~-15 ~8 ~-15 ~-13 ~9 ~-13 oak_leaves[persistent=true]",
+    "setblock ~-14 ~10 ~-14 oak_leaves[persistent=true]",
+    "fill ~14 ~0 ~-14 ~14 ~7 ~-14 spruce_log",
+    "fill ~12 ~6 ~-16 ~16 ~7 ~-12 spruce_leaves[persistent=true]",
+    "fill ~13 ~8 ~-15 ~15 ~9 ~-13 spruce_leaves[persistent=true]",
+    "setblock ~14 ~10 ~-14 spruce_leaves[persistent=true]",
+    "fill ~-18 ~0 ~2 ~-18 ~6 ~2 spruce_log",
+    "fill ~-20 ~5 ~0 ~-16 ~6 ~4 spruce_leaves[persistent=true]",
+    "fill ~-19 ~7 ~1 ~-17 ~8 ~3 spruce_leaves[persistent=true]",
+    "setblock ~-18 ~9 ~2 spruce_leaves[persistent=true]",
+    "fill ~18 ~0 ~2 ~18 ~6 ~2 oak_log",
+    "fill ~16 ~5 ~0 ~20 ~6 ~4 oak_leaves[persistent=true]",
+    "fill ~17 ~7 ~1 ~19 ~8 ~3 oak_leaves[persistent=true]",
+    "setblock ~18 ~9 ~2 oak_leaves[persistent=true]",
+    "fill ~-10 ~0 ~16 ~-10 ~6 ~16 oak_log",
+    "fill ~-12 ~5 ~14 ~-8 ~6 ~18 oak_leaves[persistent=true]",
+    "fill ~-11 ~7 ~15 ~-9 ~8 ~17 oak_leaves[persistent=true]",
+    "setblock ~-10 ~9 ~16 oak_leaves[persistent=true]",
+    "fill ~10 ~0 ~16 ~10 ~6 ~16 spruce_log",
+    "fill ~8 ~5 ~14 ~12 ~6 ~18 spruce_leaves[persistent=true]",
+    "fill ~9 ~7 ~15 ~11 ~8 ~17 spruce_leaves[persistent=true]",
+    "setblock ~10 ~9 ~16 spruce_leaves[persistent=true]",
+    "fill ~0 ~0 ~16 ~0 ~7 ~16 oak_log",
+    "fill ~-2 ~6 ~14 ~2 ~7 ~18 oak_leaves[persistent=true]",
+    "fill ~-1 ~8 ~15 ~1 ~9 ~17 oak_leaves[persistent=true]",
+    "setblock ~0 ~10 ~16 oak_leaves[persistent=true]",
+    "fill ~-5 ~0 ~6 ~-5 ~2 ~6 oak_fence",
+    "setblock ~-5 ~3 ~6 lantern",
+    "fill ~6 ~0 ~7 ~6 ~2 ~7 oak_fence",
+    "setblock ~6 ~3 ~7 lantern",
+    "fill ~-5 ~0 ~0 ~-5 ~2 ~0 oak_fence",
+    "setblock ~-5 ~3 ~0 lantern",
+    "fill ~6 ~0 ~0 ~6 ~2 ~0 oak_fence",
+    "setblock ~6 ~3 ~0 lantern",
+    "setblock ~-6 ~0 ~2 barrel",
+    "setblock ~-6 ~0 ~3 melon",
+    "setblock ~7 ~0 ~2 hay_block",
+    "setblock ~7 ~0 ~3 barrel",
+    "setblock ~-4 ~0 ~-4 composter",
+    "setblock ~4 ~0 ~-4 composter",
+    "summon villager ~-8 ~0 ~1 {PersistenceRequired:1b,NoAI:1b,Rotation:[90f,0f]}",
+    "summon villager ~8 ~0 ~2 {PersistenceRequired:1b,NoAI:1b,Rotation:[-90f,0f]}",
+    "item replace entity @p weapon.mainhand with diamond",
+    "item replace entity @e[tag=friend,limit=1] weapon.mainhand with air"
+  ],
+  "people": [
+    {
+      "id": "friend",
+      "at": [
+        0.0,
+        0.0,
+        -0.75
+      ],
+      "yaw": 0.0,
+      "skin": true
+    }
+  ],
+  "events": [
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @p weapon.mainhand with air",
+        "summon item ~0.05 ~0.85 ~2.0 {Item:{id:\"minecraft:diamond\",count:1},PickupDelay:32767s,Age:-32768s,Motion:[0.0d,0.02d,0.0d]}"
+      ]
+    },
+    {
+      "t": 14,
+      "cmd": [
+        "particle portal ~0 ~-0.15 ~2 0.16 0.18 0.16 0.04 18",
+        "particle smoke ~0 ~0.05 ~2 0.12 0.06 0.12 0.01 6"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "item replace entity @p weapon.mainhand with diamond"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "!face tag:friend 0.95 3.15"
+      ]
+    },
+    {
+      "t": 54,
+      "cmd": [
+        "!pose tag:friend CROUCHING"
+      ]
+    },
+    {
+      "t": 60,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "item replace entity @p weapon.mainhand with air",
+        "summon item ~0.0 ~0.85 ~2.0 {Item:{id:\"minecraft:diamond\",count:1},PickupDelay:32767s,Age:-32768s,Motion:[0.0d,0.02d,0.0d]}"
+      ]
+    },
+    {
+      "t": 90,
+      "cmd": [
+        "particle portal ~0 ~-0.15 ~2 0.16 0.18 0.16 0.04 18"
+      ]
+    },
+    {
+      "t": 82,
+      "cmd": [
+        "item replace entity @e[tag=friend,limit=1] weapon.mainhand with diamond",
+        "!face tag=friend 0.95 3.15"
+      ]
+    },
+    {
+      "t": 93,
+      "cmd": [
+        "item replace entity @p weapon.mainhand with diamond",
+        "particle happy_villager ~0.95 ~1.35 ~3.05 0.25 0.2 0.2 0.05 10"
+      ]
+    },
+    {
+      "t": 97,
+      "cmd": [
+        "particle happy_villager ~0.95 ~1.35 ~3.05 0.25 0.2 0.2 0.05 10"
+      ]
+    },
+    {
+      "t": 104,
+      "cmd": [
+        "!face tag=friend 0.65 4.2"
+      ]
+    },
+    {
+      "t": 112,
+      "cmd": [
+        "!pose tag=friend CROUCHING"
+      ]
+    },
+    {
+      "t": 118,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 128,
+      "cmd": [
+        "!pose tag:friend CROUCHING"
+      ]
+    },
+    {
+      "t": 134,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 140,
+      "cmd": [
+        "particle happy_villager ~0.0 ~1.75 ~-0.55 0.35 0.25 0.25 0.05 14"
+      ]
+    },
+    {
+      "t": 137,
+      "cmd": [
+        "!face tag:friend 0.35 5.2"
+      ]
+    },
+    {
+      "t": 150,
+      "cmd": [
+        "!pose tag:friend CROUCHING"
+      ]
+    },
+    {
+      "t": 156,
+      "cmd": [
+        "!pose tag:friend STANDING"
+      ]
+    },
+    {
+      "t": 158,
+      "cmd": [
+        "item replace entity @p weapon.mainhand with diamond"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "t": 0,
+      "do": "look",
+      "at": [
+        0.0,
+        0.35,
+        2.0
+      ],
+      "speed": 14
+    },
+    {
+      "t": 1,
+      "do": "swing"
+    },
+    {
+      "t": 47,
+      "do": "look",
+      "at": [
+        0.0,
+        0.25,
+        2.0
+      ],
+      "speed": 10
+    },
+    {
+      "t": 75,
+      "do": "swing"
+    },
+    {
+      "t": 98,
+      "do": "look",
+      "at": [
+        0.0,
+        1.45,
+        -0.75
+      ],
+      "speed": 8
+    },
+    {
+      "t": 158,
+      "do": "look",
+      "at": [
+        0.0,
+        1.3,
+        -0.75
+      ],
+      "speed": 8
+    },
+    {
+      "t": 166,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 170,
+      "do": "sneak",
+      "on": false
+    },
+    {
+      "t": 178,
+      "do": "sneak",
+      "on": true
+    },
+    {
+      "t": 182,
+      "do": "sneak",
+      "on": false
+    }
+  ],
+  "props": [
+    {
+      "id": "sign_top",
+      "text": "DOUBLE YOUR",
+      "color": "gold",
+      "bold": true,
+      "size": 0.205,
+      "at": [
+        0.0,
+        3.72,
+        -1.55
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "sign_bottom",
+      "text": "DIAMONDS",
+      "color": "aqua",
+      "bold": true,
+      "size": 0.245,
+      "at": [
+        0.0,
+        3.18,
+        -1.55
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "sign_drop",
+      "text": "DROP 1 -> GET 2",
+      "color": "yellow",
+      "bold": true,
+      "size": 0.105,
+      "at": [
+        0.0,
+        0.64,
+        0.56
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "give1",
+      "item": "diamond",
+      "size": 0.3,
+      "at": [
+        0.05,
+        1.28,
+        0.2
+      ],
+      "in": {
+        "t": 84,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.45,
+            0.36,
+            1.25
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            0.88,
+            0.05,
+            2.72
+          ]
+        }
+      ],
+      "out": {
+        "t": 93,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "give2",
+      "item": "diamond",
+      "size": 0.3,
+      "at": [
+        0.05,
+        1.28,
+        0.2
+      ],
+      "in": {
+        "t": 87,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.45,
+            0.42,
+            1.25
+          ]
+        },
+        {
+          "t": 9,
+          "offset": [
+            0.88,
+            0.08,
+            2.72
+          ]
+        }
+      ],
+      "out": {
+        "t": 98,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack0",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        0.4639292295293381,
+        1.7695543686437523,
+        3.0084789624132275
+      ],
+      "in": {
+        "t": 158,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack1",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        0.8058044695494544,
+        1.7569037522192263,
+        3.0461978840268173
+      ],
+      "in": {
+        "t": 160,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack2",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        1.1246315783260454,
+        1.7866799839904057,
+        2.9932754344414363
+      ],
+      "in": {
+        "t": 162,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack3",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        1.4704520467884066,
+        1.780037186593902,
+        3.1061790135859733
+      ],
+      "in": {
+        "t": 164,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack4",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        0.40226809968675686,
+        2.1674305557446853,
+        2.9976287755876045
+      ],
+      "in": {
+        "t": 166,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack5",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        0.8050684208817664,
+        2.140438893883404,
+        3.103710985646907
+      ],
+      "in": {
+        "t": 168,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack6",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        1.0946299221107296,
+        2.1292889363098033,
+        2.9839491767299027
+      ],
+      "in": {
+        "t": 170,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack7",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        1.4822975339057172,
+        2.1420380959524206,
+        3.0027962043590524
+      ],
+      "in": {
+        "t": 172,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack8",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        0.4153350347708959,
+        2.4748569382036,
+        3.002021114465273
+      ],
+      "in": {
+        "t": 174,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack9",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        0.7848083346492956,
+        2.4962584586122576,
+        3.0826817542776404
+      ],
+      "in": {
+        "t": 176,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack10",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        1.0861039049028423,
+        2.5203692119425853,
+        3.1271334883062782
+      ],
+      "in": {
+        "t": 178,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "stack11",
+      "item": "diamond",
+      "size": 0.28,
+      "at": [
+        1.4791758890223723,
+        2.5145880159715754,
+        3.105959088906962
+      ],
+      "in": {
+        "t": 180,
+        "anim": "pop"
+      },
+      "bright": true,
+      "glint": true,
+      "idle": "bob",
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "lbl_drop",
+      "text": "DROP HERE",
+      "color": "yellow",
+      "bold": true,
+      "size": 0.1,
+      "at": [
+        0.0,
+        0.48,
+        1.38
+      ],
+      "in": {
+        "t": 0,
+        "anim": "none"
+      }
+    },
+    {
+      "id": "lbl_stack",
+      "text": "MY STACK",
+      "color": "gold",
+      "bold": true,
+      "size": 0.13,
+      "at": [
+        0.95,
+        2.86,
+        3.05
+      ],
+      "in": {
+        "t": 160,
+        "anim": "pop"
+      },
+      "out": {
+        "t": 190,
+        "anim": "none"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "drop_close",
+      "from": 0,
+      "to": 28,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            -0.72,
+            1.05,
+            3.62
+          ],
+          "look": [
+            0.18,
+            0.55,
+            2.15
+          ],
+          "fov": 60
+        },
+        {
+          "t": 28,
+          "pos": [
+            -0.42,
+            0.95,
+            3.3
+          ],
+          "look": [
+            0.15,
+            0.45,
+            2.1
+          ],
+          "fov": 60
+        }
+      ]
+    },
+    {
+      "name": "doubles_react",
+      "from": 22,
+      "to": 54,
+      "keys": [
+        {
+          "t": 22,
+          "pos": [
+            1.95,
+            1.78,
+            5.45
+          ],
+          "look": [
+            0.15,
+            1.32,
+            0.45
+          ],
+          "fov": 58
+        },
+        {
+          "t": 54,
+          "pos": [
+            1.55,
+            1.68,
+            4.9
+          ],
+          "look": [
+            0.15,
+            1.32,
+            0.45
+          ],
+          "fov": 58
+        }
+      ]
+    },
+    {
+      "name": "watch_close",
+      "from": 46,
+      "to": 70,
+      "keys": [
+        {
+          "t": 46,
+          "pos": [
+            -0.82,
+            1.52,
+            4.35
+          ],
+          "look": [
+            0.75,
+            1.36,
+            2.95
+          ],
+          "fov": 54
+        },
+        {
+          "t": 70,
+          "pos": [
+            -0.58,
+            1.42,
+            4.0
+          ],
+          "look": [
+            0.78,
+            1.34,
+            2.9
+          ],
+          "fov": 54
+        }
+      ]
+    },
+    {
+      "name": "demo_drop",
+      "from": 65,
+      "to": 92,
+      "keys": [
+        {
+          "t": 65,
+          "pos": [
+            0.82,
+            1.2,
+            3.95
+          ],
+          "look": [
+            0.05,
+            0.5,
+            2.1
+          ],
+          "fov": 56
+        },
+        {
+          "t": 92,
+          "pos": [
+            0.58,
+            1.05,
+            3.5
+          ],
+          "look": [
+            0.05,
+            0.42,
+            2.1
+          ],
+          "fov": 56
+        }
+      ]
+    },
+    {
+      "name": "two_out",
+      "from": 80,
+      "to": 104,
+      "keys": [
+        {
+          "t": 80,
+          "pos": [
+            1.95,
+            1.68,
+            4.45
+          ],
+          "look": [
+            0.35,
+            1.28,
+            1.15
+          ],
+          "fov": 58
+        },
+        {
+          "t": 104,
+          "pos": [
+            1.65,
+            1.6,
+            4.05
+          ],
+          "look": [
+            0.35,
+            1.25,
+            1.25
+          ],
+          "fov": 58
+        }
+      ]
+    },
+    {
+      "name": "booth_wide",
+      "from": 100,
+      "to": 140,
+      "keys": [
+        {
+          "t": 100,
+          "pos": [
+            2.7,
+            2.15,
+            7.0
+          ],
+          "look": [
+            0.0,
+            2.1,
+            0.0
+          ],
+          "fov": 62
+        },
+        {
+          "t": 140,
+          "pos": [
+            2.05,
+            2.02,
+            6.1
+          ],
+          "look": [
+            0.0,
+            2.08,
+            0.0
+          ],
+          "fov": 62
+        }
+      ]
+    },
+    {
+      "name": "friend_smug",
+      "from": 132,
+      "to": 160,
+      "keys": [
+        {
+          "t": 132,
+          "pos": [
+            0.5,
+            1.68,
+            2.65
+          ],
+          "look": [
+            0.0,
+            1.5,
+            -0.75
+          ],
+          "fov": 50
+        },
+        {
+          "t": 160,
+          "pos": [
+            0.36,
+            1.62,
+            2.25
+          ],
+          "look": [
+            0.0,
+            1.5,
+            -0.75
+          ],
+          "fov": 50
+        }
+      ]
+    },
+    {
+      "name": "hero_stack",
+      "from": 155,
+      "to": 190,
+      "keys": [
+        {
+          "t": 155,
+          "pos": [
+            2.15,
+            1.95,
+            5.35
+          ],
+          "look": [
+            0.85,
+            1.72,
+            2.85
+          ],
+          "fov": 58
+        },
+        {
+          "t": 190,
+          "pos": [
+            1.8,
+            1.85,
+            4.8
+          ],
+          "look": [
+            0.88,
+            1.7,
+            2.85
+          ],
+          "fov": 58
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 1500
+  }
+}
