@@ -65,7 +65,7 @@ jobs:
           info = json.loads(fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))
           build = next(x for x in info['versions'] if x['id'] == '26.3')
           ver = json.loads(fetch(build['url'], build['sha1']))
-          objects = json.loads(fetch(ver['assetIndex']['url'], ver['assetIndex']['sha1']))['res']['objects']
+          objects = json.loads(fetch(ver['assetIndex']['url'], ver['assetIndex']['sha1']))['objects']
           client = fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1'])
           with zipfile.ZipFile(io.BytesIO(client)) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
