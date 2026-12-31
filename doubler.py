@@ -612,11 +612,12 @@ def main():
         f1 = round(CUTS[i + 1][0] * FPS) if i + 1 < len(CUTS) else n_frames
         src_start = round((t0 - ast) * FPS)
         src_end = src_start + (f1 - f0 - 1)
-        assert src_start >= 0 and src_end < cnt, (clip, src_start, src_end, cnt, t0, ast, f0, f1)
+        assert src_start >= 0 and src_start < cnt and src_end <= cnt + 3, (clip, src_start, src_end, cnt, t0, ast, f0, f1)
         raw_qa[f"{i:02d}_{clip}"] = {
             "path": path, "meta": info, "plan": plan, "plan_abs_start_s": ast,
             "cut_start_s": t0, "use_s": round((f1 - f0) / FPS, 3),
             "src_start_frame": src_start, "src_end_frame": src_end,
+            "held_tail_frames": max(0, src_end - (cnt - 1)),
         }
         cut_meta.append((t0, clip, plan, ast, path, cnt, src_start, f0, f1))
     print(f"VERIFIED ALL {len(CUTS)} SHOTS", flush=True)
@@ -690,7 +691,7 @@ def main():
         dz = min(0.115, max(0.055, 0.030 * dur))
         for f in range(f0, f1):
             pos = src_start + (f - f0)
-            while read < pos:
+            while read < pos and read < cnt:
                 ok, frm = vid.read()
                 assert ok, (clip, read, pos)
                 read += 1
