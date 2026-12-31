@@ -9,12 +9,20 @@ def setpiece(name,z=-6,x=.46,length=140):
     p['looks']['skin']='../skins/owner.png'
     p['rules']={'freezeFluids':True,'deadPlayerStays':True}
     s=p['setup']
-    s[0]='time set 12200'
-    p['export']['timeOfDay']=12200
+    s[0]='time set 11950'
+    p['export']['timeOfDay']=11950
     fill=lambda *a:add_fill(s,*a)
     put=lambda *a:add_put(s,*a)
     fill(-29,-6,-38,29,-1,38,'air')
     fill(-29,-6,-38,29,-6,38,'lava')
+    for xx in (-1,1):
+        fill(xx*24-2,-6,-36,xx*24+2,6,36,'blackstone')
+        for zz in range(-33,34,9):
+            fill(xx*21,-6,zz,xx*21,10,zz,'lava')
+            fill(xx*22,0,zz,xx*22,10,zz,'polished_blackstone')
+    for zz in (-35,35):
+        fill(-21,-6,zz,21,14,zz,'blackstone')
+        fill(-2,0,zz,2,5,zz,'crying_obsidian')
     fill(-2,-2,-35,2,-1,35,'polished_blackstone_bricks')
     fill(-1,-1,-35,1,-1,35,'deepslate_tiles')
     for i in range(-33,34,4):
@@ -25,7 +33,7 @@ def setpiece(name,z=-6,x=.46,length=140):
     rng=Random(804)
     for side in [-1,1]:
         for k in range(-34,35,3):
-            x0=side*rng.randint(14,20)
+            x0=side*rng.randint(14,19)
             y0=rng.randint(3,17)
             fill(x0-3,-6,k-2,x0+3,y0,k+2,'basalt')
             fill(x0-2,y0+1,k-1,x0+1,y0+2,k+1,'blackstone')
@@ -53,11 +61,13 @@ def setpiece(name,z=-6,x=.46,length=140):
         for zz in [-11,9]:
             fill(5*side,-6,zz,5*side,2,zz,'polished_blackstone_bricks')
             put(5*side,3,zz,'fire')
-    s.extend([give('@p','netherite_axe'),give(runner,'diamond_sword'),
+    s.extend([give('@p','netherite_axe'),
       'item replace entity @p armor.head with netherite_helmet',
       'item replace entity @p armor.chest with netherite_chestplate',
       'item replace entity @p armor.feet with netherite_boots',
-      'team add duel','team modify duel collisionRule never','team join duel @p','team join duel '+runner])
+      'team add duel','team modify duel collisionRule never','team join duel @p'])
+    # SceneEngine summons extras after setup, so equip Fox on the first simulation tick.
+    add_ev(p,1,give(runner,'diamond_sword'),'team join duel '+runner)
     return p
 def act(p,t,what,**kw):
     p['actions'].append(dict(t=t,do=what,**kw))
@@ -100,7 +110,7 @@ def chase(name,local):
     take('sky',2,50,[.4,9.5,-8.7,0,0,-10],[.65,8.7,2,0,0,.73],72)
     take('hunt',7,42,[.46,1.8,-15.6,0,1.2,-8.8],[.26,2.4,-6.2,0,.9,-.78],72)
     take('near',31,62,[4.45,1.47,-3.1,0,1,-3.25],[4.12,1.07,2.42,0,1,1.28],77)
-    take('hand',39,59,[-.49,1.36,3.42,.11,1,-.08],[-.65,1.05,4,.08,1.01,2],63)
+    take('hand',39,59,[-.49,1.36,3.6,.28,1,-.08],[-.54,1.05,4.51,.29,1.01,2],63)
     take('axe',39,66,[-3.19,1.3,-.05,-.28,1.3,-.78],[-3.56,1.76,1.7,0,1.12,1.08],74)
     take('match',38,73,[-.18,1.49,5.75,.15,1.09,.63],[-.21,1.2,5.12,.12,1.08,1.7],65)
     if local:
@@ -137,7 +147,7 @@ def duel(name,win):
         fx(p,69,'totem_of_undying',.4,1,0,90)
         move(p,75,-.34,-1.45,.165)
         ev(85,'!face tag:fox -.43 -3')
-        ev(87,"!face tag:fox -.43 -3")
+        ev(87,"!slash tag:fox")
         ev(88,"particle sweep_attack ~-.45 ~1.22 ~-2.1 0 0 0 0 1 force")
         fx(p,89,'crit',-.46,1.2,-2.32,32)
         act(p,90,'swing')
@@ -169,12 +179,12 @@ def duel(name,win):
     take('standoff',23,68,[5.08,2.46,1,0,1,-1.11],[4.16,1.32,-1,0,1.08,-1.06],73)
     take('empty',34,64,[-1.52,.91,-1.93,.21,.89,0],[-1.17,1.05,-1.28,.11,.97,0],67)
     take('blade',38,69,[1.86,1.39,-1.79,.61,1,0],[1.46,.74,-1.31,.67,.96,0],64)
-    take('strike',47,81,[-3.97,1.39,-1,0,1,-1.18],[-3.47,.79,-.63,0,1.12,-1.05],75)
+    take('strike',47,81,[-5.18,1.39,-1,0,1,-1.18],[-4.87,.79,-.63,0,1.12,-1.05],76)
     take('pop',55,91,[-.41,1.1,-3.77,.26,.95,-.06],[1.98,1.52,-4,.06,1.29,-.67],76) if False else take('pop',55,91,[2.98,1.1,-2.88,.23,1,-.3],[2.35,1.56,-3.76,.02,1.18,-.68],67)
     if win:
-        take('counter',73,105,[3.47,2.03,-1.07,-.17,1.18,-1.56],[3.82,1.24,-2.09,-1.02,1.14,-2],74)
+        take('counter',73,105,[4.98,2.03,-1.07,-.17,1.18,-1.56],[5.31,1.24,-2.09,-1.02,1.14,-2],78)
         take('cliff',87,131,[-2.38,6.63,-2.81,-1,0,-2.16],[-3.99,6.45,-2.04,-3,-1.37,-2.31],80)
-        take('fall',99,144,[-8,1.2,.29,-2.18,1,-2.35],[-7.81,-2.4,-.46,-4.25,-4.57,-2.67],78)
+        take('fall',99,144,[-8.8,3.5,.29,-3.24,.3,-2.35],[-8.5,2.51,-.46,-4.61,-4.24,-2.67],78)
         take('burn',119,162,[-5.61,-3.6,-.48,-4.21,-4.3,-2.72],[-6.63,-3.18,-2.6,-4.14,-4.3,-2.41],79)
         take('victory',133,165,[-.19,1.37,2.43,-.34,1.06,-1.45],[-.55,.96,1.55,-.31,1.23,-1.38],65)
     else:

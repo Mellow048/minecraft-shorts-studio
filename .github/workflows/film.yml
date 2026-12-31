@@ -44,8 +44,23 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libegl1 libegl-mesa0 libvulkan1 mesa-vulkan-drivers libglx-mesa0 x11-xserver-utils ffmpeg libgl1-mesa-dri libopenal1
-          pip install numpy pillow
+          pip install numpy pillow opencv-python-headless
           cd camera/engine
+          if [[ "${{ matrix.take }}" == ember_* ]]; then
+            # Allow a full six-block drop below the flat world's walking surface.
+            sed -i 's/new FlatLayerInfo(3, Blocks.DIRT)/new FlatLayerInfo(18, Blocks.DIRT)/' src/main/java/dev/sceneengine/Director.java
+            grep -q 'FlatLayerInfo(18, Blocks.DIRT)' src/main/java/dev/sceneengine/Director.java
+          fi
+          if [[ "${{ matrix.take }}" == ember_save ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          src = next(Path('src/main/java').rglob('Specials.java'))
+          body = src.read_text()
+          mark = 'case "face" ->'
+          if mark in body:
+              src.write_text(body.replace(mark, 'case "slash" -> { for (Entity e : targets(l, a[1])) if (e instanceof LivingEntity le) le.swing(InteractionHand.MAIN_HAND, le.getMainHandItem().getAttackAnimation(), true); }\n            '+mark))
+          PY
+          fi
           chmod +x gradlew
           python3 tools/scene.py setup
           ./gradlew --console=plain classes
@@ -56,6 +71,8 @@ jobs:
           test -e "plans/$SCENE.json"
           xvfb-run -a -s "-screen 0 1280x1024x24 +extension GLX +render -noreset" bash wrap.sh
       - name: Contact print each new angle
+        env:
+          SCENE: ${{ matrix.take }}
         run: python3 proof.py
       - if: always()
         uses: actions/upload-artifact@v4
