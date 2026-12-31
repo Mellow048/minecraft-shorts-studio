@@ -32,13 +32,15 @@ jobs:
       - run: |
           sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 update -qq
           sudo apt-get install -y ffmpeg libsndfile1
-          pip install opencv-python-headless pillow scipy soundfile
+          pip install edge-tts opencv-python-headless pillow scipy soundfile
       - name: Collect completed takes
         run: |
           [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
-          gh run download "$VOICE_RUN" -n Brian -D voice
-          cp voice/short.mp3 voice/b.mp3
-          cp voice/short.json voice/b.json
+          mkdir -p voice
+          sed -i 's/rate="+24%"/rate="+12%"/' voice.py
+          CUSTOM_TEXT="$(cat last_heart.txt)" python3 voice.py
+          cp short.mp3 voice/b.mp3
+          cp short.json voice/b.json
           for id in $RUNS; do
             [[ "$id" =~ ^[0-9]+$ ]]
             gh run download "$id" -D "raw/$id"
@@ -92,6 +94,7 @@ jobs:
               assert any(f.stem==take for f in paths),take
           assert json.load(open('voice/b.json'))[0]['text'].lower().strip('.,!')=='freeze'
           PY
+          python3 -c "from clarify import *; print(pivots); Path('result/anchors.json').write_text(json.dumps(pivots))"
           python3 mix_heart.py
           python3 heart.py
           python3 verify_heart.py

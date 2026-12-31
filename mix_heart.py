@@ -30,6 +30,8 @@ def db(x):
     return round(20.0 * math.log10(max(1e-6, rms(x))), 1)
 
 
+from clarify import when
+
 def main():
     meta = json.loads(Path("voice/b.json").read_text())
     dur = (meta[-1]["offset"] + meta[-1]["duration"]) / 1e7 + PAYOFF_TAIL_S
@@ -60,10 +62,10 @@ def main():
     # Gentle musical ducking (never buries it!): 0.85 during speech (~ -21.8 dBFS), 1.45 between/ending (~ -17 dBFS)
     duck = 1.25 - 0.40 * np.clip(venv, 0.0, 1.0)
     # Brief dramatic dip right on the laughing reveal (35.5-37.3s), then warm lift on payoff!
-    a, b = int(25.1 * SR), int(27.64 * SR)
+    a, b = int(when(25.1) * SR), int(when(27.64) * SR)
     if b < n:
         duck[a:b] *= 0.65
-    c = int(43.9 * SR)
+    c = int(when(43.92) * SR)
     if c < n:
         duck[c:] = 1.32
     fi = min(n, int(0.25 * SR))
@@ -71,7 +73,7 @@ def main():
     fo = min(n, int(0.65 * SR))
     duck[-fo:] *= np.linspace(1.0, 0.0, fo)
     duck[int(3.05*SR):int(3.6*SR)] *= .26
-    duck[int(40.46*SR):int(41.51*SR)] *= .58
+    duck[int(when(40.46)*SR):int(when(41.51)*SR)] *= .58
     bgm = seg * duck[:, None]
     mix += bgm
 
@@ -104,7 +106,7 @@ def main():
     cues=[
       (["entity/player/attack/sweep1","entity/player/attack/sweep2"],[.12,2.89,4.49,7.78,8.26,10.37,12.82,14.96,22.34,26.33,33.53,35.84,39.92,42.01,42.46],.39),
       (["step/stone1","step/stone2","step/stone3","step/stone4"],[3.65,3.84,4.03,4.23,4.43,4.65,4.85,5.04,5.24,5.44,5.65,5.86,6.07,6.28,7.51,7.74,8.11,16.5,16.77,17.03,17.34,19,19.25,20.13,20.6,21.15,28.85,30.49,30.72,30.97,31.2,31.41,31.6,31.81,32,32.25,32.44,32.67,32.91,33.14,33.37,34.8,35.06,35.32,39,39.27,41.73,41.94],.28),
-      (["damage/hit1","damage/hit2","damage/hit3"],[3.07,8.3,22.58,26.62,40.12,42.17],.57),
+      (["damage/hit1","damage/hit2","damage/hit3"],[3.07,8.3,22.58,26.62,40.10,42.17],.57),
       (["entity/player/attack/strong1","entity/player/attack/crit1","dig/stone1"],[3.1,8.32,22.62,26.65,40.16,42.18],.4),
       (["random/click"],[.11,.69,1.84,6.92,9.02,10.19,11.16,12.2,13,14.02,15.16,17.91,19.6,23.54,25.08,25.73,27.86,30.47,31.31,37.62],.34),
       (["random/pop"],[.89,6.95,16.5,17.93,19.69,27.96,37.65,38.69],.265),
@@ -132,8 +134,8 @@ def main():
             choices=["random/pop"]
         for i,t in enumerate(ts):
             key=choices[i%len(choices)]
-            hit(t,key,gain,.89+.06*(i%4),1.75 if t==40.55 else .67)
-            hits.append((t,key))
+            hit(when(t),key,gain,.89+.06*(i%4),1.75 if t==40.55 else .67)
+            hits.append((when(t),key))
     Path('result/foley.json').write_text(json.dumps(sorted(hits),indent=2))
     Path("result/mix.json").write_text(json.dumps(dict(voice=db(v),music=db(bgm),effects=db(sfx_bus),hits=len(hits),substitutions=fallbacks)))
     sfx_bus = np.clip(sfx_bus, -0.78, 0.78)
@@ -143,7 +145,7 @@ def main():
     # Log exact dB balance & guard against buried music!
     v_db = db(v)
     m_speech_db = db(bgm[:int(40.0 * SR)])
-    m_tail_db = db(bgm[int(43.9 * SR):int(45.6 * SR)])
+    m_tail_db = db(bgm[int(when(43.92) * SR):int(when(45.6) * SR)])
     sfx_db = db(sfx_bus)
     print(f"AUDIO BALANCE -> voice={v_db} dBFS | bgm_speech={m_speech_db} dBFS | bgm_tail={m_tail_db} dBFS | sfx_bus={sfx_db} dBFS", flush=True)
     assert m_speech_db > -25.0, f"BGM too quiet during speech: {m_speech_db} dBFS"

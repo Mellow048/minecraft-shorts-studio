@@ -10,6 +10,8 @@ def samples(p):
     return np.frombuffer(sp.check_output(["ffmpeg", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", "12000", "-f", "f32le", "-"]), "<f4")
 
 
+from clarify import when
+
 def main():
     src = "result/LastHeart.mp4"
     v = samples("voice/b.mp3")
@@ -54,7 +56,7 @@ def main():
         "lufs": float(m_i[-1]) if m_i else None,
         "true_peak_db": float(m_tp[-1]) if m_tp else None,
     }
-    for key, start, length in [('speech', 0, 43), ('tail',43.9,1.82)]:
+    for key, start, length in [('speech', 0, 43), ('tail',when(43.92),1.82)]:
         audio = out
         segment = audio[int(start * 12000):int((start+length) * 12000)]
         report[key+'_rms_dbfs'] = round(20*np.log10(float(np.mean(segment**2))**.5),2)

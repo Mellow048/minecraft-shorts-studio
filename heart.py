@@ -191,7 +191,7 @@ def embellish(im,t,badge,t0):
         icon(im,"totem_of_undying",360,190,156)
     if badge and not 12.98<=t<15.12:
         sign(im,badge,148)
-    if 24.92<=t<26.38:
+    if False and 24.92<=t<26.38:
         for x in (291,429):
             im[731:837,x-53:x+53]=sprite('hotbar',910,110)[2:108,:106,2::-1]
         blit(im,'hotbar_selection',231 if t<25.62 else 369,727,120,115)
@@ -212,13 +212,15 @@ def embellish(im,t,badge,t0):
             x=360+int(r*math.cos(i*2.4))
             y=550+int(r*math.sin(i*2.4))+int(230*dt**2)
             cv2.rectangle(im,(x,y),(x+13,y+13),[(30,240,255),(67,248,84),(183,255,247)][i%3],-1)
-    if 3.06<=t<3.65 or 8.43<=t<8.99 or 26.51<=t<27.21 or 40.53<=t<41.2 or 42.11<=t<42.51:
-        moment=max(x for x in (3.06,8.43,26.51,40.53,42.11) if x<=t)
+    if 3.06<=t<3.65 or 8.43<=t<8.99 or 26.51<=t<27.21 or 40.1<=t<40.47 or 40.53<=t<41.2 or 42.11<=t<42.51:
+        moment=max(x for x in (3.06,8.43,26.51,40.1,40.53,42.11) if x<=t)
         z=math.exp(-(t-moment)*11)
         im[:]=cv2.addWeighted(im,1-.32*z, np.full_like(im,(85,255,255) if moment==40.53 else (29,29,255)),.47*z,0)
     if t>=44.96:
         sign(im,'GG!')
 
+
+from clarify import when, original
 
 def main():
     Path("result").mkdir(exist_ok=True)
@@ -276,8 +278,8 @@ def main():
         paired.append(line)
         vid.release()
     for j, (t0, clip, badge, off, _) in enumerate(CUTS):
-        f0 = round(t0 * FPS)
-        f1 = round(CUTS[j + 1][0] * FPS) if j + 1 < len(CUTS) else n_frames
+        f0 = round(when(t0) * FPS)
+        f1 = round(when(CUTS[j + 1][0]) * FPS) if j + 1 < len(CUTS) else n_frames
         vid = cv2.VideoCapture(locate(clip))
         cnt = round(vid.get(cv2.CAP_PROP_FRAME_COUNT))
         hz = vid.get(cv2.CAP_PROP_FPS)
@@ -298,6 +300,9 @@ def main():
 
             if clip=="nearS" and 15<t0<16.4:
                 phase=1-phase
+            if j==40:
+                # Source hit is at .85. Put that exact frame on the spoken word.
+                phase=np.interp(f/FPS,[when(39.51),when(40.1),when(40.48)],[0,.55,1])
             pos = round(start+(stop-start)*phase)
             if read>pos:
                 vid.set(cv2.CAP_PROP_POS_FRAMES,pos)
@@ -311,7 +316,8 @@ def main():
             else:
                 last_good = frm
             im = frm.copy()
-            t = f / FPS
+            real = f / FPS
+            t = original(real)
 
             # Punch into the evidence, and put the axe on the first syllable.
             zoom = 1
@@ -369,12 +375,12 @@ def main():
                 text_at(im,"SAME HIT",360,614,4.5,GOLD)
             embellish(im,t,badge,t0)
             # Word-highlighted bouncing captions during Brian's speech; comment hook on payoff tail!
-            if t <= 43.92:
-                while pidx + 1 < len(phrases) and t >= phrases[pidx + 1][0][0] - 0.03:
+            if real <= when(43.92):
+                while pidx + 1 < len(phrases) and real >= phrases[pidx + 1][0][0] - 0.03:
                     pidx += 1
                 ln = phrases[pidx]
-                ai = max(0, sum(u <= t + 0.025 for u, _, _ in ln) - 1)
-                dt = max(0.0, t - ln[ai][0])
+                ai = max(0, sum(u <= real + 0.025 for u, _, _ in ln) - 1)
+                dt = max(0.0, real - ln[ai][0])
                 b_px = round(14 * math.sin(min(1.0, dt / 0.16) * math.pi))
                 hot = ln[ai][2].lower().strip(".,!?")
                 ink = (
@@ -427,7 +433,7 @@ def main():
             ms = round(s * 1000)
             return f"00:{ms//60000:02d}:{(ms//1000)%60:02d},{ms%1000:03d}"
         for idx, ln in enumerate(phrases):
-            t_end = phrases[idx + 1][0][0] if idx + 1 < len(phrases) else 43.92
+            t_end = phrases[idx + 1][0][0] if idx + 1 < len(phrases) else when(43.92)
             srt.write(f"{idx+1}\n{tc(ln[0][0])} --> {tc(t_end)}\n{' '.join(x[2] for x in ln)}\n\n")
     print(f"DONE {out_mp4} ({n_frames/FPS:.2f}s, {len(CUTS)} shots, {len(phrases)} caption chunks)")
 
