@@ -166,7 +166,7 @@ def belt(im,t,selected,off=False):
     blit(im,'hotbar_selection',x-3+selected*60,y-3,72,69)
 def compare_slot(im,t):
 
-    if 6.23<=t<8.81 or 16.43<=t<18.88:
+    if 6.23<=t<8.50 or 16.43<=t<18.88:
         click=6.88 if t<10 else 17.91
         slot=int(t>=click)
         belt(im,t,slot)
@@ -183,8 +183,6 @@ def embellish(im,t,badge,t0):
         # A momentary first-person angle, framed by the standard crosshair.
         im[640-2:640+2,345:375]=255-im[638:642,345:375]
         im[625:655,358:362]=255-im[625:655,358:362]
-    if 7.21<=t<8.22:
-        sign(im,"ON MY SCREEN",153)
     if 3.66<=t<6.21:
         for i in range(10):
             icon(im,'full' if i==0 else 'container',169+i*42,165,41)
@@ -204,8 +202,7 @@ def embellish(im,t,badge,t0):
     if 8.21<t<8.89:
         strength=min(1,(t-8.21)/.15)
         im[:,:,2]=cv2.addWeighted(im[:,:,2],1-.33*strength,np.full_like(im[:,:,2],255),.33*strength,0)
-    if 12.16<=t<12.98:
-        icon(im,'diamond_sword',360,790,103)
+
     if 40.52<=t<41.54:
         dt=t-40.52
         size=round(24+356*min(1,dt/.15)*(1-min(1,max(0,(dt-.54)/.38))))
@@ -319,10 +316,24 @@ def main():
 
             # Punch into the evidence, and put the axe on the first syllable.
             zoom = 1
-            if j in [0,1,14,15,16,37]:
+            if j in [0,1,15,16,37]:
                 zoom=1+.18*phase
             if j==1:
                 zoom=1.025+.18*(f-f0)/max(1,f1-f0-1)
+            if j==4:
+                zoom=1.34+.17*phase
+            if j==6:
+                zoom=1+.10*phase
+            if j==11:
+                zoom=1.14+.10*math.sin(phase*math.pi)
+            if j==12:
+                zoom=1.1+.28*phase
+            if j==21:
+                zoom=1+.22*phase
+            if j==18:
+                zoom=1
+            if j==35:
+                zoom=1.12+phase*.11
             if zoom>1:
                 ww,hh=int(360/zoom),int(640/zoom)
                 im=cv2.resize(im[640-hh:640+hh,360-ww:360+ww],(720,1280))
