@@ -479,15 +479,14 @@
     {
       "t": 183,
       "cmd": [
-        "particle happy_villager ~1.5 ~-2.85 ~1.6 0.3 0.25 0.3 0.05 16",
-        "particle portal ~1.5 ~-2.9 ~1.6 0.25 0.2 0.25 0.05 16",
-        "particle end_rod ~1.5 ~-2.65 ~1.55 0.35 0.3 0.35 0.08 16"
+        "particle happy_villager ~1.5 ~-2.95 ~1.6 0.25 0.18 0.25 0.04 8",
+        "particle portal ~1.5 ~-2.95 ~1.6 0.22 0.16 0.22 0.04 8"
       ]
     },
     {
       "t": 191,
       "cmd": [
-        "particle happy_villager ~1.5 ~-2.8 ~1.55 0.3 0.25 0.3 0.05 12"
+        "particle happy_villager ~1.5 ~-2.9 ~1.55 0.25 0.18 0.25 0.04 6"
       ]
     },
     {
