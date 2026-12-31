@@ -1,0 +1,523 @@
+{
+  "name": "blaze_signal",
+  "length": 120,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      0,
+      0,
+      -13
+    ],
+    "face": [
+      0,
+      1,
+      0
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {}
+  },
+  "setup": [
+    "time set 1500",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "fill ~-12 ~-1 ~-18 ~12 ~-1 ~21 deepslate_tiles",
+    "fill ~-5 ~0 ~-14 ~-5 ~9 ~16 polished_blackstone_bricks",
+    "fill ~-5 ~1 ~-13 ~-5 ~7 ~-13 lava",
+    "fill ~-4 ~0 ~-13 ~-4 ~8 ~-13 iron_bars",
+    "fill ~-5 ~9 ~-13 ~5 ~9 ~-13 copper_block",
+    "fill ~-5 ~1 ~-9 ~-5 ~7 ~-9 lava",
+    "fill ~-4 ~0 ~-9 ~-4 ~8 ~-9 iron_bars",
+    "fill ~-5 ~9 ~-9 ~5 ~9 ~-9 copper_block",
+    "fill ~-5 ~1 ~-5 ~-5 ~7 ~-5 lava",
+    "fill ~-4 ~0 ~-5 ~-4 ~8 ~-5 iron_bars",
+    "fill ~-5 ~9 ~-5 ~5 ~9 ~-5 copper_block",
+    "fill ~-5 ~1 ~-1 ~-5 ~7 ~-1 lava",
+    "fill ~-4 ~0 ~-1 ~-4 ~8 ~-1 iron_bars",
+    "fill ~-5 ~9 ~-1 ~5 ~9 ~-1 copper_block",
+    "fill ~-5 ~1 ~3 ~-5 ~7 ~3 lava",
+    "fill ~-4 ~0 ~3 ~-4 ~8 ~3 iron_bars",
+    "fill ~-5 ~9 ~3 ~5 ~9 ~3 copper_block",
+    "fill ~-5 ~1 ~7 ~-5 ~7 ~7 lava",
+    "fill ~-4 ~0 ~7 ~-4 ~8 ~7 iron_bars",
+    "fill ~-5 ~9 ~7 ~5 ~9 ~7 copper_block",
+    "fill ~-5 ~1 ~11 ~-5 ~7 ~11 lava",
+    "fill ~-4 ~0 ~11 ~-4 ~8 ~11 iron_bars",
+    "fill ~-5 ~9 ~11 ~5 ~9 ~11 copper_block",
+    "fill ~-5 ~1 ~15 ~-5 ~7 ~15 lava",
+    "fill ~-4 ~0 ~15 ~-4 ~8 ~15 iron_bars",
+    "fill ~-5 ~9 ~15 ~5 ~9 ~15 copper_block",
+    "fill ~5 ~0 ~-14 ~5 ~9 ~16 polished_blackstone_bricks",
+    "fill ~5 ~1 ~-13 ~5 ~7 ~-13 lava",
+    "fill ~4 ~0 ~-13 ~4 ~8 ~-13 iron_bars",
+    "fill ~5 ~1 ~-9 ~5 ~7 ~-9 lava",
+    "fill ~4 ~0 ~-9 ~4 ~8 ~-9 iron_bars",
+    "fill ~5 ~1 ~-5 ~5 ~7 ~-5 lava",
+    "fill ~4 ~0 ~-5 ~4 ~8 ~-5 iron_bars",
+    "fill ~5 ~1 ~-1 ~5 ~7 ~-1 lava",
+    "fill ~4 ~0 ~-1 ~4 ~8 ~-1 iron_bars",
+    "fill ~5 ~1 ~3 ~5 ~7 ~3 lava",
+    "fill ~4 ~0 ~3 ~4 ~8 ~3 iron_bars",
+    "fill ~5 ~1 ~7 ~5 ~7 ~7 lava",
+    "fill ~4 ~0 ~7 ~4 ~8 ~7 iron_bars",
+    "fill ~5 ~1 ~11 ~5 ~7 ~11 lava",
+    "fill ~4 ~0 ~11 ~4 ~8 ~11 iron_bars",
+    "fill ~5 ~1 ~15 ~5 ~7 ~15 lava",
+    "fill ~4 ~0 ~15 ~4 ~8 ~15 iron_bars",
+    "fill ~-1 ~0 ~-8 ~1 ~0 ~8 smooth_stone",
+    "fill ~0 ~0 ~-8 ~0 ~0 ~8 redstone_lamp",
+    "fill ~-3 ~0 ~9 ~3 ~6 ~12 polished_blackstone_bricks",
+    "fill ~-2 ~1 ~8 ~-2 ~5 ~8 observer[facing=north]",
+    "setblock ~-2 ~6 ~8 redstone_lamp",
+    "fill ~0 ~1 ~8 ~0 ~5 ~8 observer[facing=north]",
+    "setblock ~0 ~6 ~8 redstone_lamp",
+    "fill ~2 ~1 ~8 ~2 ~5 ~8 observer[facing=north]",
+    "setblock ~2 ~6 ~8 redstone_lamp",
+    "setblock ~-1 ~1 ~-8 redstone_wire",
+    "setblock ~1 ~1 ~-8 redstone_wire",
+    "setblock ~-1 ~1 ~-7 redstone_wire",
+    "setblock ~1 ~1 ~-7 redstone_wire",
+    "setblock ~-1 ~1 ~-6 redstone_wire",
+    "setblock ~1 ~1 ~-6 redstone_wire",
+    "setblock ~-1 ~1 ~-5 redstone_wire",
+    "setblock ~1 ~1 ~-5 redstone_wire",
+    "setblock ~-1 ~1 ~-4 redstone_wire",
+    "setblock ~1 ~1 ~-4 redstone_wire",
+    "setblock ~-1 ~1 ~-3 redstone_wire",
+    "setblock ~1 ~1 ~-3 redstone_wire",
+    "setblock ~-1 ~1 ~-2 redstone_wire",
+    "setblock ~1 ~1 ~-2 redstone_wire",
+    "setblock ~-1 ~1 ~-1 redstone_wire",
+    "setblock ~1 ~1 ~-1 redstone_wire",
+    "setblock ~-1 ~1 ~0 redstone_wire",
+    "setblock ~1 ~1 ~0 redstone_wire",
+    "setblock ~-1 ~1 ~1 redstone_wire",
+    "setblock ~1 ~1 ~1 redstone_wire",
+    "setblock ~-1 ~1 ~2 redstone_wire",
+    "setblock ~1 ~1 ~2 redstone_wire",
+    "setblock ~-1 ~1 ~3 redstone_wire",
+    "setblock ~1 ~1 ~3 redstone_wire",
+    "setblock ~-1 ~1 ~4 redstone_wire",
+    "setblock ~1 ~1 ~4 redstone_wire",
+    "setblock ~-1 ~1 ~5 redstone_wire",
+    "setblock ~1 ~1 ~5 redstone_wire",
+    "setblock ~-1 ~1 ~6 redstone_wire",
+    "setblock ~1 ~1 ~6 redstone_wire",
+    "setblock ~-1 ~1 ~7 redstone_wire",
+    "setblock ~1 ~1 ~7 redstone_wire",
+    "setblock ~-1 ~1 ~8 redstone_wire",
+    "setblock ~1 ~1 ~8 redstone_wire"
+  ],
+  "people": [],
+  "events": [
+    {
+      "t": 5,
+      "cmd": [
+        "setblock ~0 ~-1 ~-8 redstone_block"
+      ]
+    },
+    {
+      "t": 9,
+      "cmd": [
+        "setblock ~0 ~-1 ~-7 redstone_block"
+      ]
+    },
+    {
+      "t": 13,
+      "cmd": [
+        "setblock ~0 ~-1 ~-6 redstone_block"
+      ]
+    },
+    {
+      "t": 17,
+      "cmd": [
+        "setblock ~0 ~-1 ~-5 redstone_block"
+      ]
+    },
+    {
+      "t": 21,
+      "cmd": [
+        "setblock ~0 ~-1 ~-4 redstone_block"
+      ]
+    },
+    {
+      "t": 25,
+      "cmd": [
+        "setblock ~0 ~-1 ~-3 redstone_block"
+      ]
+    },
+    {
+      "t": 29,
+      "cmd": [
+        "setblock ~0 ~-1 ~-2 redstone_block"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "setblock ~0 ~-1 ~-1 redstone_block"
+      ]
+    },
+    {
+      "t": 37,
+      "cmd": [
+        "setblock ~0 ~-1 ~0 redstone_block"
+      ]
+    },
+    {
+      "t": 41,
+      "cmd": [
+        "setblock ~0 ~-1 ~1 redstone_block"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "setblock ~0 ~-1 ~2 redstone_block"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "setblock ~0 ~-1 ~3 redstone_block"
+      ]
+    },
+    {
+      "t": 53,
+      "cmd": [
+        "setblock ~0 ~-1 ~4 redstone_block"
+      ]
+    },
+    {
+      "t": 57,
+      "cmd": [
+        "setblock ~0 ~-1 ~5 redstone_block"
+      ]
+    },
+    {
+      "t": 61,
+      "cmd": [
+        "setblock ~0 ~-1 ~6 redstone_block"
+      ]
+    },
+    {
+      "t": 65,
+      "cmd": [
+        "setblock ~0 ~-1 ~7 redstone_block"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "setblock ~0 ~-1 ~8 redstone_block"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "setblock ~-2 ~6 ~7 redstone_block"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "setblock ~0 ~6 ~7 redstone_block"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "particle crit ~-1.9 ~2 ~7 0.32 0.47 0.26 0.08 22 force"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "particle happy_villager ~0 ~1.63 ~7.3 0.32 0.47 0.26 0.08 23 force"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "packet",
+      "item": "totem_of_undying",
+      "bright": true,
+      "size": 1.16,
+      "at": [
+        0,
+        1.61,
+        -8
+      ],
+      "in": {
+        "t": 5,
+        "anim": "none"
+      },
+      "out": {
+        "t": 70,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 32,
+          "offset": [
+            0.0,
+            0.44999999999999996,
+            8.0
+          ]
+        },
+        {
+          "t": 64,
+          "offset": [
+            0,
+            0.0,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axe",
+      "item": "netherite_axe",
+      "bright": true,
+      "size": 0.94,
+      "at": [
+        -1.89,
+        1.8,
+        5
+      ],
+      "in": {
+        "t": 24,
+        "anim": "none"
+      },
+      "out": {
+        "t": 33,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 4,
+          "offset": [
+            0.0,
+            0.6500000000000001,
+            1.0
+          ]
+        },
+        {
+          "t": 8,
+          "offset": [
+            0.0,
+            0.19999999999999996,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "inFlight",
+      "from": 4,
+      "to": 39,
+      "keys": [
+        {
+          "t": 4,
+          "pos": [
+            2.94,
+            2.55,
+            -9.57
+          ],
+          "look": [
+            0,
+            1.73,
+            -8
+          ],
+          "fov": 78
+        },
+        {
+          "t": 39,
+          "pos": [
+            2.88,
+            2.16,
+            -0.8
+          ],
+          "look": [
+            0,
+            1.84,
+            0.42
+          ],
+          "fov": 78
+        }
+      ]
+    },
+    {
+      "name": "patient",
+      "from": 13,
+      "to": 46,
+      "keys": [
+        {
+          "t": 13,
+          "pos": [
+            0,
+            3.11,
+            -10
+          ],
+          "look": [
+            0,
+            1.2,
+            -2
+          ],
+          "fov": 76
+        },
+        {
+          "t": 46,
+          "pos": [
+            0.11,
+            2.56,
+            -2.46
+          ],
+          "look": [
+            0,
+            1.33,
+            5
+          ],
+          "fov": 76
+        }
+      ]
+    },
+    {
+      "name": "over",
+      "from": 21,
+      "to": 63,
+      "keys": [
+        {
+          "t": 21,
+          "pos": [
+            0.3,
+            6.9,
+            -1
+          ],
+          "look": [
+            0,
+            0,
+            -0.6
+          ],
+          "fov": 79
+        },
+        {
+          "t": 63,
+          "pos": [
+            0.32,
+            6.38,
+            6.6
+          ],
+          "look": [
+            0,
+            0,
+            5.9
+          ],
+          "fov": 79
+        }
+      ]
+    },
+    {
+      "name": "tooLate",
+      "from": 51,
+      "to": 87,
+      "keys": [
+        {
+          "t": 51,
+          "pos": [
+            3.03,
+            2.74,
+            2.78
+          ],
+          "look": [
+            0,
+            1.86,
+            4
+          ],
+          "fov": 75
+        },
+        {
+          "t": 87,
+          "pos": [
+            2.14,
+            1.96,
+            4.86
+          ],
+          "look": [
+            0,
+            1.5,
+            7.6
+          ],
+          "fov": 75
+        }
+      ]
+    },
+    {
+      "name": "endOn",
+      "from": 43,
+      "to": 78,
+      "keys": [
+        {
+          "t": 43,
+          "pos": [
+            0.1,
+            1.82,
+            1
+          ],
+          "look": [
+            0.1,
+            1.54,
+            7
+          ],
+          "fov": 69
+        },
+        {
+          "t": 78,
+          "pos": [
+            0.23,
+            1.49,
+            3.35
+          ],
+          "look": [
+            0,
+            1.5,
+            8
+          ],
+          "fov": 69
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 1500
+  }
+}
