@@ -1,4 +1,4 @@
-name: Cut and review Bridge V3
+name: Cut and review Packet Race
 on:
   workflow_dispatch:
     inputs:
@@ -37,6 +37,8 @@ jobs:
         run: |
           [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
           gh run download "$VOICE_RUN" -n Brian -D voice
+          cp voice/short.mp3 voice/b.mp3
+          cp voice/short.json voice/b.json
           for id in $RUNS; do
             [[ "$id" =~ ^[0-9]+$ ]]
             gh run download "$id" -D "raw/$id"
@@ -60,7 +62,7 @@ jobs:
               for n in ['diamond', 'oak_planks', 'oak_boat']:
                   kind = 'block' if n == 'oak_planks' else 'item'
                   Path('items/' + n + '.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
-          txt = Path('build_audio_b_v3.py').read_text()
+          txt = Path('mix_race.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
               short = k[17:-4]
@@ -71,13 +73,19 @@ jobs:
           PY
       - name: Audio, Edit, and QA
         run: |
-          python3 build_audio_b_v3.py
-          python3 edit_b_v3.py
-          python3 verify_b_v3.py
+          mkdir -p result
+          cp race.json result/
+          mkdir -p result/plans
+          find raw -name plan.json | while read -r plan; do
+            cp "$plan" "result/plans/$(basename "$(dirname "$plan")").json"
+          done
+          python3 mix_race.py
+          python3 race.py
+          python3 check_race.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: release-b-v3
+          name: lag-master
           if-no-files-found: error
           path: result/
           retention-days: 5

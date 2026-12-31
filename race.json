@@ -1,0 +1,206 @@
+[
+  [
+    0,
+    "pressed",
+    "I CLICKED FIRST!",
+    0
+  ],
+  [
+    1.44,
+    "both",
+    "HE WON?!",
+    0
+  ],
+  [
+    2.63,
+    "prize",
+    "",
+    0
+  ],
+  [
+    3.31,
+    "judge",
+    "",
+    0
+  ],
+  [
+    5.06,
+    "both",
+    "FIRST TO SERVER",
+    0
+  ],
+  [
+    6.92,
+    "replay",
+    "REPLAY",
+    0.07
+  ],
+  [
+    8.89,
+    "reach",
+    "YOUR SCREEN",
+    0.08
+  ],
+  [
+    10.3,
+    "reset",
+    "",
+    0
+  ],
+  [
+    12.48,
+    "symmetry",
+    "SAME WIRING",
+    0
+  ],
+  [
+    14.89,
+    "server",
+    "THE HIDDEN RACE",
+    0
+  ],
+  [
+    16.37,
+    "runone",
+    "CLIENT > SERVER",
+    0
+  ],
+  [
+    17.82,
+    "wire",
+    "",
+    0
+  ],
+  [
+    19.44,
+    "fastwire",
+    "",
+    0
+  ],
+  [
+    20.5,
+    "replay",
+    "",
+    0
+  ],
+  [
+    22.29,
+    "scoreboard",
+    "",
+    0
+  ],
+  [
+    23.23,
+    "glow",
+    "",
+    0
+  ],
+  [
+    25.02,
+    "glance",
+    "NETWORK LAG",
+    0
+  ],
+  [
+    26.29,
+    "smooth",
+    "YOUR CLIENT",
+    0
+  ],
+  [
+    27.8,
+    "reach",
+    "200 FPS",
+    0.16
+  ],
+  [
+    29.14,
+    "chair",
+    "SMOOTH SCREEN",
+    0.18
+  ],
+  [
+    30.11,
+    "lose",
+    "HE STILL WINS",
+    0
+  ],
+  [
+    31.11,
+    "slowgame",
+    "BOTH WAIT",
+    0
+  ],
+  [
+    33.23,
+    "goat",
+    "",
+    0
+  ],
+  [
+    34.48,
+    "slowgame",
+    "SLOW TICKS",
+    1.55
+  ],
+  [
+    35.57,
+    "judge",
+    "SERVER LAG",
+    0.25
+  ],
+  [
+    36.77,
+    "runone",
+    "SHARED WORLD",
+    0
+  ],
+  [
+    38.52,
+    "fix",
+    "BACK TO 20 TPS",
+    0
+  ],
+  [
+    39.92,
+    "lighton",
+    "RED WINS!",
+    0
+  ],
+  [
+    41.29,
+    "won",
+    "+1 DIAMOND",
+    0
+  ],
+  [
+    42.47,
+    "angry",
+    "REMATCH!",
+    0
+  ],
+  [
+    43.79,
+    "carry",
+    "",
+    0
+  ],
+  [
+    45.61,
+    "ask",
+    "",
+    0
+  ],
+  [
+    46.89,
+    "answer",
+    "",
+    0.06
+  ],
+  [
+    48.76,
+    "reveal",
+    "",
+    0
+  ]
+]
