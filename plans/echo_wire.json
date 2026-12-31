@@ -1,0 +1,851 @@
+{
+  "name": "echo_wire",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 3560",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-9 ~-6 ~-10 ~9 ~5 ~12 air",
+    "fill ~-8 ~-4 ~-8 ~8 ~-4 ~12 smooth_sandstone",
+    "fill ~-9 ~-4 ~-9 ~9 ~3 ~-9 cut_sandstone",
+    "fill ~-9 ~-4 ~11 ~9 ~5 ~12 cut_sandstone",
+    "fill ~-8 ~-4 ~10 ~-8 ~1 ~10 chiseled_sandstone",
+    "setblock ~-8 ~2 ~10 lantern",
+    "fill ~-4 ~-4 ~10 ~-4 ~1 ~10 chiseled_sandstone",
+    "setblock ~-4 ~2 ~10 lantern",
+    "fill ~0 ~-4 ~10 ~0 ~1 ~10 chiseled_sandstone",
+    "setblock ~0 ~2 ~10 lantern",
+    "fill ~4 ~-4 ~10 ~4 ~1 ~10 chiseled_sandstone",
+    "setblock ~4 ~2 ~10 lantern",
+    "fill ~8 ~-4 ~10 ~8 ~1 ~10 chiseled_sandstone",
+    "setblock ~8 ~2 ~10 lantern",
+    "fill ~-1 ~-3 ~-1 ~1 ~-3 ~1 tnt",
+    "fill ~0 ~-2 ~0 ~0 ~-2 ~0 blue_terracotta",
+    "setblock ~0 ~-1 ~0 stone_pressure_plate"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        -1.64,
+        -3,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        16,
+        0,
+        -14
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with diamond_pickaxe"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "!face tag:red 0 0"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "!crack -1 -3 -1 6"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "setblock ~-1 ~-3 ~-1 air"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "particle block tnt ~-1 ~-2.45 ~-1 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 10,
+      "cmd": [
+        "!crack 0 -3 -1 6"
+      ]
+    },
+    {
+      "t": 13,
+      "cmd": [
+        "setblock ~0 ~-3 ~-1 air"
+      ]
+    },
+    {
+      "t": 13,
+      "cmd": [
+        "particle block tnt ~0 ~-2.45 ~-1 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 15,
+      "cmd": [
+        "!crack 1 -3 -1 6"
+      ]
+    },
+    {
+      "t": 18,
+      "cmd": [
+        "setblock ~1 ~-3 ~-1 air"
+      ]
+    },
+    {
+      "t": 18,
+      "cmd": [
+        "particle block tnt ~1 ~-2.45 ~-1 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 20,
+      "cmd": [
+        "!crack -1 -3 0 6"
+      ]
+    },
+    {
+      "t": 23,
+      "cmd": [
+        "setblock ~-1 ~-3 ~0 air"
+      ]
+    },
+    {
+      "t": 23,
+      "cmd": [
+        "particle block tnt ~-1 ~-2.45 ~0 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 25,
+      "cmd": [
+        "!crack 0 -3 0 6"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "setblock ~0 ~-3 ~0 air"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "particle block tnt ~0 ~-2.45 ~0 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 30,
+      "cmd": [
+        "!crack 1 -3 0 6"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "setblock ~1 ~-3 ~0 air"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "particle block tnt ~1 ~-2.45 ~0 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 35,
+      "cmd": [
+        "!crack -1 -3 1 6"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "setblock ~-1 ~-3 ~1 air"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "particle block tnt ~-1 ~-2.45 ~1 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "!crack 0 -3 1 6"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "setblock ~0 ~-3 ~1 air"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "particle block tnt ~0 ~-2.45 ~1 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "!crack 1 -3 1 6"
+      ]
+    },
+    {
+      "t": 48,
+      "cmd": [
+        "setblock ~1 ~-3 ~1 air"
+      ]
+    },
+    {
+      "t": 48,
+      "cmd": [
+        "particle block tnt ~1 ~-2.45 ~1 0.23 .27 0.23 .047 13 force"
+      ]
+    },
+    {
+      "t": 51,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with tnt"
+      ]
+    },
+    {
+      "t": 51,
+      "cmd": [
+        "!path tag:red 28 -1.64 -3 0 -2 -3 2 -1.4 -3 6.6"
+      ]
+    },
+    {
+      "t": 76,
+      "cmd": [
+        "setblock ~-1 ~-3 ~8 tnt"
+      ]
+    },
+    {
+      "t": 78,
+      "cmd": [
+        "setblock ~-1 ~-2 ~8 tnt"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "setblock ~-1 ~-1 ~8 tnt"
+      ]
+    },
+    {
+      "t": 82,
+      "cmd": [
+        "setblock ~0 ~-3 ~8 tnt"
+      ]
+    },
+    {
+      "t": 84,
+      "cmd": [
+        "setblock ~0 ~-2 ~8 tnt"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "setblock ~0 ~-1 ~8 tnt"
+      ]
+    },
+    {
+      "t": 88,
+      "cmd": [
+        "setblock ~1 ~-3 ~8 tnt"
+      ]
+    },
+    {
+      "t": 90,
+      "cmd": [
+        "setblock ~1 ~-2 ~8 tnt"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "setblock ~1 ~-1 ~8 tnt"
+      ]
+    },
+    {
+      "t": 97,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with redstone"
+      ]
+    },
+    {
+      "t": 99,
+      "cmd": [
+        "setblock ~0 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 100,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~0 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 102,
+      "cmd": [
+        "setblock ~0 ~-3 ~1 redstone_wire"
+      ]
+    },
+    {
+      "t": 103,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~1 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 105,
+      "cmd": [
+        "setblock ~0 ~-3 ~2 redstone_wire"
+      ]
+    },
+    {
+      "t": 106,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~2 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 108,
+      "cmd": [
+        "setblock ~0 ~-3 ~3 redstone_wire"
+      ]
+    },
+    {
+      "t": 109,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~3 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 111,
+      "cmd": [
+        "setblock ~0 ~-3 ~4 redstone_wire"
+      ]
+    },
+    {
+      "t": 112,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~4 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 114,
+      "cmd": [
+        "setblock ~0 ~-3 ~5 redstone_wire"
+      ]
+    },
+    {
+      "t": 115,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~5 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 117,
+      "cmd": [
+        "setblock ~0 ~-3 ~6 redstone_wire"
+      ]
+    },
+    {
+      "t": 118,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~6 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 120,
+      "cmd": [
+        "setblock ~0 ~-3 ~7 redstone_wire"
+      ]
+    },
+    {
+      "t": 121,
+      "cmd": [
+        "particle block redstone_block ~0 ~-2.94 ~7 0.09 .27 0.09 .047 3 force"
+      ]
+    },
+    {
+      "t": 124,
+      "cmd": [
+        "setblock ~1 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 124,
+      "cmd": [
+        "setblock ~-1 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 127,
+      "cmd": [
+        "setblock ~2 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 127,
+      "cmd": [
+        "setblock ~-2 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 130,
+      "cmd": [
+        "setblock ~3 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 130,
+      "cmd": [
+        "setblock ~-3 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 133,
+      "cmd": [
+        "setblock ~4 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 133,
+      "cmd": [
+        "setblock ~-4 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 136,
+      "cmd": [
+        "setblock ~5 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 136,
+      "cmd": [
+        "setblock ~-5 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 139,
+      "cmd": [
+        "setblock ~6 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 139,
+      "cmd": [
+        "setblock ~-6 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 142,
+      "cmd": [
+        "setblock ~7 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 142,
+      "cmd": [
+        "setblock ~-7 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 145,
+      "cmd": [
+        "setblock ~8 ~-3 ~0 repeater[facing=west,delay=4]"
+      ]
+    },
+    {
+      "t": 145,
+      "cmd": [
+        "setblock ~-8 ~-3 ~0 redstone_wire"
+      ]
+    },
+    {
+      "t": 147,
+      "cmd": [
+        "setblock ~8 ~-3 ~1 dropper[facing=south]"
+      ]
+    },
+    {
+      "t": 98,
+      "cmd": [
+        "!path tag:red 35 -1.4 -3 6.6 -1.58 -3 2 0 -3 1.4"
+      ]
+    },
+    {
+      "t": 134,
+      "cmd": [
+        "!path tag:red 27 0 -3 1.4 3 -3 1.77 7.03 -3 1.95"
+      ]
+    },
+    {
+      "t": 164,
+      "cmd": [
+        "!face tag:red 8 1"
+      ]
+    },
+    {
+      "t": 157,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with player_head"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [],
+  "cameras": [
+    {
+      "name": "underside",
+      "from": 1,
+      "to": 30,
+      "keys": [
+        {
+          "t": 1,
+          "pos": [
+            3.72,
+            -0.26,
+            1.71
+          ],
+          "look": [
+            0.14,
+            -1.65,
+            -0.03
+          ],
+          "fov": 79
+        },
+        {
+          "t": 30,
+          "pos": [
+            1.11,
+            -1.61,
+            2.19
+          ],
+          "look": [
+            0,
+            -1.83,
+            -0.03
+          ],
+          "fov": 79
+        }
+      ]
+    },
+    {
+      "name": "strip",
+      "from": 4,
+      "to": 50,
+      "keys": [
+        {
+          "t": 4,
+          "pos": [
+            1.71,
+            2.51,
+            2
+          ],
+          "look": [
+            0.04,
+            -2.14,
+            0.16
+          ],
+          "fov": 82
+        },
+        {
+          "t": 50,
+          "pos": [
+            0.05,
+            1.4,
+            2.78
+          ],
+          "look": [
+            0,
+            -2.6,
+            0
+          ],
+          "fov": 82
+        }
+      ]
+    },
+    {
+      "name": "relocate",
+      "from": 51,
+      "to": 88,
+      "keys": [
+        {
+          "t": 51,
+          "pos": [
+            2.74,
+            -0.83,
+            4.56
+          ],
+          "look": [
+            -1.8,
+            -2,
+            0
+          ],
+          "fov": 86
+        },
+        {
+          "t": 88,
+          "pos": [
+            2.23,
+            -1.41,
+            5.12
+          ],
+          "look": [
+            -0.72,
+            -1.74,
+            7.13
+          ],
+          "fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pack",
+      "from": 72,
+      "to": 97,
+      "keys": [
+        {
+          "t": 72,
+          "pos": [
+            -0.14,
+            -1.41,
+            4.48
+          ],
+          "look": [
+            0,
+            -1.63,
+            7.96
+          ],
+          "fov": 85
+        },
+        {
+          "t": 97,
+          "pos": [
+            2.31,
+            -0.61,
+            5.71
+          ],
+          "look": [
+            0,
+            -1.44,
+            7.98
+          ],
+          "fov": 85
+        }
+      ]
+    },
+    {
+      "name": "dust",
+      "from": 96,
+      "to": 124,
+      "keys": [
+        {
+          "t": 96,
+          "pos": [
+            0.54,
+            1.53,
+            1.92
+          ],
+          "look": [
+            0,
+            -2.69,
+            0.68
+          ],
+          "fov": 85
+        },
+        {
+          "t": 124,
+          "pos": [
+            0.88,
+            0.75,
+            8.93
+          ],
+          "look": [
+            0,
+            -2.52,
+            6.44
+          ],
+          "fov": 85
+        }
+      ]
+    },
+    {
+      "name": "timers",
+      "from": 119,
+      "to": 150,
+      "keys": [
+        {
+          "t": 119,
+          "pos": [
+            1.57,
+            0.69,
+            1.91
+          ],
+          "look": [
+            1.7,
+            -2.94,
+            0
+          ],
+          "fov": 86
+        },
+        {
+          "t": 150,
+          "pos": [
+            8.17,
+            0.29,
+            2.69
+          ],
+          "look": [
+            7.08,
+            -2.64,
+            0
+          ],
+          "fov": 86
+        }
+      ]
+    },
+    {
+      "name": "dropper",
+      "from": 143,
+      "to": 173,
+      "keys": [
+        {
+          "t": 143,
+          "pos": [
+            6.04,
+            -1.28,
+            3.32
+          ],
+          "look": [
+            7.89,
+            -2.54,
+            1.1
+          ],
+          "fov": 79
+        },
+        {
+          "t": 173,
+          "pos": [
+            8.8,
+            -1.65,
+            3.69
+          ],
+          "look": [
+            7.52,
+            -2.17,
+            1.47
+          ],
+          "fov": 79
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 3560
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "name": "echo_practice",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png",
+      "blue": "../skins/girl.png"
+    }
+  },
+  "setup": [
+    "time set 3680",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-21 ~-1 ~-18 ~21 ~-1 ~18 sandstone",
+    "fill ~-8 ~0 ~-12 ~-8 ~0 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~-9 ~12 ~0 ~-9 smooth_sandstone",
+    "fill ~8 ~0 ~-12 ~8 ~0 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~9 ~12 ~0 ~9 smooth_sandstone",
+    "fill ~-9 ~0 ~-12 ~-9 ~1 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~-10 ~12 ~1 ~-10 smooth_sandstone",
+    "fill ~9 ~0 ~-12 ~9 ~1 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~10 ~12 ~1 ~10 smooth_sandstone",
+    "fill ~-10 ~0 ~-12 ~-10 ~2 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~-11 ~12 ~2 ~-11 smooth_sandstone",
+    "fill ~10 ~0 ~-12 ~10 ~2 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~11 ~12 ~2 ~11 smooth_sandstone",
+    "fill ~-11 ~0 ~-12 ~-11 ~3 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~-12 ~12 ~3 ~-12 smooth_sandstone",
+    "fill ~11 ~0 ~-12 ~11 ~3 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~12 ~12 ~3 ~12 smooth_sandstone",
+    "fill ~-12 ~0 ~-12 ~-12 ~4 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~-13 ~12 ~4 ~-13 smooth_sandstone",
+    "fill ~12 ~0 ~-12 ~12 ~4 ~12 cut_sandstone",
+    "fill ~-12 ~0 ~13 ~12 ~4 ~13 smooth_sandstone",
+    "fill ~-7 ~0 ~-7 ~-7 ~5 ~-7 red_sandstone",
+    "setblock ~-7 ~6 ~-7 campfire",
+    "fill ~-7 ~0 ~-8 ~-7 ~6 ~-8 chiseled_sandstone",
+    "fill ~-8 ~4 ~-8 ~-6 ~5 ~-8 red_wool",
+    "fill ~-7 ~0 ~0 ~-7 ~5 ~0 red_sandstone",
+    "setblock ~-7 ~6 ~0 campfire",
+    "fill ~0 ~0 ~-8 ~0 ~6 ~-8 chiseled_sandstone",
+    "fill ~-1 ~4 ~-8 ~1 ~5 ~-8 red_wool",
+    "fill ~-7 ~0 ~7 ~-7 ~5 ~7 red_sandstone",
+    "setblock ~-7 ~6 ~7 campfire",
+    "fill ~7 ~0 ~-8 ~7 ~6 ~-8 chiseled_sandstone",
+    "fill ~6 ~4 ~-8 ~8 ~5 ~-8 red_wool",
+    "fill ~7 ~0 ~-7 ~7 ~5 ~-7 red_sandstone",
+    "setblock ~7 ~6 ~-7 campfire",
+    "fill ~-7 ~0 ~8 ~-7 ~6 ~8 chiseled_sandstone",
+    "fill ~-8 ~4 ~8 ~-6 ~5 ~8 blue_wool",
+    "fill ~7 ~0 ~0 ~7 ~5 ~0 red_sandstone",
+    "setblock ~7 ~6 ~0 campfire",
+    "fill ~0 ~0 ~8 ~0 ~6 ~8 chiseled_sandstone",
+    "fill ~-1 ~4 ~8 ~1 ~5 ~8 blue_wool",
+    "fill ~7 ~0 ~7 ~7 ~5 ~7 red_sandstone",
+    "setblock ~7 ~6 ~7 campfire",
+    "fill ~7 ~0 ~8 ~7 ~6 ~8 chiseled_sandstone",
+    "fill ~6 ~4 ~8 ~8 ~5 ~8 blue_wool",
+    "fill ~-2 ~-1 ~-8 ~-2 ~-1 ~8 red_sandstone",
+    "fill ~2 ~-1 ~-8 ~2 ~-1 ~8 red_sandstone",
+    "fill ~-7 ~-1 ~0 ~7 ~-1 ~0 quartz_block"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        -1,
+        0,
+        -5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        16,
+        0,
+        -14
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "blue",
+      "at": [
+        2,
+        0,
+        -0.42
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=blue,limit=1]",
+        "data merge entity @e[tag=blue,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=blue,limit=1] weapon.mainhand with diamond_sword"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "!walkmob tag:red -0.1 1 0.206"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "!walkmob tag:blue 0.17 1.45 0.14"
+      ]
+    },
+    {
+      "t": 19,
+      "cmd": [
+        "!face tag:blue -1 -1"
+      ]
+    },
+    {
+      "t": 29,
+      "cmd": [
+        "!path tag:red 12 -0.17 0 0.55 -0.18 0.39 -0.25 -0.2 0 -1.13"
+      ]
+    },
+    {
+      "t": 29,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 30,
+      "cmd": [
+        "particle crit ~-0.14 ~1 ~0.58 0.32 .27 0.32 .047 24 force"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "particle poof ~-0.22 ~0.79 ~-1.13 0.44 .27 0.44 .047 34 force"
+      ]
+    },
+    {
+      "t": 39,
+      "cmd": [
+        "effect give @e[tag=red,limit=1] invisibility 9 0 true"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "summon item ~-0.18 ~0.23 ~-1.11 {Tags:[\"face\"],NoGravity:1b,PickupDelay:32767s,Item:{id:\"minecraft:player_head\",count:1}}"
+      ]
+    },
+    {
+      "t": 41,
+      "cmd": [
+        "!face tag:blue 0 -2"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "!walkmob tag:blue 0 -1 0.13"
+      ]
+    },
+    {
+      "t": 66,
+      "cmd": [
+        "kill @e[tag=face]"
+      ]
+    },
+    {
+      "t": 66,
+      "cmd": [
+        "item replace entity @e[tag=blue,limit=1] weapon.mainhand with player_head"
+      ]
+    },
+    {
+      "t": 72,
+      "cmd": [
+        "tp @e[tag=red,limit=1] ~0 ~0 ~-5",
+        "effect clear @e[tag=red,limit=1]"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "particle end_rod ~0 ~1 ~-5 0.35 .27 0.35 .047 27 force"
+      ]
+    },
+    {
+      "t": 78,
+      "cmd": [
+        "!walkmob tag:red -1 2 0.185"
+      ]
+    },
+    {
+      "t": 86,
+      "cmd": [
+        "!face tag:blue -2 4"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [],
+  "cameras": [
+    {
+      "name": "arena",
+      "from": 2,
+      "to": 31,
+      "keys": [
+        {
+          "t": 2,
+          "pos": [
+            5.1,
+            6.65,
+            2.4
+          ],
+          "look": [
+            0,
+            0.5,
+            -2.91
+          ],
+          "fov": 89
+        },
+        {
+          "t": 31,
+          "pos": [
+            5.4,
+            2.62,
+            3.43
+          ],
+          "look": [
+            0,
+            0.83,
+            0.14
+          ],
+          "fov": 89
+        }
+      ]
+    },
+    {
+      "name": "oldHit",
+      "from": 18,
+      "to": 43,
+      "keys": [
+        {
+          "t": 18,
+          "pos": [
+            3.6,
+            1.48,
+            -1.92
+          ],
+          "look": [
+            0,
+            1,
+            0.05
+          ],
+          "fov": 85
+        },
+        {
+          "t": 43,
+          "pos": [
+            2.71,
+            0.81,
+            0.93
+          ],
+          "look": [
+            0,
+            0.76,
+            -0.42
+          ],
+          "fov": 85
+        }
+      ]
+    },
+    {
+      "name": "respawn",
+      "from": 64,
+      "to": 101,
+      "keys": [
+        {
+          "t": 64,
+          "pos": [
+            1.6,
+            1.87,
+            -1.47
+          ],
+          "look": [
+            0,
+            1.24,
+            -4.76
+          ],
+          "fov": 77
+        },
+        {
+          "t": 101,
+          "pos": [
+            0.8,
+            1.17,
+            2.98
+          ],
+          "look": [
+            -0.9,
+            0.89,
+            -0.35
+          ],
+          "fov": 77
+        }
+      ]
+    },
+    {
+      "name": "itemDrop",
+      "from": 36,
+      "to": 64,
+      "keys": [
+        {
+          "t": 36,
+          "pos": [
+            -1.68,
+            0.91,
+            -2.61
+          ],
+          "look": [
+            0,
+            0.58,
+            -1.06
+          ],
+          "fov": 66
+        },
+        {
+          "t": 64,
+          "pos": [
+            0.92,
+            0.66,
+            -2.79
+          ],
+          "look": [
+            -0.1,
+            0.4,
+            -1.14
+          ],
+          "fov": 66
+        }
+      ]
+    },
+    {
+      "name": "keepLoot",
+      "from": 65,
+      "to": 94,
+      "keys": [
+        {
+          "t": 65,
+          "pos": [
+            1.42,
+            0.82,
+            1.16
+          ],
+          "look": [
+            0.16,
+            1.13,
+            -0.88
+          ],
+          "fov": 68
+        },
+        {
+          "t": 94,
+          "pos": [
+            0.86,
+            1.28,
+            1.07
+          ],
+          "look": [
+            0.09,
+            1.31,
+            -1
+          ],
+          "fov": 68
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 3680
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
