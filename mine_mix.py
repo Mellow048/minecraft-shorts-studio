@@ -69,7 +69,7 @@ def main():
     # Gentle musical ducking (never buries it!): 0.85 during speech (~ -21.8 dBFS), 1.45 between/ending (~ -17 dBFS)
     duck = 1.25 - 0.40 * np.clip(venv, 0.0, 1.0)
     for j,(_,angle,*_) in enumerate(edits):
-        if j+1<len(edits) and angle in ('whatBack','mad','evidence','gotcha','intact','stop','official','vanishRed','type','witness','fuse','bounty','whoPaid','buyer','strip','dropper'):
+        if j+1<len(edits) and angle in ('whatBack','mad','evidence','gotcha','intact','stop','official','freeFall','burning','seed'):
             lo=int(edits[j][0]*SR)
             hi=int(edits[j+1][0]*SR)
             duck[lo:hi]*=.57
@@ -120,7 +120,7 @@ def main():
             left=edits[i][3]*20;right=edits[i][4]*20
             if left<=t<=right:add((t-left)/(right-left),key,g,rate,length)
 
-        if angle in ('rich','woods','follow','left','eyeFloor','crowd'):
+        if angle in ('rich','woods','follow','left','eyeFloor'):
             key='step/grass1' if angle=='woods' else 'step/stone2'
             for n in range(2):add(.13+.45*n,key,.2,1+.06*n,.22)
         if angle=='barely':add(.07,'random/anvil_use',.25,1.4,.41)
@@ -130,12 +130,15 @@ def main():
             for t in (70,76,82):event(t,'random/pop',.32,1.16)
         if angle=='mineIn':
             for t in [30,39,51]:event(t,'dig/stone2',.32,1.14,.36)
-        if angle=='gemHit':
-            event(79,'dig/stone2',.39)
+        if angle=='lastOfMany':
+            event(19,'dig/stone2',.39)
+            event(24,'random/pop',.27,1.19)
+        if angle=='revealPick':
+            event(45,'dig/stone2',.39)
             
-            event(83,'random/orb',.41,1.26)
-        if angle=='hiddenGems':add(.03,'random/click',.38,.82)
-        if angle=='wagerTen':add(.22,'random/chestopen',.28,1.12,.46)
+            event(53,'random/orb',.41,1.26)
+        if angle=='seeInside':add(.03,'random/click',.38,.82)
+        if angle=='wagerTen':add(.16,'random/click',.27,1.12,.24)
         if angle in ('tied','nineToo'):event(15,'dig/stone1',.39)
         if angle=='timeLeft':add(.12,'random/click',.27)
         if angle=='seed':event(25,'dig/stone2',.45,.83)

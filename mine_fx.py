@@ -16,10 +16,10 @@ def motion(im,clip,tick,phase,real,text,icon,sign):
         text(im,words,397,y,min(4.8,468/(6.61*len(words))),'#68ffff')
     def chat(who,words,y=212):
         label('<'+who+'> '+words,y,'#fffef8' if who=='Max' else '#ffe369')
-    if clip in ('rich','flex') and real<3:count('diamond','24 DIAMONDS')
+    if clip in ('lastOfMany','twentyFour'):count('diamond','24 DIAMONDS')
     if clip=='three':count('iron_ingot','3 IRON')
     if clip=='lucky':chat('Max','Just lucky')
-    if clip in ('blocked','rockView'):sign(im,'NORMAL VIEW',173)
+    if clip in ('blocked','wallBefore'):sign(im,'NORMAL VIEW',173)
     if clip in ('counter','students'):count('diamond','3 PER LESSON')
     if clip=='gut' and real>20.78:chat('Max','Follow your gut')
     if clip=='wagerTen':count('diamond','FIRST TO 10')
