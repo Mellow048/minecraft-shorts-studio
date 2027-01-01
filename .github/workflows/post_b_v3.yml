@@ -1,4 +1,4 @@
-name: Cut and review Mining Lessons
+name: Cut and review The Witness Rails
 on:
   workflow_dispatch:
     inputs:
@@ -40,9 +40,16 @@ jobs:
           gh run download "$VOICE_RUN" -n Brian -D voice
           cp voice/short.mp3 voice/b.mp3
           cp voice/short.json voice/b.json
-          for take in $RUNS; do
-            [[ "$take" =~ ^[0-9]+$ ]]
-            gh run download "$take" -D "raw/$take"
+          cp voice/b.json voice/original.json
+          mkdir -p result
+          read -r original pickups aim feet carts alt line <<< "$RUNS"
+          gh run download "$line" -n Brian -D midvoice
+          cp midvoice/short.* voice/
+          cp midvoice/short.* result/
+          for take in "$original" "$pickups" "$aim" "$feet" "$carts" "$alt"; do
+            if [[ "$take" != 0 ]]; then
+              gh run download "$take" -D raw/"$take"
+            fi
           done
           python3 - <<'PY'
           import hashlib, json, urllib.request as net, zipfile, io
@@ -60,10 +67,10 @@ jobs:
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
               Path('items').mkdir(exist_ok=True)
-              for n,kind in [(q,'item') for q in ('iron_ingot','coal','glass_bottle','emerald','name_tag','spectral_arrow','diamond','iron_chestplate','iron_sword','iron_boots','golden_apple','ender_pearl','redstone','repeater')]+[('diamond_block','block')]:
+              for n,kind in [(q,'item') for q in ('glass_bottle','emerald','name_tag','spectral_arrow','diamond','iron_chestplate','iron_sword','iron_boots','golden_apple','ender_pearl','redstone','repeater')]+[('diamond_block','block')]:
                   Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
-          txt = Path('mine_mix.py').read_text()
+          txt = Path('rail_mix.py').read_text()
           for k, v in res.items():
               if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
               short = k[17:-4]
@@ -75,29 +82,29 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result/plans
-          cp plans/mine_*.json result/plans/
-          cp max_take.txt result/
-          python3 mine_tempo.py
-          python3 mine_cut.py
-          cp mine_edl.json result/
+          cp plans/echo*.json plans/proof*.json plans/rail_*.json result/plans/
+          cp rail_take.txt result/
+          python3 rail_tempo.py
+          python3 rail_cut.py
+          cp rail_edl.json result/
           cp voice/b.json result/words.json
-          python3 mine_mix.py
-          python3 mine_edit.py
+          python3 rail_mix.py
+          python3 rail_edit.py
           python3 - <<'PY'
           import json, subprocess
-          takes = json.load(open('mine_edl.json'))
+          takes = json.load(open('rail_edl.json'))
           for i in range(0,len(takes),4):
               t=takes[i][0]
-              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/MiningLessons.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/TheWitnessRails.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
           PY
-          python3 mine_qa.py
-          ffmpeg -loglevel error -y -i result/MiningLessons.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
-          ffmpeg -loglevel error -sseof -5 -y -i result/MiningLessons.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
-          find raw -name 'mine_*.jpg' -exec cp {} result/ \;
+          python3 rail_qa.py
+          ffmpeg -loglevel error -y -i result/TheWitnessRails.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
+          ffmpeg -loglevel error -sseof -5 -y -i result/TheWitnessRails.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
+          find raw -name 'rail_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mining
+          name: rails
           if-no-files-found: error
           path: result/
           retention-days: 5
