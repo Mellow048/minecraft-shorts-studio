@@ -1,0 +1,492 @@
+{
+  "name": "mine_switch",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 3200",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-11 ~-13 ~-8 ~11 ~5 ~9 deepslate",
+    "fill ~-6 ~0 ~-2 ~6 ~3 ~2 air",
+    "fill ~-3 ~-9 ~-2 ~3 ~-6 ~2 air",
+    "fill ~-3 ~-10 ~-2 ~3 ~-10 ~2 lava",
+    "setblock ~-2 ~-9 ~-2 magma_block",
+    "setblock ~-2 ~0 ~-2 torch",
+    "setblock ~-2 ~-6 ~0 glowstone",
+    "setblock ~2 ~-9 ~-2 magma_block",
+    "setblock ~2 ~0 ~-2 torch",
+    "setblock ~2 ~-6 ~0 glowstone",
+    "setblock ~-3 ~-3 ~0 tuff",
+    "setblock ~1 ~-5 ~0 tuff",
+    "setblock ~3 ~-2 ~0 tuff",
+    "setblock ~-2 ~-5 ~0 tuff",
+    "setblock ~2 ~-11 ~0 tuff",
+    "setblock ~-1 ~-12 ~0 tuff",
+    "setblock ~1 ~-2 ~0 tuff",
+    "setblock ~-2 ~-8 ~-3 deepslate_redstone_ore",
+    "setblock ~2 ~-9 ~-3 deepslate_gold_ore",
+    "setblock ~0 ~-11 ~0 deepslate_diamond_ore",
+    "fill ~-6 ~-12 ~1 ~6 ~4 ~9 air",
+    "fill ~-6 ~-12 ~9 ~6 ~4 ~9 deepslate",
+    "fill ~-3 ~-10 ~-2 ~3 ~-10 ~0 obsidian",
+    "setblock ~0 ~-11 ~0 deepslate_diamond_ore"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        8,
+        0,
+        2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        0.5,
+        -9,
+        0.5
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.head with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with iron_pickaxe"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_pickaxe"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "effect give @e[tag=red,limit=1] invisibility 60 0 true"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with diamond_pickaxe"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "!face tag:sweat 0 4"
+      ]
+    },
+    {
+      "t": 14,
+      "cmd": [
+        "!slash tag:sweat"
+      ]
+    },
+    {
+      "t": 24,
+      "cmd": [
+        "!slash tag:sweat"
+      ]
+    },
+    {
+      "t": 48,
+      "cmd": [
+        "setblock ~0 ~-11 ~0 deepslate_coal_ore"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "particle block deepslate_diamond_ore ~0.5 ~-10.53 ~1.1 0.24 .27 0.24 .047 22 force"
+      ]
+    },
+    {
+      "t": 69,
+      "cmd": [
+        "!face tag:sweat 4 1.15"
+      ]
+    },
+    {
+      "t": 79,
+      "cmd": [
+        "!face tag:sweat -3 1.24"
+      ]
+    },
+    {
+      "t": 96,
+      "cmd": [
+        "!face tag:sweat 0 4"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [],
+  "cameras": [
+    {
+      "name": "surface",
+      "from": 5,
+      "to": 32,
+      "keys": [
+        {
+          "t": 5,
+          "pos": [
+            0.2,
+            -7.16,
+            2.2
+          ],
+          "look": [
+            0.5,
+            -9.77,
+            0.46
+          ],
+          "fov": 95
+        },
+        {
+          "t": 32,
+          "pos": [
+            0.39,
+            -7.54,
+            1.92
+          ],
+          "look": [
+            0.5,
+            -9.77,
+            0.46
+          ],
+          "fov": 95
+        }
+      ]
+    },
+    {
+      "name": "behindLava",
+      "from": 7,
+      "to": 33,
+      "keys": [
+        {
+          "t": 7,
+          "pos": [
+            0.01,
+            -9.33,
+            3.07
+          ],
+          "look": [
+            0.5,
+            -9.87,
+            0.53
+          ],
+          "fov": 79
+        },
+        {
+          "t": 33,
+          "pos": [
+            0.41,
+            -9.79,
+            2.73
+          ],
+          "look": [
+            0.5,
+            -9.87,
+            0.53
+          ],
+          "fov": 79
+        }
+      ]
+    },
+    {
+      "name": "swap",
+      "from": 28,
+      "to": 74,
+      "keys": [
+        {
+          "t": 28,
+          "pos": [
+            -0.2,
+            -10.61,
+            2.89
+          ],
+          "look": [
+            0.5,
+            -10.24,
+            0.5
+          ],
+          "fov": 70
+        },
+        {
+          "t": 74,
+          "pos": [
+            0.54,
+            -10.32,
+            1.76
+          ],
+          "look": [
+            0.5,
+            -10.54,
+            0.5
+          ],
+          "fov": 70
+        }
+      ]
+    },
+    {
+      "name": "stop",
+      "from": 65,
+      "to": 96,
+      "keys": [
+        {
+          "t": 65,
+          "pos": [
+            -0.31,
+            -8.16,
+            2.39
+          ],
+          "look": [
+            0.49,
+            -7.78,
+            0.5
+          ],
+          "fov": 81
+        },
+        {
+          "t": 96,
+          "pos": [
+            0.96,
+            -7.59,
+            2.04
+          ],
+          "look": [
+            0.49,
+            -7.78,
+            0.5
+          ],
+          "fov": 81
+        }
+      ]
+    },
+    {
+      "name": "mad",
+      "from": 98,
+      "to": 145,
+      "keys": [
+        {
+          "t": 98,
+          "pos": [
+            1.15,
+            -7.84,
+            2.54
+          ],
+          "look": [
+            0.5,
+            -7.61,
+            0.5
+          ],
+          "fov": 73
+        },
+        {
+          "t": 145,
+          "pos": [
+            0.41,
+            -7.53,
+            1.63
+          ],
+          "look": [
+            0.5,
+            -7.61,
+            0.5
+          ],
+          "fov": 73
+        }
+      ]
+    },
+    {
+      "name": "floorIntact",
+      "from": 94,
+      "to": 138,
+      "keys": [
+        {
+          "t": 94,
+          "pos": [
+            0.5,
+            -10.29,
+            3.75
+          ],
+          "look": [
+            0.5,
+            -9.55,
+            0.41
+          ],
+          "fov": 84
+        },
+        {
+          "t": 138,
+          "pos": [
+            0.4,
+            -9.76,
+            3
+          ],
+          "look": [
+            0.5,
+            -9.44,
+            0.5
+          ],
+          "fov": 84
+        }
+      ]
+    },
+    {
+      "name": "through",
+      "from": 132,
+      "to": 171,
+      "keys": [
+        {
+          "t": 132,
+          "pos": [
+            0.5,
+            -10.55,
+            1.74
+          ],
+          "look": [
+            0.5,
+            -10.38,
+            0.49
+          ],
+          "fov": 78
+        },
+        {
+          "t": 171,
+          "pos": [
+            0.5,
+            -8.57,
+            2.83
+          ],
+          "look": [
+            0.5,
+            -8.09,
+            0.5
+          ],
+          "fov": 78
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 3200
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
