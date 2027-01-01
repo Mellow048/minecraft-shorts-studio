@@ -5,7 +5,7 @@ async def narrate(name):
     script=Path(name+".txt").read_text().strip().replace("\n"," ")
     for i in range(3):
         try:
-            stream=edge_tts.Communicate(script,DEFAULT_VOICE,rate="+24%",boundary="WordBoundary")
+            stream=edge_tts.Communicate(script,DEFAULT_VOICE,rate="+12%",boundary="WordBoundary")
             timing=[]
             buf=bytearray()
             async for chunk in stream.stream():
