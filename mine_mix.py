@@ -122,7 +122,7 @@ def main():
 
         if angle in ('rich','woods','follow','left','eyeFloor'):
             key='step/grass1' if angle=='woods' else 'step/stone2'
-            for n in range(2):add(.13+.45*n,key,.2,1+.06*n,.22)
+            for stride in range(2):add(.13+.45*stride,key,.2,1+.06*stride,.22)
         if angle=='barely':add(.07,'random/anvil_use',.25,1.4,.41)
         if angle=='flex':add(.14,'random/orb',.32,1.16)
         if angle=='village':add(.24,'random/levelup',.31,1.19,.84)
@@ -159,6 +159,7 @@ def main():
             subs[key]='random/pop'
             key='random/pop'
         hit(t,key,gain,rate,duration)
+    assert db(sfx_bus)>-50,'Silent effect track'
     Path('result/foley.json').write_text(json.dumps(sorted(events),indent=1))
     Path('result/mix.json').write_text(json.dumps(dict(voice=db(v),music=db(bgm),effects=db(sfx_bus),hits=len(events),substitutions=subs)))
     sfx_bus = np.clip(sfx_bus, -0.78, 0.78)
