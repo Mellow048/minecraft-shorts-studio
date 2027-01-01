@@ -1,0 +1,51 @@
+name: Witness pacing pass
+on:
+  workflow_dispatch:
+    inputs:
+      master:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pace:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ inputs.master }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load master
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          gh run download "$SOURCE_RUN" -n witness -D original
+      - name: Pace after frame 240
+        run: |
+          ffmpeg -v error -i original/TheWitness.mp4 -filter_complex "
+          [0:v]split[v0][v1];
+          [v0]trim=end_frame=240,setpts=PTS-STARTPTS[intro];
+          [v1]trim=start_frame=240,settb=1/60000,setpts=(PTS-STARTPTS)*20/21,fps=60[rest];
+          [intro][rest]concat=n=2:v=1:a=0[v];
+          [0:a]asplit[a0][a1];
+          [a0]atrim=end=4.02,asetpts=PTS-STARTPTS[a];
+          [a1]atrim=start=4,asetpts=PTS-STARTPTS,atempo=1.05[b];
+          [a][b]acrossfade=d=0.02,alimiter=limit=0.87:level=0:latency=1[out]"
+          -map "[v]" -map "[out]" -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p
+          -c:a aac -b:a 256k -movflags +faststart TheWitness.mp4
+      - name: Check audio and frames
+        run: |
+          ffprobe -v error -show_entries stream=width,height,nb_frames,duration,r_frame_rate -of json TheWitness.mp4 > stats.json
+          ffmpeg -hide_banner -i TheWitness.mp4 -af ebur128=peak=true -f null - 2> meter.log
+          tail -14 meter.log > levels.txt
+          ffmpeg -v error -i TheWitness.mp4 -vf "fps=1/4,scale=120:214,tile=6x4" -frames:v 1 pacing.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pace
+          path: |
+            TheWitness.mp4
+            stats.json
+            levels.txt
+            pacing.jpg
+          retention-days: 5
