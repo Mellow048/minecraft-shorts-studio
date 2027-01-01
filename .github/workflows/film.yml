@@ -6,7 +6,7 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [proof_trueAim, proof, echo, cast, brains, brains_boat, brains_brick, brains_pit, brains_cod, brains_cat, heist, heist_steps, heist_build, heist_raid, heist_theft, heist_swarm, heist_deal, blaze, ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
+        options: [proof_stand, proof_trueAim, proof, echo, cast, brains, brains_boat, brains_brick, brains_pit, brains_cod, brains_cat, heist, heist_steps, heist_build, heist_raid, heist_theft, heist_swarm, heist_deal, blaze, ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
 permissions:
   contents: read
   actions: read
