@@ -6,7 +6,7 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [mine2, mine, proof_stand, proof_trueAim, proof, echo, cast, brains, brains_boat, brains_brick, brains_pit, brains_cod, brains_cat, heist, heist_steps, heist_build, heist_raid, heist_theft, heist_swarm, heist_deal, blaze, ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
+        options: [mine3, mine2, mine, proof_stand, proof_trueAim, proof, echo, cast, brains, brains_boat, brains_brick, brains_pit, brains_cod, brains_cat, heist, heist_steps, heist_build, heist_raid, heist_theft, heist_swarm, heist_deal, blaze, ember, tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end]
 permissions:
   contents: read
   actions: read
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        take: ${{ fromJSON(inputs.stage == 'mine2' && '["mine_turn","mine_ore","mine_score","mine_bait","mine_shaft","mine_switch","mine_typing","mine_lobby"]' || inputs.stage == 'mine' && '["mine_rich","mine_start","mine_iron","mine_class","mine_deal","mine_lesson"]' || inputs.stage == 'proof' && '["proof_alive","proof_audit","proof_deal","proof_dogs","proof_feet","proof_signal","proof_track","proof_verify","proof_yard"]' || inputs.stage == 'echo' && '["echo_trail","echo_plain","echo_river","echo_reward","echo_practice","echo_market","echo_vault","echo_search","echo_wire","echo_house"]' || inputs.stage == 'cast' && '["cast_run","cast_fall","cast_prep","cast_test","cast_proof","cast_hook"]' || inputs.stage == 'brains'  && '["brains_boat","brains_pit","brains_cod","brains_cat","brains_brick"]' || inputs.stage == 'heist' && '["heist_steps","heist_build","heist_raid","heist_theft","heist_swarm","heist_deal"]' || inputs.stage == 'blaze' && '["blaze_run","blaze_books","blaze_signal"]' || inputs.stage == 'ember'  && '["ember_run","ember_hit","ember_duel","ember_save"]' || format('["{0}"]', inputs.stage)) }}
+        take: ${{ fromJSON(inputs.stage == 'mine3' && '["mine_fresh","mine_wager","mine_signups","mine_demonstration","mine_minecart","mine_evidence"]' || inputs.stage == 'mine2' && '["mine_turn","mine_ore","mine_score","mine_bait","mine_shaft","mine_switch","mine_typing","mine_lobby"]' || inputs.stage == 'mine' && '["mine_rich","mine_start","mine_iron","mine_class","mine_deal","mine_lesson"]' || inputs.stage == 'proof' && '["proof_alive","proof_audit","proof_deal","proof_dogs","proof_feet","proof_signal","proof_track","proof_verify","proof_yard"]' || inputs.stage == 'echo' && '["echo_trail","echo_plain","echo_river","echo_reward","echo_practice","echo_market","echo_vault","echo_search","echo_wire","echo_house"]' || inputs.stage == 'cast' && '["cast_run","cast_fall","cast_prep","cast_test","cast_proof","cast_hook"]' || inputs.stage == 'brains'  && '["brains_boat","brains_pit","brains_cod","brains_cat","brains_brick"]' || inputs.stage == 'heist' && '["heist_steps","heist_build","heist_raid","heist_theft","heist_swarm","heist_deal"]' || inputs.stage == 'blaze' && '["blaze_run","blaze_books","blaze_signal"]' || inputs.stage == 'ember'  && '["ember_run","ember_hit","ember_duel","ember_save"]' || format('["{0}"]', inputs.stage)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:

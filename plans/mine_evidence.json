@@ -1,0 +1,325 @@
+{
+  "name": "mine_evidence",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 3200",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-11 ~-13 ~-8 ~11 ~5 ~9 deepslate",
+    "fill ~-6 ~0 ~-2 ~6 ~3 ~2 air",
+    "fill ~-3 ~-9 ~-2 ~3 ~-6 ~2 air",
+    "fill ~-3 ~-10 ~-2 ~3 ~-10 ~2 lava",
+    "setblock ~-2 ~-9 ~-2 magma_block",
+    "setblock ~-2 ~0 ~-2 torch",
+    "setblock ~-2 ~-6 ~0 glowstone",
+    "setblock ~2 ~-9 ~-2 magma_block",
+    "setblock ~2 ~0 ~-2 torch",
+    "setblock ~2 ~-6 ~0 glowstone",
+    "setblock ~-3 ~-3 ~0 tuff",
+    "setblock ~1 ~-5 ~0 tuff",
+    "setblock ~3 ~-2 ~0 tuff",
+    "setblock ~-2 ~-5 ~0 tuff",
+    "setblock ~2 ~-11 ~0 tuff",
+    "setblock ~-1 ~-12 ~0 tuff",
+    "setblock ~1 ~-2 ~0 tuff",
+    "setblock ~-2 ~-8 ~-3 deepslate_redstone_ore",
+    "setblock ~2 ~-9 ~-3 deepslate_gold_ore",
+    "setblock ~0 ~-11 ~0 deepslate_diamond_ore",
+    "fill ~-6 ~-12 ~1 ~6 ~4 ~9 air",
+    "fill ~-6 ~-12 ~9 ~6 ~4 ~9 deepslate",
+    "fill ~-3 ~-10 ~-2 ~3 ~-10 ~0 obsidian",
+    "setblock ~-1 ~-11 ~0 glowstone",
+    "setblock ~1 ~-11 ~0 glowstone",
+    "setblock ~0 ~-11 ~0 deepslate_diamond_ore",
+    "setblock ~0 ~-12 ~0 deepslate"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        8,
+        0,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        0.5,
+        -9,
+        0.5
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.head with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with iron_pickaxe"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_pickaxe"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "effect give @e[tag=red,limit=1] invisibility 60 0 true"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "!face tag:sweat 0.5 5"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with diamond_pickaxe"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "setblock ~0 ~-11 ~0 deepslate_coal_ore"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "particle block deepslate_diamond_ore ~0.5 ~-10.47 ~1.15 0.21 .27 0.21 .047 13 force"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [],
+  "cameras": [
+    {
+      "name": "replaceOre",
+      "from": 24,
+      "to": 76,
+      "keys": [
+        {
+          "t": 24,
+          "pos": [
+            0.42,
+            -10.42,
+            1.95
+          ],
+          "look": [
+            0.5,
+            -10.44,
+            0.5
+          ],
+          "fov": 81
+        },
+        {
+          "t": 76,
+          "pos": [
+            0.51,
+            -10.47,
+            1.81
+          ],
+          "look": [
+            0.5,
+            -10.44,
+            0.5
+          ],
+          "fov": 81
+        }
+      ]
+    },
+    {
+      "name": "evidence",
+      "from": 83,
+      "to": 132,
+      "keys": [
+        {
+          "t": 83,
+          "pos": [
+            0.5,
+            -10.1,
+            3.23
+          ],
+          "look": [
+            0.5,
+            -9.54,
+            0.48
+          ],
+          "fov": 82
+        },
+        {
+          "t": 132,
+          "pos": [
+            0.5,
+            -9.68,
+            2.84
+          ],
+          "look": [
+            0.5,
+            -9.54,
+            0.48
+          ],
+          "fov": 82
+        }
+      ]
+    },
+    {
+      "name": "intact",
+      "from": 133,
+      "to": 177,
+      "keys": [
+        {
+          "t": 133,
+          "pos": [
+            0.5,
+            -10.41,
+            2.15
+          ],
+          "look": [
+            0.5,
+            -10.42,
+            0.5
+          ],
+          "fov": 78
+        },
+        {
+          "t": 177,
+          "pos": [
+            0.43,
+            -8.25,
+            3.04
+          ],
+          "look": [
+            0.5,
+            -8.47,
+            0.48
+          ],
+          "fov": 78
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 3200
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
