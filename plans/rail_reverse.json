@@ -1,0 +1,993 @@
+{
+  "name": "rail_reverse",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 3560",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-14 ~-2 ~-28 ~16 ~-1 ~32 deepslate",
+    "fill ~-12 ~0 ~-25 ~13 ~7 ~31 stone",
+    "fill ~-5 ~0 ~-22 ~11 ~4 ~26 air",
+    "fill ~-5 ~-1 ~-22 ~11 ~-1 ~26 cobbled_deepslate",
+    "fill ~-2 ~0 ~-21 ~-2 ~4 ~-21 oak_log",
+    "setblock ~-2 ~2 ~-20 lantern",
+    "fill ~9 ~0 ~-21 ~9 ~4 ~-21 oak_log",
+    "setblock ~9 ~2 ~-20 lantern",
+    "fill ~-2 ~4 ~-21 ~9 ~4 ~-21 oak_planks",
+    "setblock ~4 ~3 ~-21 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~-21 tuff",
+    "setblock ~10 ~-1 ~-21 tuff",
+    "setblock ~3 ~-1 ~-21 tuff",
+    "fill ~-2 ~0 ~-16 ~-2 ~4 ~-16 oak_log",
+    "setblock ~-2 ~2 ~-15 lantern",
+    "fill ~9 ~0 ~-16 ~9 ~4 ~-16 oak_log",
+    "setblock ~9 ~2 ~-15 lantern",
+    "fill ~-2 ~4 ~-16 ~9 ~4 ~-16 oak_planks",
+    "setblock ~4 ~3 ~-16 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~-16 tuff",
+    "setblock ~10 ~-1 ~-16 tuff",
+    "setblock ~3 ~-1 ~-16 tuff",
+    "fill ~-2 ~0 ~-11 ~-2 ~4 ~-11 oak_log",
+    "setblock ~-2 ~2 ~-10 lantern",
+    "fill ~9 ~0 ~-11 ~9 ~4 ~-11 oak_log",
+    "setblock ~9 ~2 ~-10 lantern",
+    "fill ~-2 ~4 ~-11 ~9 ~4 ~-11 oak_planks",
+    "setblock ~4 ~3 ~-11 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~-11 tuff",
+    "setblock ~10 ~-1 ~-11 tuff",
+    "setblock ~3 ~-1 ~-11 tuff",
+    "fill ~-2 ~0 ~-6 ~-2 ~4 ~-6 oak_log",
+    "setblock ~-2 ~2 ~-5 lantern",
+    "fill ~9 ~0 ~-6 ~9 ~4 ~-6 oak_log",
+    "setblock ~9 ~2 ~-5 lantern",
+    "fill ~-2 ~4 ~-6 ~9 ~4 ~-6 oak_planks",
+    "setblock ~4 ~3 ~-6 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~-6 tuff",
+    "setblock ~10 ~-1 ~-6 tuff",
+    "setblock ~3 ~-1 ~-6 tuff",
+    "fill ~-2 ~0 ~-1 ~-2 ~4 ~-1 oak_log",
+    "setblock ~-2 ~2 ~0 lantern",
+    "fill ~9 ~0 ~-1 ~9 ~4 ~-1 oak_log",
+    "setblock ~9 ~2 ~0 lantern",
+    "fill ~-2 ~4 ~-1 ~9 ~4 ~-1 oak_planks",
+    "setblock ~4 ~3 ~-1 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~-1 tuff",
+    "setblock ~10 ~-1 ~-1 tuff",
+    "setblock ~3 ~-1 ~-1 tuff",
+    "fill ~-2 ~0 ~4 ~-2 ~4 ~4 oak_log",
+    "setblock ~-2 ~2 ~5 lantern",
+    "fill ~9 ~0 ~4 ~9 ~4 ~4 oak_log",
+    "setblock ~9 ~2 ~5 lantern",
+    "fill ~-2 ~4 ~4 ~9 ~4 ~4 oak_planks",
+    "setblock ~4 ~3 ~4 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~4 tuff",
+    "setblock ~10 ~-1 ~4 tuff",
+    "setblock ~3 ~-1 ~4 tuff",
+    "fill ~-2 ~0 ~9 ~-2 ~4 ~9 oak_log",
+    "setblock ~-2 ~2 ~10 lantern",
+    "fill ~9 ~0 ~9 ~9 ~4 ~9 oak_log",
+    "setblock ~9 ~2 ~10 lantern",
+    "fill ~-2 ~4 ~9 ~9 ~4 ~9 oak_planks",
+    "setblock ~4 ~3 ~9 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~9 tuff",
+    "setblock ~10 ~-1 ~9 tuff",
+    "setblock ~3 ~-1 ~9 tuff",
+    "fill ~-2 ~0 ~14 ~-2 ~4 ~14 oak_log",
+    "setblock ~-2 ~2 ~15 lantern",
+    "fill ~9 ~0 ~14 ~9 ~4 ~14 oak_log",
+    "setblock ~9 ~2 ~15 lantern",
+    "fill ~-2 ~4 ~14 ~9 ~4 ~14 oak_planks",
+    "setblock ~4 ~3 ~14 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~14 tuff",
+    "setblock ~10 ~-1 ~14 tuff",
+    "setblock ~3 ~-1 ~14 tuff",
+    "fill ~-2 ~0 ~19 ~-2 ~4 ~19 oak_log",
+    "setblock ~-2 ~2 ~20 lantern",
+    "fill ~9 ~0 ~19 ~9 ~4 ~19 oak_log",
+    "setblock ~9 ~2 ~20 lantern",
+    "fill ~-2 ~4 ~19 ~9 ~4 ~19 oak_planks",
+    "setblock ~4 ~3 ~19 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~19 tuff",
+    "setblock ~10 ~-1 ~19 tuff",
+    "setblock ~3 ~-1 ~19 tuff",
+    "fill ~-2 ~0 ~24 ~-2 ~4 ~24 oak_log",
+    "setblock ~-2 ~2 ~25 lantern",
+    "fill ~9 ~0 ~24 ~9 ~4 ~24 oak_log",
+    "setblock ~9 ~2 ~25 lantern",
+    "fill ~-2 ~4 ~24 ~9 ~4 ~24 oak_planks",
+    "setblock ~4 ~3 ~24 lantern[hanging=true]",
+    "setblock ~-4 ~-1 ~24 tuff",
+    "setblock ~10 ~-1 ~24 tuff",
+    "setblock ~3 ~-1 ~24 tuff",
+    "fill ~-3 ~0 ~7 ~-3 ~1 ~7 barrel",
+    "setblock ~-3 ~2 ~7 lantern",
+    "fill ~-2 ~0 ~7 ~-2 ~1 ~7 barrel",
+    "setblock ~-2 ~2 ~7 lantern",
+    "fill ~1 ~0 ~-9 ~1 ~1 ~-9 barrel",
+    "setblock ~1 ~2 ~-9 lantern",
+    "fill ~6 ~0 ~12 ~6 ~1 ~12 barrel",
+    "setblock ~6 ~2 ~12 lantern",
+    "fill ~8 ~0 ~13 ~8 ~1 ~13 barrel",
+    "setblock ~8 ~2 ~13 lantern",
+    "fill ~-1 ~0 ~14 ~-1 ~1 ~14 barrel",
+    "setblock ~-1 ~2 ~14 lantern",
+    "fill ~-1 ~0 ~-9 ~-1 ~1 ~-9 barrel",
+    "setblock ~-1 ~2 ~-9 lantern",
+    "setblock ~0 ~-1 ~-19 oak_planks",
+    "setblock ~0 ~0 ~-19 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-19 oak_planks",
+    "setblock ~7 ~0 ~-19 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-18 oak_planks",
+    "setblock ~0 ~0 ~-18 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-18 oak_planks",
+    "setblock ~7 ~0 ~-18 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-17 oak_planks",
+    "setblock ~0 ~0 ~-17 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-17 oak_planks",
+    "setblock ~7 ~0 ~-17 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-16 oak_planks",
+    "setblock ~0 ~0 ~-16 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~-16 oak_planks",
+    "setblock ~7 ~0 ~-16 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~-15 oak_planks",
+    "setblock ~0 ~0 ~-15 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-15 oak_planks",
+    "setblock ~7 ~0 ~-15 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-14 oak_planks",
+    "setblock ~0 ~0 ~-14 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-14 oak_planks",
+    "setblock ~7 ~0 ~-14 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-13 oak_planks",
+    "setblock ~0 ~0 ~-13 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-13 oak_planks",
+    "setblock ~7 ~0 ~-13 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-12 oak_planks",
+    "setblock ~0 ~0 ~-12 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~-12 oak_planks",
+    "setblock ~7 ~0 ~-12 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~-11 oak_planks",
+    "setblock ~0 ~0 ~-11 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-11 oak_planks",
+    "setblock ~7 ~0 ~-11 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-10 oak_planks",
+    "setblock ~0 ~0 ~-10 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-10 oak_planks",
+    "setblock ~7 ~0 ~-10 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-9 oak_planks",
+    "setblock ~0 ~0 ~-9 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-9 oak_planks",
+    "setblock ~7 ~0 ~-9 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-8 oak_planks",
+    "setblock ~0 ~0 ~-8 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~-8 oak_planks",
+    "setblock ~7 ~0 ~-8 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~-7 oak_planks",
+    "setblock ~0 ~0 ~-7 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-7 oak_planks",
+    "setblock ~7 ~0 ~-7 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-6 oak_planks",
+    "setblock ~0 ~0 ~-6 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-6 oak_planks",
+    "setblock ~7 ~0 ~-6 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-5 oak_planks",
+    "setblock ~0 ~0 ~-5 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-5 oak_planks",
+    "setblock ~7 ~0 ~-5 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-4 oak_planks",
+    "setblock ~0 ~0 ~-4 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~-4 oak_planks",
+    "setblock ~7 ~0 ~-4 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~-3 oak_planks",
+    "setblock ~0 ~0 ~-3 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-3 oak_planks",
+    "setblock ~7 ~0 ~-3 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-2 oak_planks",
+    "setblock ~0 ~0 ~-2 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-2 oak_planks",
+    "setblock ~7 ~0 ~-2 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~-1 oak_planks",
+    "setblock ~0 ~0 ~-1 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~-1 oak_planks",
+    "setblock ~7 ~0 ~-1 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~0 oak_planks",
+    "setblock ~0 ~0 ~0 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~0 oak_planks",
+    "setblock ~7 ~0 ~0 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~1 oak_planks",
+    "setblock ~0 ~0 ~1 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~1 oak_planks",
+    "setblock ~7 ~0 ~1 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~2 oak_planks",
+    "setblock ~0 ~0 ~2 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~2 oak_planks",
+    "setblock ~7 ~0 ~2 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~3 oak_planks",
+    "setblock ~0 ~0 ~3 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~3 oak_planks",
+    "setblock ~7 ~0 ~3 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~4 oak_planks",
+    "setblock ~0 ~0 ~4 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~4 oak_planks",
+    "setblock ~7 ~0 ~4 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~5 oak_planks",
+    "setblock ~0 ~0 ~5 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~5 oak_planks",
+    "setblock ~7 ~0 ~5 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~6 oak_planks",
+    "setblock ~0 ~0 ~6 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~6 oak_planks",
+    "setblock ~7 ~0 ~6 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~7 oak_planks",
+    "setblock ~0 ~0 ~7 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~7 oak_planks",
+    "setblock ~7 ~0 ~7 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~8 oak_planks",
+    "setblock ~0 ~0 ~8 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~8 oak_planks",
+    "setblock ~7 ~0 ~8 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~9 oak_planks",
+    "setblock ~0 ~0 ~9 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~9 oak_planks",
+    "setblock ~7 ~0 ~9 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~10 oak_planks",
+    "setblock ~0 ~0 ~10 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~10 oak_planks",
+    "setblock ~7 ~0 ~10 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~11 oak_planks",
+    "setblock ~0 ~0 ~11 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~11 oak_planks",
+    "setblock ~7 ~0 ~11 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~12 oak_planks",
+    "setblock ~0 ~0 ~12 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~12 oak_planks",
+    "setblock ~7 ~0 ~12 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~13 oak_planks",
+    "setblock ~0 ~0 ~13 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~13 oak_planks",
+    "setblock ~7 ~0 ~13 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~14 oak_planks",
+    "setblock ~0 ~0 ~14 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~14 oak_planks",
+    "setblock ~7 ~0 ~14 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~15 oak_planks",
+    "setblock ~0 ~0 ~15 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~15 oak_planks",
+    "setblock ~7 ~0 ~15 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~16 oak_planks",
+    "setblock ~0 ~0 ~16 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~16 oak_planks",
+    "setblock ~7 ~0 ~16 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~17 oak_planks",
+    "setblock ~0 ~0 ~17 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~17 oak_planks",
+    "setblock ~7 ~0 ~17 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~18 oak_planks",
+    "setblock ~0 ~0 ~18 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~18 oak_planks",
+    "setblock ~7 ~0 ~18 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~19 oak_planks",
+    "setblock ~0 ~0 ~19 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~19 oak_planks",
+    "setblock ~7 ~0 ~19 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~20 oak_planks",
+    "setblock ~0 ~0 ~20 powered_rail[shape=north_south,powered=true]",
+    "setblock ~7 ~-1 ~20 oak_planks",
+    "setblock ~7 ~0 ~20 powered_rail[shape=north_south,powered=true]",
+    "setblock ~0 ~-1 ~21 oak_planks",
+    "setblock ~0 ~0 ~21 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~21 oak_planks",
+    "setblock ~7 ~0 ~21 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~22 oak_planks",
+    "setblock ~0 ~0 ~22 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~22 oak_planks",
+    "setblock ~7 ~0 ~22 rail[shape=north_south]",
+    "setblock ~0 ~-1 ~23 oak_planks",
+    "setblock ~0 ~0 ~23 rail[shape=north_south]",
+    "setblock ~7 ~-1 ~23 oak_planks",
+    "setblock ~7 ~0 ~23 rail[shape=north_south]",
+    "setblock ~1 ~0 ~0 rail[shape=east_west]",
+    "setblock ~2 ~0 ~0 rail[shape=east_west]",
+    "setblock ~3 ~0 ~0 rail[shape=east_west]",
+    "setblock ~4 ~0 ~0 rail[shape=east_west]",
+    "setblock ~5 ~0 ~0 rail[shape=east_west]",
+    "setblock ~6 ~0 ~0 rail[shape=east_west]",
+    "setblock ~7 ~0 ~0 rail[shape=north_west]",
+    "fill ~1 ~0 ~1 ~6 ~3 ~1 stripped_spruce_log",
+    "fill ~1 ~0 ~2 ~6 ~3 ~9 oak_planks",
+    "setblock ~1 ~2 ~0 torch",
+    "setblock ~1 ~2 ~10 torch",
+    "setblock ~6 ~2 ~0 torch",
+    "setblock ~6 ~2 ~10 torch",
+    "setblock ~-1 ~0 ~0 lever[face=floor,facing=south,powered=false]",
+    "setblock ~0 ~0 ~0 rail[shape=north_south]",
+    "setblock ~-3 ~0 ~-15 crafting_table",
+    "setblock ~-3 ~1 ~-15 lantern",
+    "fill ~-4 ~4 ~-22 ~10 ~6 ~24 air",
+    "fill ~-4 ~7 ~-22 ~10 ~7 ~24 glowstone",
+    "fill ~1 ~0 ~1 ~6 ~3 ~10 air",
+    "fill ~-2 ~0 ~-18 ~-2 ~3 ~16 air",
+    "setblock ~7 ~0 ~-15 rail[shape=south_west]",
+    "setblock ~0 ~0 ~-15 rail[shape=south_east]",
+    "setblock ~1 ~0 ~-15 rail[shape=east_west]",
+    "setblock ~2 ~0 ~-15 rail[shape=east_west]",
+    "setblock ~3 ~0 ~-15 rail[shape=east_west]",
+    "setblock ~4 ~0 ~-15 rail[shape=east_west]",
+    "setblock ~5 ~0 ~-15 rail[shape=east_west]",
+    "setblock ~6 ~0 ~-15 rail[shape=east_west]",
+    "fill ~-2 ~0 ~-16 ~9 ~4 ~-16 oak_planks",
+    "fill ~-2 ~1 ~-16 ~9 ~2 ~-16 dark_oak_planks",
+    "setblock ~0 ~2 ~-15 lantern",
+    "setblock ~7 ~2 ~-15 lantern",
+    "fill ~-1 ~-1 ~-14 ~1 ~-1 ~-14 orange_concrete",
+    "setblock ~2 ~0 ~-14 tnt",
+    "setblock ~2 ~1 ~-14 lantern",
+    "setblock ~3 ~0 ~-14 barrel"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        0.5,
+        0,
+        7.22
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        7.5,
+        0,
+        -6
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "!face tag:sweat 7.5 -16"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "summon minecart ~7.5 ~.11 ~-6 {Tags:[\"returnCart\"],NoGravity:1b,Invulnerable:1b,Rotation:[0f,0f]}"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "team join race @e[tag=returnCart,limit=1]",
+        "ride @e[tag=sweat,limit=1] mount @e[tag=returnCart,limit=1]"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-6.354 180 0"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-6.708 180 0"
+      ]
+    },
+    {
+      "t": 9,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-7.062 180 0"
+      ]
+    },
+    {
+      "t": 10,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-7.417 180 0"
+      ]
+    },
+    {
+      "t": 11,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-7.771 180 0"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-8.125 180 0"
+      ]
+    },
+    {
+      "t": 13,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-8.479 180 0"
+      ]
+    },
+    {
+      "t": 14,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-8.833 180 0"
+      ]
+    },
+    {
+      "t": 15,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-9.188 180 0"
+      ]
+    },
+    {
+      "t": 16,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-9.542 180 0"
+      ]
+    },
+    {
+      "t": 17,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-9.896 180 0"
+      ]
+    },
+    {
+      "t": 18,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-10.25 180 0"
+      ]
+    },
+    {
+      "t": 19,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-10.604 180 0"
+      ]
+    },
+    {
+      "t": 20,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-10.958 180 0"
+      ]
+    },
+    {
+      "t": 21,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-11.312 180 0"
+      ]
+    },
+    {
+      "t": 22,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-11.667 180 0"
+      ]
+    },
+    {
+      "t": 23,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-12.021 180 0"
+      ]
+    },
+    {
+      "t": 24,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-12.375 180 0"
+      ]
+    },
+    {
+      "t": 25,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-12.729 180 0"
+      ]
+    },
+    {
+      "t": 26,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-13.083 180 0"
+      ]
+    },
+    {
+      "t": 27,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-13.438 180 0"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-13.792 180 0"
+      ]
+    },
+    {
+      "t": 29,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-14.146 180 0"
+      ]
+    },
+    {
+      "t": 30,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.5 ~0.11 ~-14.5 180 0"
+      ]
+    },
+    {
+      "t": 31,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~7.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~6.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~6.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 34,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~6.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 35,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~5.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 36,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~5.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 37,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~5.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 38,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~4.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 39,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~4.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~4.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 41,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~3.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 42,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~3.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~3.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 44,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~2.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~2.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 46,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~2.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 47,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~1.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 48,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~1.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 49,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~1.167 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 50,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.833 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 51,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-14.5 0 0"
+      ]
+    },
+    {
+      "t": 52,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-14.148 0 0"
+      ]
+    },
+    {
+      "t": 53,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-13.795 0 0"
+      ]
+    },
+    {
+      "t": 54,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-13.442 0 0"
+      ]
+    },
+    {
+      "t": 55,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-13.09 0 0"
+      ]
+    },
+    {
+      "t": 56,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-12.738 0 0"
+      ]
+    },
+    {
+      "t": 57,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-12.385 0 0"
+      ]
+    },
+    {
+      "t": 58,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-12.032 0 0"
+      ]
+    },
+    {
+      "t": 59,
+      "cmd": [
+        "tp @e[tag=returnCart,limit=1] ~0.5 ~0.11 ~-11.68 0 0"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "!face tag:sweat -1 -14.5"
+      ]
+    },
+    {
+      "t": 53,
+      "cmd": [
+        "!face tag:sweat 0 4"
+      ]
+    },
+    {
+      "t": 63,
+      "cmd": [
+        "ride @e[tag=sweat,limit=1] dismount"
+      ]
+    },
+    {
+      "t": 64,
+      "cmd": [
+        "tp @e[tag=sweat,limit=1] ~1.62 ~0 ~-11.5"
+      ]
+    },
+    {
+      "t": 67,
+      "cmd": [
+        "!face tag:sweat 0.4 -9"
+      ]
+    },
+    {
+      "t": 94,
+      "cmd": [
+        "!face tag:sweat 2.25 -7"
+      ]
+    },
+    {
+      "t": 66,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with book"
+      ]
+    },
+    {
+      "t": 117,
+      "cmd": [
+        "!slash tag:sweat"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "!face tag:red 0.5 16"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "!walkmob tag:red 0.51 15.5 0.18"
+      ]
+    },
+    {
+      "t": 57,
+      "cmd": [
+        "!face tag:red -0.6 10"
+      ]
+    },
+    {
+      "t": 68,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with paper"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [],
+  "cameras": [
+    {
+      "name": "goBack",
+      "from": 20,
+      "to": 58,
+      "keys": [
+        {
+          "t": 20,
+          "pos": [
+            4.14,
+            6.41,
+            -10.29
+          ],
+          "look": [
+            6.42,
+            0.61,
+            -12.33
+          ],
+          "fov": 102
+        },
+        {
+          "t": 58,
+          "pos": [
+            3.53,
+            6.58,
+            -10.8
+          ],
+          "look": [
+            0.77,
+            0.68,
+            -13.03
+          ],
+          "fov": 102
+        }
+      ]
+    },
+    {
+      "name": "atStart",
+      "from": 42,
+      "to": 70,
+      "keys": [
+        {
+          "t": 42,
+          "pos": [
+            0.34,
+            1.64,
+            -8.52
+          ],
+          "look": [
+            2.64,
+            0.97,
+            -12.74
+          ],
+          "fov": 87
+        },
+        {
+          "t": 70,
+          "pos": [
+            1.41,
+            1.62,
+            -9.47
+          ],
+          "look": [
+            1.58,
+            1,
+            -11.53
+          ],
+          "fov": 87
+        }
+      ]
+    },
+    {
+      "name": "escaped",
+      "from": 8,
+      "to": 37,
+      "keys": [
+        {
+          "t": 8,
+          "pos": [
+            0.23,
+            1.59,
+            11.32
+          ],
+          "look": [
+            0.5,
+            1,
+            7.5
+          ],
+          "fov": 78
+        },
+        {
+          "t": 37,
+          "pos": [
+            0.4,
+            0.95,
+            15.42
+          ],
+          "look": [
+            0.5,
+            1,
+            12.4
+          ],
+          "fov": 78
+        }
+      ]
+    },
+    {
+      "name": "theIdea",
+      "from": 68,
+      "to": 106,
+      "keys": [
+        {
+          "t": 68,
+          "pos": [
+            -0.43,
+            1.44,
+            12.44
+          ],
+          "look": [
+            0.5,
+            1.21,
+            15.5
+          ],
+          "fov": 77
+        },
+        {
+          "t": 106,
+          "pos": [
+            0.18,
+            1.69,
+            13.72
+          ],
+          "look": [
+            0.51,
+            1.39,
+            15.5
+          ],
+          "fov": 77
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 3560
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
