@@ -7,7 +7,7 @@ def C(i,name,a,b,sign='',shift=-.04):
  t=marks[i]['offset']/1e7+shift if edits else 0
  edits.append([round(t,4),name,sign,a/20,b/20])
 C(0,'notDead',4,45,'ME')
-C(3,'hunter',0,27,'HUNTER',.21)
+C(3,'aliveHunter',12,40,'HUNTER',.21)
 C(8,'gold',1,27)
 C(12,'board',5,18)
 C(15,'poster',4,29)

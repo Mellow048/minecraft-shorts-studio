@@ -247,7 +247,7 @@ def main():
                 im=cv2.resize(crop,(720,1280),interpolation=cv2.INTER_LINEAR)
             if clip in ('leaveSmp','sponsor','invoice','grin','tabSafe'):
                 im=cv2.resize(im[:960,90:630],(W,H),interpolation=cv2.INTER_LINEAR)
-            if not cover_saved and clip=="hunter" and phase>=.66:
+            if not cover_saved and clip=="aliveHunter" and phase>=.66:
                 poster=im.copy()
                 cv2.imwrite("result/TheWitness-clean.jpg",cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 sign(poster,"FAKE MY DEATH",172)
