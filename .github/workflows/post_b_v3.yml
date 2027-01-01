@@ -1,104 +1,51 @@
-name: Cut and review The Witness
+name: Witness pacing pass
 on:
   workflow_dispatch:
     inputs:
-      camera_jobs:
-        description: Completed Java filming run IDs (heist), space separated
+      master:
         type: string
-        required: true
-      voice_job:
-        description: Hosted Brian narrator run ID
-        type: string
-        default: '52705237377'
         required: true
 permissions:
   contents: read
   actions: read
 jobs:
-  encode:
+  pace:
     runs-on: ubuntu-latest
-    timeout-minutes: 19
     env:
       GH_TOKEN: ${{ github.token }}
-      RUNS: ${{ inputs.camera_jobs }}
-      VOICE_RUN: ${{ inputs.voice_job }}
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
+      SOURCE_RUN: ${{ inputs.master }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: |
-          sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 update -qq
-          sudo apt-get install -y ffmpeg libsndfile1
-          pip install edge-tts opencv-python-headless pillow scipy soundfile
-      - name: Collect completed takes
+      - name: Load master
         run: |
-          [[ "$VOICE_RUN" =~ ^[0-9]+$ ]]
-          mkdir -p voice
-          gh run download "$VOICE_RUN" -n Brian -D voice
-          cp voice/short.mp3 voice/b.mp3
-          cp voice/short.json voice/b.json
-          read -r original pickups aim feet <<< "$RUNS"
-          gh run download "$original" -D raw/original
-          gh run download "$pickups" -D raw/new
-          gh run download "$aim" -D raw/aim
-          gh run download "$feet" -D raw/feet
-          python3 - <<'PY'
-          import hashlib, json, urllib.request as net, zipfile, io
-          from pathlib import Path
-          dest = Path('sound'); dest.mkdir(exist_ok=True)
-          def fetch(url, expected=''):
-              req = net.Request(url, headers={'User-Agent': 'Minecraft Shorts Studio assets'})
-              with net.urlopen(req, timeout=40) as r: d = r.read()
-              if expected: assert hashlib.sha1(d).hexdigest() == expected
-              return d
-          info = json.loads(fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))
-          build = next(x for x in info['versions'] if x['id'] == '26.3')
-          ver = json.loads(fetch(build['url'], build['sha1']))
-          res = json.loads(fetch(ver['assetIndex']['url'], ver['assetIndex']['sha1']))['objects']
-          with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
-              Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
-              Path('items').mkdir(exist_ok=True)
-              for n,kind in [(q,'item') for q in ('glass_bottle','emerald','name_tag','spectral_arrow','diamond','iron_chestplate','iron_sword','iron_boots','golden_apple','ender_pearl','redstone','repeater')]+[('diamond_block','block')]:
-                  Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
-              Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
-          txt = Path('witness_mix.py').read_text()
-          for k, v in res.items():
-              if not k.startswith('minecraft/sounds/') or not k.endswith('.ogg'): continue
-              short = k[17:-4]
-              if f'"{short}"' not in txt and f"'{short}'" not in txt: continue
-              f = dest / (short + '.ogg'); f.parent.mkdir(parents=True, exist_ok=True)
-              f.write_bytes(fetch('https://resources.download.minecraft.net/' + v['hash'][:2] + '/' + v['hash'], v['hash']))
-          print('SFX count:', len(list(dest.rglob('*.ogg'))))
-          PY
-      - name: Audio, Edit, and QA
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          gh run download "$SOURCE_RUN" -n witness -D original
+      - name: Pace after frame 240
         run: |
-          mkdir -p result/plans
-          cp plans/echo*.json plans/proof*.json result/plans/
-          cp red_take.txt result/
-          python3 witness_tempo.py
-          python3 witness_cut.py
-          cp witness_edl.json result/
-          cp voice/b.json result/words.json
-          python3 witness_mix.py
-          python3 witness_edit.py
-          python3 - <<'PY'
-          import json, subprocess
-          takes = json.load(open('witness_edl.json'))
-          for i in range(0,len(takes),4):
-              t=takes[i][0]
-              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/TheWitness.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
-          PY
-          python3 witness_qa.py
-          ffmpeg -loglevel error -y -i result/TheWitness.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
-          ffmpeg -loglevel error -sseof -5 -y -i result/TheWitness.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
-          find raw -name 'proof_*.jpg' -exec cp {} result/ \;
-      - if: always()
-        uses: actions/upload-artifact@v4
+          ffmpeg -v error -i original/TheWitness.mp4 -filter_complex "
+          [0:v]split[v0][v1];
+          [v0]trim=end_frame=240,setpts=PTS-STARTPTS[intro];
+          [v1]trim=start_frame=240,settb=1/60000,setpts=(PTS-STARTPTS)*20/21,fps=60[rest];
+          [intro][rest]concat=n=2:v=1:a=0[v];
+          [0:a]asplit[a0][a1];
+          [a0]atrim=end=4.02,asetpts=PTS-STARTPTS[a];
+          [a1]atrim=start=4,asetpts=PTS-STARTPTS,atempo=1.05[b];
+          [a][b]acrossfade=d=0.02,alimiter=limit=0.87:level=0:latency=1[out]"
+          -map "[v]" -map "[out]" -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p
+          -c:a aac -b:a 256k -movflags +faststart TheWitness.mp4
+      - name: Check audio and frames
+        run: |
+          ffprobe -v error -show_entries stream=width,height,nb_frames,duration,r_frame_rate -of json TheWitness.mp4 > stats.json
+          ffmpeg -hide_banner -i TheWitness.mp4 -af ebur128=peak=true -f null - 2> meter.log
+          tail -14 meter.log > levels.txt
+          ffmpeg -v error -i TheWitness.mp4 -vf "fps=1/4,scale=120:214,tile=6x4" -frames:v 1 pacing.jpg
+      - uses: actions/upload-artifact@v4
         with:
-          name: witness
-          if-no-files-found: error
-          path: result/
+          name: pace
+          path: |
+            TheWitness.mp4
+            stats.json
+            levels.txt
+            pacing.jpg
           retention-days: 5
