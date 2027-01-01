@@ -221,6 +221,8 @@ def main():
             real = f / FPS
             t=real
             tick=cams["underside" if clip=="RW" else clip]["from"]+pos/hz*20
+            if clip in ('seeInside','throughStone'):
+                im=cv2.LUT(im,np.clip((np.arange(256,dtype=float)-3)*3.35,1,250).astype(np.uint8))
             if clip in underground:
                 im=cv2.LUT(im,lighting)
             if not cover_saved and clip=="digDown" and phase>=.74:
@@ -229,6 +231,8 @@ def main():
                 sign(poster,"X-RAY TRAP",172)
                 cv2.imwrite("result/MiningLessons-cover.jpg",cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
+            if clip=='revealPick':
+                im=cv2.resize(im[84:1164,56:664],(720,1280),interpolation=cv2.INTER_LINEAR)
             if badge:sign(im,badge,170)
             motion(im,clip,tick,phase,real,text_at,icon,sign)
             # Word-highlighted bouncing captions during Brian's speech; comment hook on payoff tail!
