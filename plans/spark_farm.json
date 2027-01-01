@@ -1,0 +1,266 @@
+{
+  "name": "spark_farm",
+  "length": 205,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "face": [
+      0,
+      1,
+      4
+    ],
+    "protect": true
+  },
+  "setup": [
+    "time set 1500",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule do_mob_spawning false",
+    "fill ~-18 ~-1 ~-18 ~18 ~-1 ~18 grass_block",
+    "fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 dirt_path",
+    "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 grass_block",
+    "fill ~-4 ~0 ~-4 ~4 ~0 ~-4 oak_fence",
+    "fill ~-4 ~0 ~3 ~4 ~0 ~3 oak_fence",
+    "fill ~-4 ~0 ~-3 ~-4 ~0 ~2 oak_fence",
+    "fill ~4 ~0 ~-3 ~4 ~0 ~2 oak_fence",
+    "summon chicken ~-2 ~0 ~-2 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~-1 ~0 ~-1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~0 ~0 ~-2 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~1 ~0 ~-1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~2 ~0 ~-2 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~-2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~0 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon chicken ~2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
+    "summon cow ~2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"cow\"]}"
+  ],
+  "people": [],
+  "events": [
+    {
+      "t": 45,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~-1 .8 .5 .8 .07 55 force"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "particle minecraft:portal ~1 ~1 ~0 .4 .6 .4 .4 100 force"
+      ]
+    },
+    {
+      "t": 120,
+      "cmd": [
+        "particle minecraft:poof ~2 ~1 ~1 .5 .6 .5 .08 60 force"
+      ]
+    },
+    {
+      "t": 165,
+      "cmd": [
+        "particle minecraft:happy_villager ~2 ~1 ~1 .5 .7 .5 .08 45 force"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "farm_phone",
+      "item": "clock",
+      "at": [
+        -1,
+        1.6,
+        0
+      ],
+      "size": 1.1,
+      "in": {
+        "t": 0,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "farm_bag",
+      "item": "bundle",
+      "at": [
+        1,
+        1.5,
+        1
+      ],
+      "size": 1.1,
+      "in": {
+        "t": 60,
+        "anim": "pop"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 28,
+          "offset": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "spark_farmwide",
+      "from": 0,
+      "to": 50,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            4,
+            4,
+            7
+          ],
+          "look": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 55
+        },
+        {
+          "t": 50,
+          "pos": [
+            4.22,
+            4,
+            6.82
+          ],
+          "look": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 55
+        }
+      ]
+    },
+    {
+      "name": "spark_ring",
+      "from": 50,
+      "to": 95,
+      "keys": [
+        {
+          "t": 50,
+          "pos": [
+            -2.8,
+            2,
+            4.8
+          ],
+          "look": [
+            -0.5,
+            1,
+            0
+          ],
+          "fov": 55
+        },
+        {
+          "t": 95,
+          "pos": [
+            -2.5799999999999996,
+            2,
+            4.62
+          ],
+          "look": [
+            -0.5,
+            1,
+            0
+          ],
+          "fov": 55
+        }
+      ]
+    },
+    {
+      "name": "spark_rush",
+      "from": 95,
+      "to": 140,
+      "keys": [
+        {
+          "t": 95,
+          "pos": [
+            3.5,
+            2.4,
+            5.8
+          ],
+          "look": [
+            1,
+            1,
+            0
+          ],
+          "fov": 55
+        },
+        {
+          "t": 140,
+          "pos": [
+            3.72,
+            2.4,
+            5.62
+          ],
+          "look": [
+            1,
+            1,
+            0
+          ],
+          "fov": 55
+        }
+      ]
+    },
+    {
+      "name": "spark_cow",
+      "from": 140,
+      "to": 195,
+      "keys": [
+        {
+          "t": 140,
+          "pos": [
+            4.5,
+            1.8,
+            4.8
+          ],
+          "look": [
+            2,
+            1,
+            1
+          ],
+          "fov": 55
+        },
+        {
+          "t": 195,
+          "pos": [
+            4.72,
+            1.8,
+            4.62
+          ],
+          "look": [
+            2,
+            1,
+            1
+          ],
+          "fov": 55
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 1500
+  }
+}

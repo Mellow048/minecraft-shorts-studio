@@ -1,0 +1,251 @@
+{
+  "name": "spark_law",
+  "length": 230,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "face": [
+      0,
+      1,
+      4
+    ],
+    "protect": true
+  },
+  "setup": [
+    "time set 1500",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule do_mob_spawning false",
+    "fill ~-18 ~-1 ~-18 ~18 ~-1 ~18 grass_block",
+    "fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 dirt_path",
+    "fill ~-6 ~-1 ~-5 ~6 ~-1 ~5 grass_block",
+    "fill ~-5 ~-1 ~-3 ~-2 ~-1 ~2 farmland[moisture=7]",
+    "fill ~-5 ~0 ~-3 ~-2 ~0 ~2 wheat[age=1]",
+    "summon cow ~1 ~0 ~0 {NoAI:1b,Silent:1b,Tags:[\"lawcow\"]}",
+    "fill ~-1 ~0 ~-3 ~3 ~0 ~-3 dark_oak_planks",
+    "setblock ~1 ~1 ~-3 lectern"
+  ],
+  "people": [],
+  "events": [
+    {
+      "t": 50,
+      "cmd": [
+        "particle minecraft:happy_villager ~-3 ~1 ~0 .8 .5 .8 .08 60 force",
+        "fill ~-5 ~0 ~-3 ~-2 ~0 ~2 wheat[age=7]"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "particle minecraft:poof ~1 ~1 ~0 .4 .7 .4 .1 70 force",
+        "fill ~0 ~0 ~-1 ~2 ~3 ~1 oak_leaves[persistent=true]"
+      ]
+    },
+    {
+      "t": 155,
+      "cmd": [
+        "fill ~0 ~0 ~-1 ~2 ~3 ~1 air",
+        "particle minecraft:happy_villager ~1 ~1 ~0 .3 .5 .3 .1 40 force"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "emptybag",
+      "item": "bundle",
+      "at": [
+        -0.5,
+        1.3,
+        1
+      ],
+      "size": 1.1,
+      "in": {
+        "t": 0,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "bone",
+      "item": "bone_meal",
+      "at": [
+        -1.5,
+        1.4,
+        0
+      ],
+      "size": 1.5,
+      "in": {
+        "t": 25,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "lawphone",
+      "item": "clock",
+      "at": [
+        0.4,
+        1.5,
+        1
+      ],
+      "size": 1.1,
+      "in": {
+        "t": 160,
+        "anim": "pop"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "spark_empty",
+      "from": 0,
+      "to": 45,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            -2.5,
+            1.8,
+            4
+          ],
+          "look": [
+            -0.5,
+            1.3,
+            0
+          ],
+          "fov": 55
+        },
+        {
+          "t": 45,
+          "pos": [
+            -2.28,
+            1.8,
+            3.82
+          ],
+          "look": [
+            -0.5,
+            1.3,
+            0
+          ],
+          "fov": 55
+        }
+      ]
+    },
+    {
+      "name": "spark_grow",
+      "from": 45,
+      "to": 90,
+      "keys": [
+        {
+          "t": 45,
+          "pos": [
+            -5,
+            3,
+            5
+          ],
+          "look": [
+            -3,
+            1,
+            0
+          ],
+          "fov": 55
+        },
+        {
+          "t": 90,
+          "pos": [
+            -4.78,
+            3,
+            4.82
+          ],
+          "look": [
+            -3,
+            1,
+            0
+          ],
+          "fov": 55
+        }
+      ]
+    },
+    {
+      "name": "spark_tree",
+      "from": 90,
+      "to": 145,
+      "keys": [
+        {
+          "t": 90,
+          "pos": [
+            3,
+            2.3,
+            5
+          ],
+          "look": [
+            1,
+            1.4,
+            0
+          ],
+          "fov": 55
+        },
+        {
+          "t": 145,
+          "pos": [
+            3.22,
+            2.3,
+            4.82
+          ],
+          "look": [
+            1,
+            1.4,
+            0
+          ],
+          "fov": 55
+        }
+      ]
+    },
+    {
+      "name": "spark_lawyer",
+      "from": 155,
+      "to": 220,
+      "keys": [
+        {
+          "t": 155,
+          "pos": [
+            2.8,
+            1.8,
+            4.5
+          ],
+          "look": [
+            1,
+            1,
+            0
+          ],
+          "fov": 55
+        },
+        {
+          "t": 220,
+          "pos": [
+            3.02,
+            1.8,
+            4.32
+          ],
+          "look": [
+            1,
+            1,
+            0
+          ],
+          "fov": 55
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 1500
+  }
+}
