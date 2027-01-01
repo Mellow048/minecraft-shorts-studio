@@ -1,0 +1,632 @@
+{
+  "name": "rail_duel",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 4400",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-18 ~-1 ~-17 ~18 ~-1 ~17 stone_bricks",
+    "fill ~-2 ~-1 ~-16 ~2 ~-1 ~15 polished_andesite",
+    "fill ~-12 ~0 ~-15 ~-6 ~4 ~-9 white_terracotta",
+    "fill ~-12 ~0 ~-15 ~-12 ~5 ~-15 spruce_log",
+    "fill ~-12 ~0 ~-9 ~-12 ~5 ~-9 spruce_log",
+    "fill ~-10 ~1 ~-15 ~-8 ~2 ~-15 glass",
+    "fill ~-12 ~1 ~-13 ~-12 ~2 ~-11 glass",
+    "fill ~-6 ~0 ~-15 ~-6 ~5 ~-15 spruce_log",
+    "fill ~-6 ~0 ~-9 ~-6 ~5 ~-9 spruce_log",
+    "fill ~-10 ~1 ~-9 ~-8 ~2 ~-9 glass",
+    "fill ~-6 ~1 ~-13 ~-6 ~2 ~-11 glass",
+    "fill ~-13 ~5 ~-16 ~-5 ~5 ~-8 bricks",
+    "fill ~-12 ~6 ~-16 ~-6 ~6 ~-8 bricks",
+    "fill ~-11 ~7 ~-16 ~-7 ~7 ~-8 bricks",
+    "fill ~-10 ~8 ~-16 ~-8 ~8 ~-8 bricks",
+    "setblock ~-5 ~3 ~-12 lantern",
+    "fill ~-5 ~0 ~-13 ~-5 ~0 ~-11 oak_leaves[persistent=true]",
+    "fill ~-12 ~0 ~-7 ~-6 ~4 ~-1 white_terracotta",
+    "fill ~-12 ~0 ~-7 ~-12 ~5 ~-7 spruce_log",
+    "fill ~-12 ~0 ~-1 ~-12 ~5 ~-1 spruce_log",
+    "fill ~-10 ~1 ~-7 ~-8 ~2 ~-7 glass",
+    "fill ~-12 ~1 ~-5 ~-12 ~2 ~-3 glass",
+    "fill ~-6 ~0 ~-7 ~-6 ~5 ~-7 spruce_log",
+    "fill ~-6 ~0 ~-1 ~-6 ~5 ~-1 spruce_log",
+    "fill ~-10 ~1 ~-1 ~-8 ~2 ~-1 glass",
+    "fill ~-6 ~1 ~-5 ~-6 ~2 ~-3 glass",
+    "fill ~-13 ~5 ~-8 ~-5 ~5 ~0 bricks",
+    "fill ~-12 ~6 ~-8 ~-6 ~6 ~0 bricks",
+    "fill ~-11 ~7 ~-8 ~-7 ~7 ~0 bricks",
+    "fill ~-10 ~8 ~-8 ~-8 ~8 ~0 bricks",
+    "setblock ~-5 ~3 ~-4 lantern",
+    "fill ~-5 ~0 ~-5 ~-5 ~0 ~-3 oak_leaves[persistent=true]",
+    "fill ~-12 ~0 ~2 ~-6 ~4 ~8 white_terracotta",
+    "fill ~-12 ~0 ~2 ~-12 ~5 ~2 spruce_log",
+    "fill ~-12 ~0 ~8 ~-12 ~5 ~8 spruce_log",
+    "fill ~-10 ~1 ~2 ~-8 ~2 ~2 glass",
+    "fill ~-12 ~1 ~4 ~-12 ~2 ~6 glass",
+    "fill ~-6 ~0 ~2 ~-6 ~5 ~2 spruce_log",
+    "fill ~-6 ~0 ~8 ~-6 ~5 ~8 spruce_log",
+    "fill ~-10 ~1 ~8 ~-8 ~2 ~8 glass",
+    "fill ~-6 ~1 ~4 ~-6 ~2 ~6 glass",
+    "fill ~-13 ~5 ~1 ~-5 ~5 ~9 bricks",
+    "fill ~-12 ~6 ~1 ~-6 ~6 ~9 bricks",
+    "fill ~-11 ~7 ~1 ~-7 ~7 ~9 bricks",
+    "fill ~-10 ~8 ~1 ~-8 ~8 ~9 bricks",
+    "setblock ~-5 ~3 ~5 lantern",
+    "fill ~-5 ~0 ~4 ~-5 ~0 ~6 oak_leaves[persistent=true]",
+    "fill ~-12 ~0 ~10 ~-6 ~4 ~16 white_terracotta",
+    "fill ~-12 ~0 ~10 ~-12 ~5 ~10 spruce_log",
+    "fill ~-12 ~0 ~16 ~-12 ~5 ~16 spruce_log",
+    "fill ~-10 ~1 ~10 ~-8 ~2 ~10 glass",
+    "fill ~-12 ~1 ~12 ~-12 ~2 ~14 glass",
+    "fill ~-6 ~0 ~10 ~-6 ~5 ~10 spruce_log",
+    "fill ~-6 ~0 ~16 ~-6 ~5 ~16 spruce_log",
+    "fill ~-10 ~1 ~16 ~-8 ~2 ~16 glass",
+    "fill ~-6 ~1 ~12 ~-6 ~2 ~14 glass",
+    "fill ~-13 ~5 ~9 ~-5 ~5 ~17 bricks",
+    "fill ~-12 ~6 ~9 ~-6 ~6 ~17 bricks",
+    "fill ~-11 ~7 ~9 ~-7 ~7 ~17 bricks",
+    "fill ~-10 ~8 ~9 ~-8 ~8 ~17 bricks",
+    "setblock ~-5 ~3 ~13 lantern",
+    "fill ~-5 ~0 ~12 ~-5 ~0 ~14 oak_leaves[persistent=true]",
+    "fill ~6 ~0 ~-15 ~12 ~4 ~-9 white_terracotta",
+    "fill ~6 ~0 ~-15 ~6 ~5 ~-15 spruce_log",
+    "fill ~6 ~0 ~-9 ~6 ~5 ~-9 spruce_log",
+    "fill ~8 ~1 ~-15 ~10 ~2 ~-15 glass",
+    "fill ~6 ~1 ~-13 ~6 ~2 ~-11 glass",
+    "fill ~12 ~0 ~-15 ~12 ~5 ~-15 spruce_log",
+    "fill ~12 ~0 ~-9 ~12 ~5 ~-9 spruce_log",
+    "fill ~8 ~1 ~-9 ~10 ~2 ~-9 glass",
+    "fill ~12 ~1 ~-13 ~12 ~2 ~-11 glass",
+    "fill ~5 ~5 ~-16 ~13 ~5 ~-8 bricks",
+    "fill ~6 ~6 ~-16 ~12 ~6 ~-8 bricks",
+    "fill ~7 ~7 ~-16 ~11 ~7 ~-8 bricks",
+    "fill ~8 ~8 ~-16 ~10 ~8 ~-8 bricks",
+    "setblock ~5 ~3 ~-12 lantern",
+    "fill ~5 ~0 ~-13 ~5 ~0 ~-11 oak_leaves[persistent=true]",
+    "fill ~6 ~0 ~-7 ~12 ~4 ~-1 white_terracotta",
+    "fill ~6 ~0 ~-7 ~6 ~5 ~-7 spruce_log",
+    "fill ~6 ~0 ~-1 ~6 ~5 ~-1 spruce_log",
+    "fill ~8 ~1 ~-7 ~10 ~2 ~-7 glass",
+    "fill ~6 ~1 ~-5 ~6 ~2 ~-3 glass",
+    "fill ~12 ~0 ~-7 ~12 ~5 ~-7 spruce_log",
+    "fill ~12 ~0 ~-1 ~12 ~5 ~-1 spruce_log",
+    "fill ~8 ~1 ~-1 ~10 ~2 ~-1 glass",
+    "fill ~12 ~1 ~-5 ~12 ~2 ~-3 glass",
+    "fill ~5 ~5 ~-8 ~13 ~5 ~0 bricks",
+    "fill ~6 ~6 ~-8 ~12 ~6 ~0 bricks",
+    "fill ~7 ~7 ~-8 ~11 ~7 ~0 bricks",
+    "fill ~8 ~8 ~-8 ~10 ~8 ~0 bricks",
+    "setblock ~5 ~3 ~-4 lantern",
+    "fill ~5 ~0 ~-5 ~5 ~0 ~-3 oak_leaves[persistent=true]",
+    "fill ~6 ~0 ~2 ~12 ~4 ~8 white_terracotta",
+    "fill ~6 ~0 ~2 ~6 ~5 ~2 spruce_log",
+    "fill ~6 ~0 ~8 ~6 ~5 ~8 spruce_log",
+    "fill ~8 ~1 ~2 ~10 ~2 ~2 glass",
+    "fill ~6 ~1 ~4 ~6 ~2 ~6 glass",
+    "fill ~12 ~0 ~2 ~12 ~5 ~2 spruce_log",
+    "fill ~12 ~0 ~8 ~12 ~5 ~8 spruce_log",
+    "fill ~8 ~1 ~8 ~10 ~2 ~8 glass",
+    "fill ~12 ~1 ~4 ~12 ~2 ~6 glass",
+    "fill ~5 ~5 ~1 ~13 ~5 ~9 bricks",
+    "fill ~6 ~6 ~1 ~12 ~6 ~9 bricks",
+    "fill ~7 ~7 ~1 ~11 ~7 ~9 bricks",
+    "fill ~8 ~8 ~1 ~10 ~8 ~9 bricks",
+    "setblock ~5 ~3 ~5 lantern",
+    "fill ~5 ~0 ~4 ~5 ~0 ~6 oak_leaves[persistent=true]",
+    "fill ~6 ~0 ~10 ~12 ~4 ~16 white_terracotta",
+    "fill ~6 ~0 ~10 ~6 ~5 ~10 spruce_log",
+    "fill ~6 ~0 ~16 ~6 ~5 ~16 spruce_log",
+    "fill ~8 ~1 ~10 ~10 ~2 ~10 glass",
+    "fill ~6 ~1 ~12 ~6 ~2 ~14 glass",
+    "fill ~12 ~0 ~10 ~12 ~5 ~10 spruce_log",
+    "fill ~12 ~0 ~16 ~12 ~5 ~16 spruce_log",
+    "fill ~8 ~1 ~16 ~10 ~2 ~16 glass",
+    "fill ~12 ~1 ~12 ~12 ~2 ~14 glass",
+    "fill ~5 ~5 ~9 ~13 ~5 ~17 bricks",
+    "fill ~6 ~6 ~9 ~12 ~6 ~17 bricks",
+    "fill ~7 ~7 ~9 ~11 ~7 ~17 bricks",
+    "fill ~8 ~8 ~9 ~10 ~8 ~17 bricks",
+    "setblock ~5 ~3 ~13 lantern",
+    "fill ~5 ~0 ~12 ~5 ~0 ~14 oak_leaves[persistent=true]",
+    "fill ~-4 ~0 ~-8 ~-4 ~2 ~-8 spruce_fence",
+    "setblock ~-4 ~3 ~-8 lantern",
+    "fill ~-4 ~0 ~3 ~-4 ~2 ~3 spruce_fence",
+    "setblock ~-4 ~3 ~3 lantern",
+    "fill ~-4 ~0 ~10 ~-4 ~2 ~10 spruce_fence",
+    "setblock ~-4 ~3 ~10 lantern",
+    "fill ~4 ~0 ~-8 ~4 ~2 ~-8 spruce_fence",
+    "setblock ~4 ~3 ~-8 lantern",
+    "fill ~4 ~0 ~3 ~4 ~2 ~3 spruce_fence",
+    "setblock ~4 ~3 ~3 lantern",
+    "fill ~4 ~0 ~10 ~4 ~2 ~10 spruce_fence",
+    "setblock ~4 ~3 ~10 lantern",
+    "fill ~-9 ~-1 ~-11 ~9 ~-1 ~9 smooth_sandstone",
+    "fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 cut_sandstone",
+    "fill ~-7 ~0 ~-7 ~-7 ~1 ~7 sandstone_wall",
+    "fill ~-7 ~0 ~-7 ~7 ~1 ~-7 sandstone_wall",
+    "fill ~-6 ~0 ~-7 ~-6 ~2 ~-7 polished_andesite",
+    "setblock ~-6 ~3 ~-7 lantern",
+    "fill ~-3 ~0 ~-7 ~-3 ~2 ~-7 polished_andesite",
+    "setblock ~-3 ~3 ~-7 lantern",
+    "fill ~0 ~0 ~-7 ~0 ~2 ~-7 polished_andesite",
+    "setblock ~0 ~3 ~-7 lantern",
+    "fill ~3 ~0 ~-7 ~3 ~2 ~-7 polished_andesite",
+    "setblock ~3 ~3 ~-7 lantern",
+    "fill ~6 ~0 ~-7 ~6 ~2 ~-7 polished_andesite",
+    "setblock ~6 ~3 ~-7 lantern",
+    "fill ~-1 ~-1 ~-6 ~1 ~-1 ~-5 blue_wool",
+    "fill ~7 ~0 ~-7 ~7 ~1 ~7 sandstone_wall",
+    "fill ~-7 ~0 ~7 ~7 ~1 ~7 sandstone_wall",
+    "fill ~-6 ~0 ~7 ~-6 ~2 ~7 polished_andesite",
+    "setblock ~-6 ~3 ~7 lantern",
+    "fill ~-3 ~0 ~7 ~-3 ~2 ~7 polished_andesite",
+    "setblock ~-3 ~3 ~7 lantern",
+    "fill ~0 ~0 ~7 ~0 ~2 ~7 polished_andesite",
+    "setblock ~0 ~3 ~7 lantern",
+    "fill ~3 ~0 ~7 ~3 ~2 ~7 polished_andesite",
+    "setblock ~3 ~3 ~7 lantern",
+    "fill ~6 ~0 ~7 ~6 ~2 ~7 polished_andesite",
+    "setblock ~6 ~3 ~7 lantern",
+    "fill ~-1 ~-1 ~6 ~1 ~-1 ~5 red_wool"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        0,
+        0,
+        1.4
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        0,
+        0,
+        -2.72
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with air"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with diamond_sword"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "!face tag:red 0 -2"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "!face tag:sweat 0 3"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "!walkmob tag:red 0.1 0.72 0.118"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "!walkmob tag:sweat 0 -0.43 0.12"
+      ]
+    },
+    {
+      "t": 22,
+      "cmd": [
+        "!slash tag:red"
+      ]
+    },
+    {
+      "t": 30,
+      "cmd": [
+        "!slash tag:sweat"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "particle crit ~0 ~0.86 ~0.6 0.25 .27 0.25 .047 23 force"
+      ]
+    },
+    {
+      "t": 33,
+      "cmd": [
+        "!path tag:red 9 0 0 0.66 0 0.32 1.14 0.06 0.35 1.64 0.06 0.02 1.92"
+      ]
+    },
+    {
+      "t": 42,
+      "cmd": [
+        "particle poof ~0 ~0.85 ~1.92 0.36 .27 0.36 .047 35 force"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "effect give @e[tag=red,limit=1] invisibility 20 0 true"
+      ]
+    },
+    {
+      "t": 43,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 44,
+      "cmd": [
+        "summon item ~0.19 ~0.23 ~1.95 {Tags:[\"face\"],NoGravity:1b,PickupDelay:32767s,Item:{id:\"minecraft:player_head\",count:1}}"
+      ]
+    },
+    {
+      "t": 51,
+      "cmd": [
+        "!walkmob tag:sweat 0 1.38 0.155"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "kill @e[tag=face]"
+      ]
+    },
+    {
+      "t": 73,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with player_head"
+      ]
+    },
+    {
+      "t": 77,
+      "cmd": [
+        "tp @e[tag=red,limit=1] ~0 ~0 ~5.32",
+        "effect clear @e[tag=red,limit=1]"
+      ]
+    },
+    {
+      "t": 78,
+      "cmd": [
+        "particle end_rod ~0 ~1 ~5.3 0.44 .27 0.44 .047 32 force"
+      ]
+    },
+    {
+      "t": 83,
+      "cmd": [
+        "!walkmob tag:red 1 2.8 0.165"
+      ]
+    },
+    {
+      "t": 89,
+      "cmd": [
+        "!face tag:sweat 1 4"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [],
+  "cameras": [
+    {
+      "name": "arenaOpen",
+      "from": 4,
+      "to": 28,
+      "keys": [
+        {
+          "t": 4,
+          "pos": [
+            5.5,
+            6.3,
+            2.86
+          ],
+          "look": [
+            0,
+            0.7,
+            -1.51
+          ],
+          "fov": 87
+        },
+        {
+          "t": 28,
+          "pos": [
+            4.35,
+            2.72,
+            2.47
+          ],
+          "look": [
+            0,
+            0.87,
+            0.11
+          ],
+          "fov": 87
+        }
+      ]
+    },
+    {
+      "name": "swingForIt",
+      "from": 18,
+      "to": 41,
+      "keys": [
+        {
+          "t": 18,
+          "pos": [
+            -1.45,
+            1.12,
+            1.91
+          ],
+          "look": [
+            0,
+            0.93,
+            0.09
+          ],
+          "fov": 83
+        },
+        {
+          "t": 41,
+          "pos": [
+            -2.55,
+            1.06,
+            0.59
+          ],
+          "look": [
+            0,
+            1,
+            0.35
+          ],
+          "fov": 83
+        }
+      ]
+    },
+    {
+      "name": "redDrops",
+      "from": 33,
+      "to": 59,
+      "keys": [
+        {
+          "t": 33,
+          "pos": [
+            2.64,
+            0.91,
+            0.39
+          ],
+          "look": [
+            0,
+            1,
+            1.14
+          ],
+          "fov": 79
+        },
+        {
+          "t": 59,
+          "pos": [
+            1.33,
+            0.58,
+            3.14
+          ],
+          "look": [
+            0.13,
+            0.54,
+            1.92
+          ],
+          "fov": 79
+        }
+      ]
+    },
+    {
+      "name": "canReturn",
+      "from": 73,
+      "to": 107,
+      "keys": [
+        {
+          "t": 73,
+          "pos": [
+            1.48,
+            1.61,
+            2.61
+          ],
+          "look": [
+            0,
+            1,
+            5.44
+          ],
+          "fov": 84
+        },
+        {
+          "t": 107,
+          "pos": [
+            2.56,
+            1.18,
+            1.28
+          ],
+          "look": [
+            0.79,
+            1,
+            3.19
+          ],
+          "fov": 84
+        }
+      ]
+    },
+    {
+      "name": "onlyHead",
+      "from": 54,
+      "to": 85,
+      "keys": [
+        {
+          "t": 54,
+          "pos": [
+            -0.92,
+            1.01,
+            3.23
+          ],
+          "look": [
+            0,
+            0.62,
+            1.96
+          ],
+          "fov": 83
+        },
+        {
+          "t": 85,
+          "pos": [
+            0.29,
+            0.89,
+            3.12
+          ],
+          "look": [
+            0,
+            0.91,
+            1.47
+          ],
+          "fov": 83
+        }
+      ]
+    },
+    {
+      "name": "remember",
+      "from": 92,
+      "to": 117,
+      "keys": [
+        {
+          "t": 92,
+          "pos": [
+            -0.69,
+            1.53,
+            3.14
+          ],
+          "look": [
+            0,
+            1,
+            1.4
+          ],
+          "fov": 68
+        },
+        {
+          "t": 117,
+          "pos": [
+            0.16,
+            0.97,
+            2.61
+          ],
+          "look": [
+            0,
+            0.84,
+            1.47
+          ],
+          "fov": 68
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 4400
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
