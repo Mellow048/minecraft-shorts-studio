@@ -1,0 +1,861 @@
+{
+  "name": "proof_verify",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 5800",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-32 ~-1 ~-34 ~32 ~-1 ~34 sand",
+    "fill ~-12 ~0 ~-12 ~12 ~0 ~12 smooth_sandstone",
+    "fill ~-11 ~1 ~-11 ~11 ~1 ~11 smooth_sandstone",
+    "fill ~-10 ~2 ~-10 ~10 ~2 ~10 smooth_sandstone",
+    "fill ~-9 ~3 ~-9 ~9 ~3 ~9 smooth_sandstone",
+    "fill ~-8 ~4 ~-8 ~8 ~4 ~8 smooth_sandstone",
+    "fill ~-7 ~5 ~-7 ~7 ~5 ~7 smooth_sandstone",
+    "fill ~-6 ~6 ~-6 ~6 ~6 ~6 smooth_sandstone",
+    "fill ~-5 ~7 ~-5 ~5 ~7 ~5 smooth_sandstone",
+    "fill ~-7 ~0 ~-7 ~7 ~10 ~7 air",
+    "fill ~-2 ~0 ~-15 ~2 ~4 ~-6 air",
+    "fill ~-2 ~0 ~-17 ~2 ~2 ~-17 chiseled_sandstone",
+    "fill ~-1 ~0 ~-17 ~1 ~2 ~-17 air",
+    "fill ~-9 ~0 ~-12 ~-5 ~10 ~-8 cut_sandstone",
+    "fill ~-8 ~1 ~-13 ~-6 ~7 ~-13 orange_terracotta",
+    "fill ~-7 ~2 ~-13 ~-7 ~6 ~-13 chiseled_sandstone",
+    "setblock ~-7 ~4 ~-13 blue_terracotta",
+    "fill ~-5 ~0 ~-5 ~-5 ~9 ~-5 cut_sandstone",
+    "setblock ~-5 ~2 ~-6 torch",
+    "fill ~-5 ~0 ~5 ~-5 ~9 ~5 cut_sandstone",
+    "setblock ~-5 ~2 ~4 torch",
+    "fill ~5 ~0 ~-12 ~9 ~10 ~-8 cut_sandstone",
+    "fill ~6 ~1 ~-13 ~8 ~7 ~-13 orange_terracotta",
+    "fill ~7 ~2 ~-13 ~7 ~6 ~-13 chiseled_sandstone",
+    "setblock ~7 ~4 ~-13 blue_terracotta",
+    "fill ~5 ~0 ~-5 ~5 ~9 ~-5 cut_sandstone",
+    "setblock ~5 ~2 ~-6 torch",
+    "fill ~5 ~0 ~5 ~5 ~9 ~5 cut_sandstone",
+    "setblock ~5 ~2 ~4 torch",
+    "fill ~-8 ~8 ~-8 ~8 ~9 ~8 sandstone",
+    "fill ~-2 ~8 ~-2 ~2 ~9 ~2 glass",
+    "fill ~-6 ~-1 ~-6 ~6 ~-1 ~6 sandstone",
+    "setblock ~-4 ~-1 ~0 orange_terracotta",
+    "setblock ~-4 ~-1 ~0 orange_terracotta",
+    "setblock ~-3 ~-1 ~-1 orange_terracotta",
+    "setblock ~-3 ~-1 ~1 orange_terracotta",
+    "setblock ~-2 ~-1 ~-2 orange_terracotta",
+    "setblock ~-2 ~-1 ~2 orange_terracotta",
+    "setblock ~-1 ~-1 ~-3 orange_terracotta",
+    "setblock ~-1 ~-1 ~3 orange_terracotta",
+    "setblock ~0 ~-1 ~-4 orange_terracotta",
+    "setblock ~0 ~-1 ~4 orange_terracotta",
+    "setblock ~1 ~-1 ~-3 orange_terracotta",
+    "setblock ~1 ~-1 ~3 orange_terracotta",
+    "setblock ~2 ~-1 ~-2 orange_terracotta",
+    "setblock ~2 ~-1 ~2 orange_terracotta",
+    "setblock ~3 ~-1 ~-1 orange_terracotta",
+    "setblock ~3 ~-1 ~1 orange_terracotta",
+    "setblock ~4 ~-1 ~0 orange_terracotta",
+    "setblock ~4 ~-1 ~0 orange_terracotta",
+    "fill ~-2 ~-10 ~-2 ~2 ~-1 ~2 air",
+    "fill ~-4 ~-9 ~-4 ~4 ~-1 ~-3 cut_sandstone",
+    "fill ~-2 ~-9 ~-2 ~2 ~-8 ~2 cut_sandstone",
+    "fill ~-2 ~-8 ~3 ~2 ~-2 ~8 sandstone",
+    "fill ~-1 ~-7 ~3 ~1 ~-5 ~7 air",
+    "fill ~-1 ~-8 ~3 ~1 ~-8 ~7 cut_sandstone",
+    "fill ~-3 ~-9 ~-2 ~-3 ~-1 ~2 chiseled_sandstone",
+    "setblock ~-2 ~-5 ~-2 ochre_froglight",
+    "setblock ~-2 ~-4 ~2 ochre_froglight",
+    "setblock ~-2 ~-7 ~-2 chest[facing=south]",
+    "fill ~3 ~-9 ~-2 ~3 ~-1 ~2 chiseled_sandstone",
+    "setblock ~2 ~-5 ~-2 ochre_froglight",
+    "setblock ~2 ~-4 ~2 ochre_froglight",
+    "setblock ~2 ~-7 ~-2 chest[facing=south]",
+    "setblock ~0 ~-8 ~0 blue_terracotta",
+    "setblock ~0 ~-7 ~0 stone_pressure_plate",
+    "setblock ~0 ~-5 ~7 ochre_froglight",
+    "fill ~-3 ~-1 ~-6 ~-3 ~0 ~-3 sandstone",
+    "setblock ~-3 ~1 ~-4 sandstone_stairs[facing=south]",
+    "setblock ~-3 ~1 ~-3 sandstone_stairs[facing=south]",
+    "setblock ~-3 ~1 ~-2 sandstone_stairs[facing=south]",
+    "setblock ~-3 ~1 ~-1 sandstone_stairs[facing=south]",
+    "fill ~-1 ~-11 ~3 ~1 ~-11 ~7 smooth_sandstone",
+    "fill ~-2 ~-11 ~4 ~2 ~-11 ~6 smooth_sandstone"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        0,
+        0,
+        -10
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        0,
+        -10,
+        4.49
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-1 ~-10 ~5 ~1 ~-10 ~7 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-2 ~-9 ~4 ~2 ~-9 ~8 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-2 ~-8 ~4 ~2 ~-8 ~8 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-3 ~-7 ~3 ~3 ~-7 ~9 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-3 ~-6 ~3 ~3 ~-6 ~9 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-3 ~-5 ~3 ~3 ~-5 ~9 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-2 ~-4 ~4 ~2 ~-4 ~8 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "fill ~-1 ~-8 ~2 ~1 ~-7 ~4 air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~-1 ~-10 ~5 sandstone"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~-2 ~-9 ~4 cobblestone"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~-2 ~-8 ~8 glowstone"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~1 ~-10 ~5 sandstone"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~2 ~-9 ~4 cobblestone"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~2 ~-8 ~8 glowstone"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "setblock ~0 ~-8 ~8 ochre_froglight"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "particle explosion ~0 ~-6 ~6 1.31 .27 1.31 .047 13 force"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "particle campfire_cosy_smoke ~0 ~-7 ~5 1.07 .27 1.07 .047 31 force"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "particle block sandstone ~0 ~-6 ~5 1.28 .27 1.28 .047 36 force"
+      ]
+    },
+    {
+      "t": 6,
+      "cmd": [
+        "particle explosion ~0 ~-6 ~6 1.31 .27 1.31 .047 13 force"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "particle campfire_cosy_smoke ~0 ~-7 ~5 1.07 .27 1.07 .047 31 force"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "particle block sandstone ~0 ~-6 ~5 1.28 .27 1.28 .047 36 force"
+      ]
+    },
+    {
+      "t": 10,
+      "cmd": [
+        "particle explosion ~0 ~-6 ~6 1.31 .27 1.31 .047 13 force"
+      ]
+    },
+    {
+      "t": 12,
+      "cmd": [
+        "particle campfire_cosy_smoke ~0 ~-7 ~5 1.07 .27 1.07 .047 31 force"
+      ]
+    },
+    {
+      "t": 8,
+      "cmd": [
+        "particle block sandstone ~0 ~-6 ~5 1.28 .27 1.28 .047 36 force"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "effect give @e[tag=red,limit=1] invisibility 60 0 true"
+      ]
+    },
+    {
+      "t": 16,
+      "cmd": [
+        "summon item ~-1.3 ~-10 ~5.62 {PickupDelay:31000s,Item:{id:\"minecraft:iron_chestplate\",count:1}}"
+      ]
+    },
+    {
+      "t": 3,
+      "cmd": [
+        "particle poof ~0 ~-6.25 ~3.13 0.09 .27 0.09 .047 5 force"
+      ]
+    },
+    {
+      "t": 20,
+      "cmd": [
+        "summon item ~0.93 ~-10 ~5.31 {PickupDelay:31000s,Item:{id:\"minecraft:iron_sword\",count:1}}"
+      ]
+    },
+    {
+      "t": 7,
+      "cmd": [
+        "particle poof ~0 ~-6.25 ~3.13 0.09 .27 0.09 .047 5 force"
+      ]
+    },
+    {
+      "t": 24,
+      "cmd": [
+        "summon item ~-0.7 ~-10 ~6.67 {PickupDelay:31000s,Item:{id:\"minecraft:iron_boots\",count:1}}"
+      ]
+    },
+    {
+      "t": 11,
+      "cmd": [
+        "particle poof ~0 ~-6.25 ~3.13 0.09 .27 0.09 .047 5 force"
+      ]
+    },
+    {
+      "t": 28,
+      "cmd": [
+        "summon item ~1.27 ~-10 ~6.56 {PickupDelay:31000s,Item:{id:\"minecraft:golden_apple\",count:1}}"
+      ]
+    },
+    {
+      "t": 15,
+      "cmd": [
+        "particle poof ~0 ~-6.25 ~3.13 0.09 .27 0.09 .047 5 force"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "summon item ~0.07 ~-10 ~4.94 {PickupDelay:31000s,Item:{id:\"minecraft:player_head\",count:1}}"
+      ]
+    },
+    {
+      "t": 19,
+      "cmd": [
+        "particle poof ~0 ~-6.25 ~3.13 0.09 .27 0.09 .047 5 force"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "setblock ~0 ~-5 ~8 ochre_froglight"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "!face tag:sweat 0 9"
+      ]
+    },
+    {
+      "t": 26,
+      "cmd": [
+        "!path tag:sweat 28 0 -10 4.49 -0.27 -10 5.41 -0.1 -10 5.86 0 -10 6.09"
+      ]
+    },
+    {
+      "t": 51,
+      "cmd": [
+        "kill @e[type=item]"
+      ]
+    },
+    {
+      "t": 52,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with player_head"
+      ]
+    },
+    {
+      "t": 56,
+      "cmd": [
+        "!face tag:sweat 0 9"
+      ]
+    },
+    {
+      "t": 95,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with air"
+      ]
+    },
+    {
+      "t": 96,
+      "cmd": [
+        "!face tag:sweat -5 6"
+      ]
+    },
+    {
+      "t": 113,
+      "cmd": [
+        "!face tag:sweat 0.02 9"
+      ]
+    },
+    {
+      "t": 123,
+      "cmd": [
+        "!pose tag:sweat CROUCHING"
+      ]
+    },
+    {
+      "t": 139,
+      "cmd": [
+        "!pose tag:sweat STANDING"
+      ]
+    },
+    {
+      "t": 145,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with player_head"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "prize0",
+      "item": "iron_chestplate",
+      "bright": true,
+      "size": 0.63,
+      "at": [
+        0.08,
+        -6.1,
+        3.1
+      ],
+      "in": {
+        "t": 3,
+        "anim": "none"
+      },
+      "out": {
+        "t": 17,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "offset": [
+            -0.69,
+            0.4500000000000002,
+            1.2600000000000002
+          ]
+        },
+        {
+          "t": 13,
+          "offset": [
+            -1.3800000000000001,
+            -3.67,
+            2.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prize1",
+      "item": "iron_sword",
+      "bright": true,
+      "size": 0.63,
+      "at": [
+        0.08,
+        -6.1,
+        3.1
+      ],
+      "in": {
+        "t": 7,
+        "anim": "none"
+      },
+      "out": {
+        "t": 21,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "offset": [
+            0.425,
+            0.4500000000000002,
+            1.105
+          ]
+        },
+        {
+          "t": 13,
+          "offset": [
+            0.8500000000000001,
+            -3.67,
+            2.2099999999999995
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prize2",
+      "item": "iron_boots",
+      "bright": true,
+      "size": 0.63,
+      "at": [
+        0.08,
+        -6.1,
+        3.1
+      ],
+      "in": {
+        "t": 11,
+        "anim": "none"
+      },
+      "out": {
+        "t": 25,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "offset": [
+            -0.39,
+            0.4500000000000002,
+            1.7849999999999997
+          ]
+        },
+        {
+          "t": 13,
+          "offset": [
+            -0.7799999999999999,
+            -3.67,
+            3.57
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prize3",
+      "item": "golden_apple",
+      "bright": true,
+      "size": 0.63,
+      "at": [
+        0.08,
+        -6.1,
+        3.1
+      ],
+      "in": {
+        "t": 15,
+        "anim": "none"
+      },
+      "out": {
+        "t": 29,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "offset": [
+            0.5950000000000001,
+            0.4500000000000002,
+            1.73
+          ]
+        },
+        {
+          "t": 13,
+          "offset": [
+            1.19,
+            -3.67,
+            3.4599999999999995
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prize4",
+      "item": "player_head",
+      "bright": true,
+      "size": 0.63,
+      "at": [
+        0.08,
+        -6.1,
+        3.1
+      ],
+      "in": {
+        "t": 19,
+        "anim": "none"
+      },
+      "out": {
+        "t": 33,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "offset": [
+            -0.0049999999999999906,
+            0.4500000000000002,
+            0.9200000000000004
+          ]
+        },
+        {
+          "t": 13,
+          "offset": [
+            -0.009999999999999995,
+            -3.67,
+            1.8400000000000003
+          ]
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "inspectGear",
+      "from": 18,
+      "to": 48,
+      "keys": [
+        {
+          "t": 18,
+          "pos": [
+            1.77,
+            -8.14,
+            6.01
+          ],
+          "look": [
+            -0.21,
+            -9.53,
+            5.65
+          ],
+          "fov": 80
+        },
+        {
+          "t": 48,
+          "pos": [
+            0.92,
+            -9.36,
+            7.08
+          ],
+          "look": [
+            -0.26,
+            -9.55,
+            5.38
+          ],
+          "fov": 80
+        }
+      ]
+    },
+    {
+      "name": "takeHead",
+      "from": 40,
+      "to": 79,
+      "keys": [
+        {
+          "t": 40,
+          "pos": [
+            0.46,
+            -9.06,
+            7.97
+          ],
+          "look": [
+            -0.08,
+            -8.95,
+            5.7
+          ],
+          "fov": 76
+        },
+        {
+          "t": 79,
+          "pos": [
+            -1.27,
+            -8.76,
+            8.99
+          ],
+          "look": [
+            0,
+            -8.83,
+            6.08
+          ],
+          "fov": 76
+        }
+      ]
+    },
+    {
+      "name": "tabSafe",
+      "from": 94,
+      "to": 148,
+      "keys": [
+        {
+          "t": 94,
+          "pos": [
+            1.06,
+            -8.73,
+            9.28
+          ],
+          "look": [
+            0,
+            -8.78,
+            6.06
+          ],
+          "fov": 72
+        },
+        {
+          "t": 148,
+          "pos": [
+            0.03,
+            -8.5,
+            8.85
+          ],
+          "look": [
+            0,
+            -8.9,
+            6.02
+          ],
+          "fov": 72
+        }
+      ]
+    },
+    {
+      "name": "lastPlace",
+      "from": 146,
+      "to": 182,
+      "keys": [
+        {
+          "t": 146,
+          "pos": [
+            -1.94,
+            -8.47,
+            8.59
+          ],
+          "look": [
+            0,
+            -8.86,
+            6
+          ],
+          "fov": 70
+        },
+        {
+          "t": 182,
+          "pos": [
+            0.56,
+            -8.77,
+            8.67
+          ],
+          "look": [
+            0,
+            -8.81,
+            6.07
+          ],
+          "fov": 70
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 5800
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
