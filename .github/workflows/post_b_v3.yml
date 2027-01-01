@@ -40,9 +40,11 @@ jobs:
           gh run download "$VOICE_RUN" -n Brian -D voice
           cp voice/short.mp3 voice/b.mp3
           cp voice/short.json voice/b.json
-          read -r original pickups <<< "$RUNS"
+          read -r original pickups aim feet <<< "$RUNS"
           gh run download "$original" -D raw/original
           gh run download "$pickups" -D raw/new
+          gh run download "$aim" -D raw/aim
+          gh run download "$feet" -D raw/feet
           python3 - <<'PY'
           import hashlib, json, urllib.request as net, zipfile, io
           from pathlib import Path
@@ -59,7 +61,7 @@ jobs:
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'], ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
               Path('items').mkdir(exist_ok=True)
-              for n,kind in [(q,'item') for q in ['glass_bottle','name_tag','diamond_sword','name_tag','bone','emerald','spectral_arrow','diamond','iron_chestplate','iron_sword','iron_boots','golden_apple','ender_pearl','redstone','repeater']]+[('diamond_block','block'),('tnt_side','block'),('spruce_planks','block')]:
+              for n,kind in [(q,'item') for q in ('glass_bottle','emerald','name_tag','spectral_arrow','diamond','iron_chestplate','iron_sword','iron_boots','golden_apple','ender_pearl','redstone','repeater')]+[('diamond_block','block')]:
                   Path('items/'+n+'.png').write_bytes(z.read(f'assets/minecraft/textures/{kind}/{n}.png'))
               Path('items/oak.png').write_bytes(z.read('assets/minecraft/textures/block/oak_planks.png'))
           txt = Path('witness_mix.py').read_text()
@@ -74,7 +76,7 @@ jobs:
       - name: Audio, Edit, and QA
         run: |
           mkdir -p result/plans
-          cp plans/echo*.json plans/proof*.json plans/proof*.json result/plans/
+          cp plans/echo*.json plans/proof*.json result/plans/
           cp red_take.txt result/
           python3 witness_tempo.py
           python3 witness_cut.py
@@ -85,13 +87,13 @@ jobs:
           python3 - <<'PY'
           import json, subprocess
           takes = json.load(open('witness_edl.json'))
-          for i in range(0,len(takes),5):
+          for i in range(0,len(takes),4):
               t=takes[i][0]
-              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/Witness.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i','result/TheWitness.mp4','-vf','fps=4,scale=156:278,tile=5x4','-frames:v','1',f'result/action{i}.jpg'],check=True)
           PY
           python3 witness_qa.py
-          ffmpeg -loglevel error -y -i result/Witness.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
-          ffmpeg -loglevel error -sseof -5 -y -i result/Witness.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
+          ffmpeg -loglevel error -y -i result/TheWitness.mp4 -vf "fps=5,scale=162:288,tile=5x3" -frames:v 1 result/intro.jpg
+          ffmpeg -loglevel error -sseof -5 -y -i result/TheWitness.mp4 -vf "fps=4,scale=162:288,tile=5x4" -frames:v 1 result/end.jpg
           find raw -name 'proof_*.jpg' -exec cp {} result/ \;
       - if: always()
         uses: actions/upload-artifact@v4

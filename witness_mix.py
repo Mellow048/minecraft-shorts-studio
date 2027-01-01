@@ -119,14 +119,14 @@ def main():
         def event(t,key,g=.4,rate=1,length=.88):
             left=edits[i][3]*20;right=edits[i][4]*20
             if left<=t<=right:add((t-left)/(right-left),key,g,rate,length)
-        if angle in ('pines','cutoff','plains','emptyHand','arrive','span','collect','rushDoor','enterDoor','cottage','threshold','pyramid','stairs','back','inspectGear','keepLoot','oldHit','landHome','witness','dogDoor','dogApproach'):
+        if angle in ('pines','cutoff','plains','hideBottle','arrive','span','collect','rushDoor','enterDoor','cottage','threshold','pyramid','stairs','back','inspectGear','keepLoot','oldHit','landHome','witness','dogDoor','dogApproach'):
             for j in range(2 if angle!='rushDoor' else 3):
-                key='step/grass1' if angle in ('pines','cutoff','plains','emptyHand','cottage') else 'step/wood2' if angle in ('arrive','span','collect','enterDoor','threshold','landHome','witness','dogApproach') else 'step/stone2'
+                key='step/grass1' if angle in ('pines','cutoff','plains','hideBottle','cottage') else 'step/wood2' if angle in ('arrive','span','collect','enterDoor','threshold','landHome','witness','dogApproach') else 'step/stone2'
                 add(.09+j*.37,key,.22,.92+.09*j,.34)
-        if angle=='emptyHand':event(22,'random/drink',.34,1.2,.56)
-        if angle=='goldFlight':event(0,'random/bow',.57,.94,.75)
-        if angle=='spectralHit':event(89,'random/bowhit1',.48)
-        if angle=='witness':add(.15,'random/pop',.24,.85)
+        if angle=='hideBottle':event(22,'random/drink',.34,1.2,.56)
+        if angle=='downRange':event(0,'random/bow',.52,.94,.57)
+        if angle=='revealGold':event(89,'random/bowhit1',.48)
+        if angle=='witness':add(.15,'random/click',.24,.85)
         if angle=='blastOff':
             event(37,'random/bow',.5,1.1,.54)
             event(45,'damage/hit2',.49,.94,.38)
@@ -147,10 +147,10 @@ def main():
             if angle=='itemDrop':event(40,'random/pop',.45,1.2)
         if angle in ('respawn','landHome','nameWolf','vanishRed','disconnect','oldHit'):
             if angle=='respawn':event(73,'random/orb',.49,1.18)
-            if angle=='landHome':event(59,'mob/endermen/portal',.5,1.19,.92)
+            if angle=='landHome':event(61,'mob/endermen/portal',.48,1.15,.82)
             if angle=='nameWolf':event(123,'random/orb',.44,.87,.53)
             if angle=='vanishRed':event(110,'random/click',.4,.8)
-            if angle=='disconnect':event(103,'random/click',.4,.8)
+            if angle=='disconnect':event(143,'random/click',.36,.8)
         if angle=='eleven':add(.57,'random/click',.19,.66,.12)
         if angle=='tenOffer':add(.33,'random/pop',.39,1.15)
         if angle=='dealDone':event(126,'random/orb',.47,1.21)

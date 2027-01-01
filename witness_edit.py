@@ -20,6 +20,7 @@ def fetch_words():
 
 
 def locate(clip_name):
+    if clip_name=="RW":clip_name="underside"
     paths = list(Path("raw").rglob(f"{clip_name}.mp4"))
     if not paths:
         avail = sorted(p.stem for p in Path("raw").rglob("*.mp4"))
@@ -219,7 +220,7 @@ def main():
             im = frm.copy()
             real = f / FPS
             t=real
-            tick=cams[clip]["from"]+pos/hz*20
+            tick=cams["underside" if clip=="RW" else clip]["from"]+pos/hz*20
             if clip in ("fuse","plate","underside","strip","claimed","spray","crater","find","burst","aloneTab","secure","vanishing","water","scatter","bang","fallFace"):
                 im=cv2.LUT(im,np.minimum(255,9+246*(np.arange(256)/255.)**.68).astype(np.uint8))
             if 57.1<real<67.82 and f%4==0 and clip!='RW':
@@ -241,10 +242,15 @@ def main():
                 ww,hh=round(360/z),round(640/z)
                 y=max(hh,min(1280-hh,y))
                 im=cv2.resize(im[y-hh:y+hh,x-ww:x+ww],(720,1280),interpolation=cv2.INTER_LINEAR)
-            if not cover_saved and clip=="nock" and phase>=.7:
+            if clip=='lastPlace' and real>65.86:
+                crop=im[33:879,119:595]
+                im=cv2.resize(crop,(720,1280),interpolation=cv2.INTER_LINEAR)
+            if clip in ('leaveSmp','sponsor','invoice','grin','tabSafe'):
+                im=cv2.resize(im[:960,90:630],(W,H),interpolation=cv2.INTER_LINEAR)
+            if not cover_saved and clip=="hunter" and phase>=.66:
                 poster=im.copy()
                 cv2.imwrite("result/TheWitness-clean.jpg",cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
-                sign(poster,"I FAKED IT",172)
+                sign(poster,"FAKE MY DEATH",172)
                 cv2.imwrite("result/TheWitness-cover.jpg",cv2.resize(poster,(1080,1920),interpolation=cv2.INTER_LANCZOS4))
                 cover_saved=True
             if badge:sign(im,badge,170)
