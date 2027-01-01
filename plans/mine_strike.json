@@ -1,0 +1,587 @@
+{
+  "name": "mine_strike",
+  "length": 186,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      -14
+    ],
+    "face": [
+      0,
+      1,
+      1
+    ],
+    "protect": true
+  },
+  "looks": {
+    "skin": "../skins/hero.png",
+    "model": "wide",
+    "people": {
+      "red": "../skins/hero.png",
+      "sweat": "../skins/owner.png"
+    }
+  },
+  "setup": [
+    "time set 3200",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule random_tick_speed 0",
+    "gamerule mob_griefing false",
+    "gamerule do_tile_drops false",
+    "gamerule do_fire_tick false",
+    "team add race",
+    "team modify race collisionRule never",
+    "fill ~-36 ~-14 ~-40 ~36 ~-3 ~-1 stone",
+    "fill ~-36 ~-14 ~0 ~36 ~-3 ~39 stone",
+    "fill ~-36 ~-2 ~-38 ~36 ~-1 ~39 grass_block",
+    "fill ~-17 ~-3 ~-16 ~17 ~-1 ~16 deepslate",
+    "fill ~-17 ~0 ~-12 ~17 ~9 ~14 deepslate",
+    "fill ~-10 ~0 ~-7 ~10 ~5 ~9 air",
+    "setblock ~4 ~-1 ~2 andesite",
+    "setblock ~4 ~4 ~-8 deepslate",
+    "setblock ~4 ~5 ~2 deepslate",
+    "setblock ~9 ~-1 ~-2 tuff",
+    "setblock ~9 ~4 ~-8 deepslate",
+    "setblock ~9 ~5 ~-2 deepslate",
+    "setblock ~6 ~-1 ~-4 tuff",
+    "setblock ~6 ~4 ~-8 cobbled_deepslate",
+    "setblock ~6 ~5 ~-4 deepslate",
+    "setblock ~-8 ~-1 ~-6 tuff",
+    "setblock ~-8 ~5 ~-8 tuff",
+    "setblock ~-8 ~5 ~-6 deepslate",
+    "setblock ~9 ~-1 ~-4 andesite",
+    "setblock ~9 ~4 ~-8 tuff",
+    "setblock ~9 ~5 ~-4 deepslate",
+    "setblock ~4 ~-1 ~1 deepslate",
+    "setblock ~4 ~5 ~-8 deepslate_iron_ore",
+    "setblock ~4 ~5 ~1 deepslate",
+    "setblock ~-5 ~-1 ~6 smooth_basalt",
+    "setblock ~-5 ~0 ~-8 deepslate_redstone_ore",
+    "setblock ~-5 ~5 ~6 deepslate",
+    "setblock ~2 ~-1 ~0 tuff",
+    "setblock ~2 ~2 ~-8 tuff",
+    "setblock ~2 ~5 ~0 deepslate",
+    "setblock ~-4 ~-1 ~-3 andesite",
+    "setblock ~-4 ~1 ~-8 tuff",
+    "setblock ~-4 ~5 ~-3 deepslate",
+    "setblock ~-5 ~-1 ~1 tuff",
+    "setblock ~-5 ~3 ~-8 cobbled_deepslate",
+    "setblock ~-5 ~5 ~1 deepslate",
+    "setblock ~0 ~-1 ~-2 tuff",
+    "setblock ~0 ~5 ~-8 deepslate",
+    "setblock ~0 ~5 ~-2 deepslate",
+    "setblock ~7 ~-1 ~-6 cobbled_deepslate",
+    "setblock ~7 ~3 ~-8 tuff",
+    "setblock ~7 ~5 ~-6 deepslate",
+    "setblock ~0 ~-1 ~-1 tuff",
+    "setblock ~0 ~0 ~-8 deepslate_redstone_ore",
+    "setblock ~0 ~5 ~-1 deepslate",
+    "setblock ~6 ~-1 ~-4 cobbled_deepslate",
+    "setblock ~6 ~2 ~-8 tuff",
+    "setblock ~6 ~5 ~-4 deepslate",
+    "setblock ~2 ~-1 ~-3 andesite",
+    "setblock ~2 ~4 ~-8 deepslate_redstone_ore",
+    "setblock ~2 ~5 ~-3 deepslate",
+    "setblock ~-3 ~-1 ~-4 cobbled_deepslate",
+    "setblock ~-3 ~0 ~-8 deepslate_iron_ore",
+    "setblock ~-3 ~5 ~-4 deepslate",
+    "setblock ~-7 ~-1 ~-4 andesite",
+    "setblock ~-7 ~4 ~-8 cobbled_deepslate",
+    "setblock ~-7 ~5 ~-4 deepslate",
+    "setblock ~6 ~-1 ~4 tuff",
+    "setblock ~6 ~0 ~-8 tuff",
+    "setblock ~6 ~5 ~4 deepslate",
+    "setblock ~7 ~-1 ~-1 andesite",
+    "setblock ~7 ~0 ~-8 deepslate_iron_ore",
+    "setblock ~7 ~5 ~-1 deepslate",
+    "setblock ~7 ~-1 ~-5 smooth_basalt",
+    "setblock ~7 ~3 ~-8 deepslate",
+    "setblock ~7 ~5 ~-5 deepslate",
+    "setblock ~-3 ~-1 ~4 deepslate",
+    "setblock ~-3 ~2 ~-8 deepslate_redstone_ore",
+    "setblock ~-3 ~5 ~4 deepslate",
+    "setblock ~4 ~-1 ~2 cobbled_deepslate",
+    "setblock ~4 ~1 ~-8 tuff",
+    "setblock ~4 ~5 ~2 deepslate",
+    "setblock ~4 ~-1 ~8 andesite",
+    "setblock ~4 ~3 ~-8 deepslate",
+    "setblock ~4 ~5 ~8 deepslate",
+    "setblock ~-4 ~-1 ~3 smooth_basalt",
+    "setblock ~-4 ~0 ~-8 deepslate",
+    "setblock ~-4 ~5 ~3 deepslate",
+    "setblock ~1 ~-1 ~-4 cobbled_deepslate",
+    "setblock ~1 ~4 ~-8 tuff",
+    "setblock ~1 ~5 ~-4 deepslate",
+    "setblock ~7 ~-1 ~7 smooth_basalt",
+    "setblock ~7 ~0 ~-8 deepslate_iron_ore",
+    "setblock ~7 ~5 ~7 deepslate",
+    "setblock ~0 ~-1 ~0 tuff",
+    "setblock ~0 ~1 ~-8 tuff",
+    "setblock ~0 ~5 ~0 deepslate",
+    "setblock ~8 ~-1 ~-4 cobbled_deepslate",
+    "setblock ~8 ~5 ~-8 deepslate_redstone_ore",
+    "setblock ~8 ~5 ~-4 deepslate",
+    "setblock ~-7 ~-1 ~8 deepslate",
+    "setblock ~-7 ~3 ~-8 cobbled_deepslate",
+    "setblock ~-7 ~5 ~8 deepslate",
+    "setblock ~-4 ~-1 ~0 smooth_basalt",
+    "setblock ~-4 ~2 ~-8 deepslate_iron_ore",
+    "setblock ~-4 ~5 ~0 deepslate",
+    "setblock ~-8 ~-1 ~2 cobbled_deepslate",
+    "setblock ~-8 ~2 ~-8 deepslate_redstone_ore",
+    "setblock ~-8 ~5 ~2 deepslate",
+    "setblock ~7 ~-1 ~2 tuff",
+    "setblock ~7 ~4 ~-8 cobbled_deepslate",
+    "setblock ~7 ~5 ~2 deepslate",
+    "setblock ~8 ~-1 ~4 deepslate",
+    "setblock ~8 ~2 ~-8 cobbled_deepslate",
+    "setblock ~8 ~5 ~4 deepslate",
+    "setblock ~0 ~-1 ~6 cobbled_deepslate",
+    "setblock ~0 ~4 ~-8 tuff",
+    "setblock ~0 ~5 ~6 deepslate",
+    "setblock ~1 ~-1 ~-6 cobbled_deepslate",
+    "setblock ~1 ~1 ~-8 tuff",
+    "setblock ~1 ~5 ~-6 deepslate",
+    "setblock ~4 ~-1 ~7 cobbled_deepslate",
+    "setblock ~4 ~3 ~-8 deepslate_redstone_ore",
+    "setblock ~4 ~5 ~7 deepslate",
+    "setblock ~5 ~-1 ~-3 smooth_basalt",
+    "setblock ~5 ~3 ~-8 cobbled_deepslate",
+    "setblock ~5 ~5 ~-3 deepslate",
+    "setblock ~-6 ~-1 ~-6 cobbled_deepslate",
+    "setblock ~-6 ~0 ~-8 deepslate_iron_ore",
+    "setblock ~-6 ~5 ~-6 deepslate",
+    "setblock ~-2 ~-1 ~8 smooth_basalt",
+    "setblock ~-2 ~5 ~-8 cobbled_deepslate",
+    "setblock ~-2 ~5 ~8 deepslate",
+    "setblock ~5 ~-1 ~8 cobbled_deepslate",
+    "setblock ~5 ~5 ~-8 tuff",
+    "setblock ~5 ~5 ~8 deepslate",
+    "setblock ~6 ~-1 ~-1 tuff",
+    "setblock ~6 ~3 ~-8 deepslate",
+    "setblock ~6 ~5 ~-1 deepslate",
+    "setblock ~-6 ~-1 ~3 cobbled_deepslate",
+    "setblock ~-6 ~0 ~-8 cobbled_deepslate",
+    "setblock ~-6 ~5 ~3 deepslate",
+    "setblock ~-8 ~-1 ~-6 smooth_basalt",
+    "setblock ~-8 ~0 ~-8 deepslate",
+    "setblock ~-8 ~5 ~-6 deepslate",
+    "setblock ~-9 ~-1 ~-3 deepslate",
+    "setblock ~-9 ~0 ~-8 deepslate_redstone_ore",
+    "setblock ~-9 ~5 ~-3 deepslate",
+    "setblock ~-7 ~-1 ~-4 cobbled_deepslate",
+    "setblock ~-7 ~2 ~-8 tuff",
+    "setblock ~-7 ~5 ~-4 deepslate",
+    "setblock ~-3 ~-1 ~5 smooth_basalt",
+    "setblock ~-3 ~4 ~-8 deepslate_iron_ore",
+    "setblock ~-3 ~5 ~5 deepslate",
+    "setblock ~-4 ~-1 ~7 cobbled_deepslate",
+    "setblock ~-4 ~2 ~-8 deepslate",
+    "setblock ~-4 ~5 ~7 deepslate",
+    "setblock ~-8 ~-1 ~5 deepslate",
+    "setblock ~-8 ~5 ~-8 deepslate_iron_ore",
+    "setblock ~-8 ~5 ~5 deepslate",
+    "setblock ~0 ~-1 ~-2 smooth_basalt",
+    "setblock ~0 ~4 ~-8 deepslate_iron_ore",
+    "setblock ~0 ~5 ~-2 deepslate",
+    "setblock ~-7 ~-1 ~-5 smooth_basalt",
+    "setblock ~-7 ~0 ~-8 tuff",
+    "setblock ~-7 ~5 ~-5 deepslate",
+    "setblock ~7 ~-1 ~-4 smooth_basalt",
+    "setblock ~7 ~1 ~-8 tuff",
+    "setblock ~7 ~5 ~-4 deepslate",
+    "setblock ~4 ~-1 ~4 tuff",
+    "setblock ~4 ~5 ~-8 deepslate",
+    "setblock ~4 ~5 ~4 deepslate",
+    "setblock ~-6 ~-1 ~-1 andesite",
+    "setblock ~-6 ~3 ~-8 deepslate",
+    "setblock ~-6 ~5 ~-1 deepslate",
+    "setblock ~6 ~-1 ~5 andesite",
+    "setblock ~6 ~0 ~-8 deepslate_redstone_ore",
+    "setblock ~6 ~5 ~5 deepslate",
+    "setblock ~5 ~-1 ~1 andesite",
+    "setblock ~5 ~1 ~-8 deepslate",
+    "setblock ~5 ~5 ~1 deepslate",
+    "setblock ~-2 ~-1 ~4 deepslate",
+    "setblock ~-2 ~5 ~-8 deepslate_redstone_ore",
+    "setblock ~-2 ~5 ~4 deepslate",
+    "setblock ~4 ~-1 ~7 smooth_basalt",
+    "setblock ~4 ~0 ~-8 deepslate",
+    "setblock ~4 ~5 ~7 deepslate",
+    "setblock ~-1 ~-1 ~2 deepslate",
+    "setblock ~-1 ~0 ~-8 deepslate_redstone_ore",
+    "setblock ~-1 ~5 ~2 deepslate",
+    "setblock ~7 ~-1 ~7 deepslate",
+    "setblock ~7 ~5 ~-8 tuff",
+    "setblock ~7 ~5 ~7 deepslate",
+    "setblock ~3 ~-1 ~-1 andesite",
+    "setblock ~3 ~0 ~-8 deepslate_redstone_ore",
+    "setblock ~3 ~5 ~-1 deepslate",
+    "setblock ~0 ~-1 ~5 smooth_basalt",
+    "setblock ~0 ~1 ~-8 deepslate_redstone_ore",
+    "setblock ~0 ~5 ~5 deepslate",
+    "setblock ~3 ~-1 ~6 andesite",
+    "setblock ~3 ~3 ~-8 deepslate_redstone_ore",
+    "setblock ~3 ~5 ~6 deepslate",
+    "setblock ~-4 ~-1 ~-2 deepslate",
+    "setblock ~-4 ~1 ~-8 cobbled_deepslate",
+    "setblock ~-4 ~5 ~-2 deepslate",
+    "setblock ~8 ~-1 ~6 andesite",
+    "setblock ~8 ~4 ~-8 cobbled_deepslate",
+    "setblock ~8 ~5 ~6 deepslate",
+    "setblock ~8 ~-1 ~5 deepslate",
+    "setblock ~8 ~2 ~-8 deepslate_redstone_ore",
+    "setblock ~8 ~5 ~5 deepslate",
+    "setblock ~-9 ~-1 ~7 andesite",
+    "setblock ~-9 ~4 ~-8 tuff",
+    "setblock ~-9 ~5 ~7 deepslate",
+    "setblock ~0 ~-1 ~-2 deepslate",
+    "setblock ~0 ~4 ~-8 deepslate_iron_ore",
+    "setblock ~0 ~5 ~-2 deepslate",
+    "setblock ~9 ~-1 ~0 smooth_basalt",
+    "setblock ~9 ~1 ~-8 tuff",
+    "setblock ~9 ~5 ~0 deepslate",
+    "setblock ~8 ~-1 ~-1 cobbled_deepslate",
+    "setblock ~8 ~4 ~-8 tuff",
+    "setblock ~8 ~5 ~-1 deepslate",
+    "setblock ~2 ~-1 ~1 smooth_basalt",
+    "setblock ~2 ~4 ~-8 tuff",
+    "setblock ~2 ~5 ~1 deepslate",
+    "setblock ~5 ~-1 ~5 andesite",
+    "setblock ~5 ~1 ~-8 deepslate_redstone_ore",
+    "setblock ~5 ~5 ~5 deepslate",
+    "setblock ~-1 ~-1 ~4 andesite",
+    "setblock ~-1 ~3 ~-8 deepslate_redstone_ore",
+    "setblock ~-1 ~5 ~4 deepslate",
+    "fill ~-7 ~0 ~-6 ~-7 ~4 ~-6 stripped_spruce_log",
+    "setblock ~-7 ~1 ~-5 lantern",
+    "fill ~7 ~0 ~-6 ~7 ~4 ~-6 stripped_spruce_log",
+    "setblock ~7 ~1 ~-5 lantern",
+    "fill ~-7 ~4 ~-6 ~7 ~4 ~-6 spruce_planks",
+    "setblock ~-3 ~3 ~-6 lantern[hanging=true]",
+    "setblock ~3 ~3 ~-6 lantern[hanging=true]",
+    "fill ~-7 ~0 ~0 ~-7 ~4 ~0 stripped_spruce_log",
+    "setblock ~-7 ~1 ~1 lantern",
+    "fill ~7 ~0 ~0 ~7 ~4 ~0 stripped_spruce_log",
+    "setblock ~7 ~1 ~1 lantern",
+    "fill ~-7 ~4 ~0 ~7 ~4 ~0 spruce_planks",
+    "setblock ~-3 ~3 ~0 lantern[hanging=true]",
+    "setblock ~3 ~3 ~0 lantern[hanging=true]",
+    "fill ~-7 ~0 ~7 ~-7 ~4 ~7 stripped_spruce_log",
+    "setblock ~-7 ~1 ~8 lantern",
+    "fill ~7 ~0 ~7 ~7 ~4 ~7 stripped_spruce_log",
+    "setblock ~7 ~1 ~8 lantern",
+    "fill ~-7 ~4 ~7 ~7 ~4 ~7 spruce_planks",
+    "setblock ~-3 ~3 ~7 lantern[hanging=true]",
+    "setblock ~3 ~3 ~7 lantern[hanging=true]",
+    "setblock ~-4 ~0 ~-3 torch",
+    "setblock ~3 ~0 ~2 torch",
+    "setblock ~0 ~0 ~-4 torch",
+    "setblock ~-2 ~0 ~4 torch",
+    "setblock ~6 ~0 ~4 torch",
+    "setblock ~1 ~0 ~6 torch",
+    "setblock ~-5 ~0 ~6 torch",
+    "fill ~-5 ~0 ~-3 ~4 ~3 ~-1 deepslate",
+    "fill ~0 ~0 ~-2 ~0 ~1 ~-1 air",
+    "setblock ~0 ~1 ~-3 deepslate_diamond_ore",
+    "setblock ~0 ~0 ~-3 deepslate_diamond_ore",
+    "setblock ~1 ~1 ~-3 deepslate_diamond_ore",
+    "setblock ~0 ~0 ~-2 torch",
+    "setblock ~1 ~0 ~0 torch"
+  ],
+  "people": [
+    {
+      "id": "red",
+      "at": [
+        -2.23,
+        0,
+        3.62
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "sweat",
+      "at": [
+        0.5,
+        0,
+        1.56
+      ],
+      "yaw": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=red,limit=1]",
+        "data merge entity @e[tag=red,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "team join race @e[tag=sweat,limit=1]",
+        "data merge entity @e[tag=sweat,limit=1] {NoGravity:1b,Invulnerable:1b}"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_sword"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with netherite_axe"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with netherite_chestplate"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with netherite_leggings"
+      ]
+    },
+    {
+      "t": 1,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with netherite_boots"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.head with air"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] weapon.mainhand with iron_pickaxe"
+      ]
+    },
+    {
+      "t": 2,
+      "cmd": [
+        "item replace entity @e[tag=red,limit=1] weapon.mainhand with iron_pickaxe"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.head with diamond_helmet"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.chest with diamond_chestplate"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.legs with diamond_leggings"
+      ]
+    },
+    {
+      "t": 4,
+      "cmd": [
+        "item replace entity @e[tag=sweat,limit=1] armor.feet with diamond_boots"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "!face tag:sweat 0.5 -4"
+      ]
+    },
+    {
+      "t": 6,
+      "cmd": [
+        "!face tag:red 0.5 -4"
+      ]
+    },
+    {
+      "t": 9,
+      "cmd": [
+        "!walkmob tag:sweat 0.5 -0.52 0.14"
+      ]
+    },
+    {
+      "t": 42,
+      "cmd": [
+        "!slash tag:sweat"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "setblock ~0 ~1 ~-3 air"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "particle block deepslate_diamond_ore ~0.5 ~1.5 ~-2.5 0.27 .27 0.27 .047 24 force"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "newGem",
+      "item": "diamond",
+      "bright": true,
+      "size": 0.5,
+      "at": [
+        0.5,
+        1.45,
+        -2.28
+      ],
+      "in": {
+        "t": 46,
+        "anim": "none"
+      },
+      "out": {
+        "t": 60,
+        "anim": "none"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "offset": [
+            0.0,
+            0.44999999999999996,
+            0.8899999999999999
+          ]
+        },
+        {
+          "t": 13,
+          "offset": [
+            0.0,
+            -0.57,
+            1.7799999999999998
+          ]
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "oreFace",
+      "from": 7,
+      "to": 31,
+      "keys": [
+        {
+          "t": 7,
+          "pos": [
+            0.56,
+            1.41,
+            0.97
+          ],
+          "look": [
+            0.5,
+            1.08,
+            -2.61
+          ],
+          "fov": 75
+        },
+        {
+          "t": 31,
+          "pos": [
+            0.41,
+            1.37,
+            0.44
+          ],
+          "look": [
+            0.5,
+            1.08,
+            -2.61
+          ],
+          "fov": 75
+        }
+      ]
+    },
+    {
+      "name": "revealPick",
+      "from": 27,
+      "to": 66,
+      "keys": [
+        {
+          "t": 27,
+          "pos": [
+            0.5,
+            1.51,
+            -1.04
+          ],
+          "look": [
+            0.5,
+            1.43,
+            -2.53
+          ],
+          "fov": 72
+        },
+        {
+          "t": 66,
+          "pos": [
+            0.58,
+            0.96,
+            -1.32
+          ],
+          "look": [
+            0.5,
+            1.1,
+            -2.42
+          ],
+          "fov": 72
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 3200
+  },
+  "rules": {
+    "freezeFluids": true
+  }
+}
