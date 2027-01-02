@@ -39,8 +39,13 @@ def main():
   for f in range(needed):
    ok,im=cap.read(); assert ok,(name,f)
    t=t0+f/FPS
-   if j==0 and f==8: cv2.imwrite('result/SparkleDepartment-cover.jpg',im)
+   if name=='spark_reveal' and f==8:
+    cover=im.copy(); gfx.paste_center(cover,gfx.render_line(('WHO','DOES','THIS?'),1,5.0,'#ffe455',0),180); cv2.imwrite('result/SparkleDepartment-cover.jpg',cover)
    while idx+1<len(groups) and t>=groups[idx+1][0][0]-.03: idx+=1
+   if name in ('spark_call','spark_ring'):
+    gfx.paste_center(im,gfx.render_line(('INCOMING','CALL'),0,3.8,'#ffe455',0),170)
+   if name=='spark_lawyer':
+    gfx.paste_center(im,gfx.render_line(('COW', 'LAWYER'),1,4.0,'#ffe455',0),170)
    if t<=end+.15:
     line=groups[idx]; active=max(0,sum(x[0]<=t+.025 for x in line)-1); dt=max(0,t-line[active][0]); bounce=round(14*math.sin(min(1,dt/.16)*math.pi))
     gfx.paste_center(im,gfx.render_line(tuple(x[2] for x in line),active,5.0,'#ffe455',bounce),960)
