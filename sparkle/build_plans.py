@@ -41,3 +41,28 @@ save('spark_law',[
  {'t':155,'cmd':['fill ~0 ~0 ~-1 ~2 ~3 ~1 air','particle minecraft:happy_villager ~1 ~1 ~0 .3 .5 .3 .1 40 force']}],
  [prop('emptybag','bundle',[-.5,1.3,1]),prop('bone','bone_meal',[-1.5,1.4,0],25,size=1.5),prop('lawphone','clock',[.4,1.5,1],160)],
  [('spark_empty',0,45,[-2.5,1.8,4],[-.5,1.3,0]),('spark_grow',45,90,[-5,3,5],[-3,1,0]),('spark_tree',90,145,[3,2.3,5],[1,1.4,0]),('spark_lawyer',155,220,[2.8,1.8,4.5],[1,1,0])],length=230)
+# Visibility pass: Gary has no body; the pouch and phone are his only visible possessions.
+from PIL import Image,ImageDraw
+im=Image.new('RGBA',(16,16),(0,0,0,0)); d=ImageDraw.Draw(im)
+d.rounded_rectangle((3,0,12,15),radius=2,fill=(22,25,30,255),outline=(110,116,121,255))
+d.rectangle((4,2,11,12),fill=(66,194,207,255)); d.rectangle((6,4,9,5),fill=(234,255,244,255)); d.point((7,14),fill=(230,230,230,255))
+im.save('sparkle/phone.png')
+for path in P.glob('spark_*.json'):
+ d=json.loads(path.read_text()); d['player']['pos']=[14,0,14]; d['player']['face']=[0,1,0]
+ d['setup']=[x.replace('time set 1500','time set 18000') for x in d['setup']]
+ d['looks']={'textures':{'item/paper':'../sparkle/phone.png'}}
+ for p in d['props']:
+  p['size']=.52
+  if p['item']=='clock': p['item']='paper'; p['size']=.68
+  if p['item']=='bone_meal': p['size']=.85
+ if path.stem=='spark_hook':
+  d['people']=[{'id':'victim','at':[0,0,0],'yaw':0,'skin':False}]
+  d['actions']=[]
+  d['events'][0]['cmd']=['particle minecraft:poof ~0 ~1 ~0 .35 .5 .35 .08 80 force','kill @e[tag=victim,limit=1]']
+ if path.stem=='spark_farm':
+  d['events'][0]['cmd'].append('kill @e[type=chicken,tag=flock,limit=4]')
+  d['cameras']+=cams([('spark_disappear',30,80,[4,4,7],[0,.8,-1])])
+ if path.stem=='spark_law':
+  d['events'][1]['cmd']=['particle minecraft:poof ~1 ~1 ~0 .4 .7 .4 .1 70 force','fill ~0 ~2 ~-2 ~2 ~3 ~0 oak_leaves[persistent=true]','setblock ~1 ~0 ~-1 oak_log','setblock ~1 ~1 ~-1 oak_log']
+  d['events'][2]['cmd']=['fill ~0 ~2 ~-2 ~2 ~3 ~0 air','setblock ~1 ~0 ~-1 air','setblock ~1 ~1 ~-1 air','particle minecraft:happy_villager ~1 ~1 ~0 .3 .5 .3 .1 40 force']
+ path.write_text(json.dumps(d,indent=2))

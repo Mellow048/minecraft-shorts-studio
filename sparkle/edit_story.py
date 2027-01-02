@@ -9,7 +9,7 @@ import edit_b_v3 as gfx
 
 FPS=60; W=720; H=1280
 # Word-boundary indices are checked against the script before use.
-SHOTS=[(0,'spark_die'),(6,'spark_reveal'),(12,'spark_pouch'),(16,'spark_phone'),(21,'spark_death'),(25,'spark_call'),(29,'spark_tp'),(32,'spark_pouch'),(38,'spark_sprinkle'),(42,'spark_sprinkle'),(46,'spark_farmwide'),(55,'spark_ring'),(59,'spark_rush'),(63,'spark_tp'),(67,'spark_cow'),(73,'spark_cow'),(79,'spark_call'),(83,'spark_empty'),(88,'spark_empty'),(93,'spark_grow'),(99,'spark_farmwide'),(101,'spark_grow'),(103,'spark_tree'),(108,'spark_empty'),(113,'spark_grow'),(115,'spark_phone'),(121,'spark_phone'),(124,'spark_lawyer')]
+SHOTS=[(0,'spark_die'),(6,'spark_reveal'),(12,'spark_pouch'),(16,'spark_phone'),(21,'spark_death'),(25,'spark_call'),(29,'spark_tp'),(32,'spark_pouch'),(38,'spark_sprinkle'),(42,'spark_sprinkle'),(46,'spark_farmwide'),(55,'spark_ring'),(59,'spark_rush'),(63,'spark_tp'),(67,'spark_cow'),(73,'spark_cow'),(79,'spark_call'),(83,'spark_empty'),(88,'spark_empty'),(93,'spark_grow'),(99,'spark_disappear'),(101,'spark_grow'),(103,'spark_tree'),(108,'spark_empty'),(113,'spark_grow'),(115,'spark_phone'),(121,'spark_phone'),(124,'spark_lawyer')]
 
 def stamp(t):
  n=round(t*1000); return f'{n//3600000:02}:{n//60000%60:02}:{n//1000%60:02},{n%1000:03}'
@@ -44,6 +44,8 @@ def main():
    while idx+1<len(groups) and t>=groups[idx+1][0][0]-.03: idx+=1
    if name in ('spark_call','spark_ring'):
     gfx.paste_center(im,gfx.render_line(('INCOMING','CALL'),0,3.8,'#ffe455',0),170)
+   if name=='spark_empty' and t>=marks[87]:
+    gfx.paste_center(im,gfx.render_line(('EMPTY!',),0,4.0,'#ff6666',0),170)
    if name=='spark_lawyer':
     gfx.paste_center(im,gfx.render_line(('COW', 'LAWYER'),1,4.0,'#ffe455',0),170)
    if t<=end+.15:
