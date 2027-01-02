@@ -31,17 +31,7 @@
     "setblock ~3 ~1 ~-1 lantern",
     "summon skeleton ~0 ~0 ~-2 {NoAI:1b,Silent:1b,Tags:[\"death\"],HandItems:[{id:\"minecraft:iron_hoe\",count:1},{}]}"
   ],
-  "people": [
-    {
-      "id": "gary",
-      "at": [
-        1.2,
-        0,
-        0.2
-      ],
-      "yaw": 0
-    }
-  ],
+  "people": [],
   "events": [
     {
       "t": 38,
@@ -53,25 +43,6 @@
       "t": 100,
       "cmd": [
         "particle minecraft:poof ~1 ~1 ~1 .4 .5 .3 .08 60 force"
-      ]
-    },
-    {
-      "t": 5,
-      "cmd": [
-        "!face tag:gary 0 4",
-        "!walkmob tag:gary .6 1.0 .08"
-      ]
-    },
-    {
-      "t": 45,
-      "cmd": [
-        "!face tag:gary 1 0"
-      ]
-    },
-    {
-      "t": 85,
-      "cmd": [
-        "!walkmob tag:gary 1.6 1.0 .07"
       ]
     }
   ],

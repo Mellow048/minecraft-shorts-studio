@@ -54,15 +54,6 @@
       ],
       "yaw": 0,
       "skin": false
-    },
-    {
-      "id": "gary",
-      "at": [
-        15,
-        0,
-        15
-      ],
-      "yaw": 0
     }
   ],
   "events": [
@@ -80,28 +71,9 @@
       ]
     },
     {
-      "t": 30,
-      "cmd": [
-        "tp @e[tag=gary,limit=1] ~1.2 ~0 ~0.2",
-        "!face tag:gary 0 4"
-      ]
-    },
-    {
-      "t": 45,
-      "cmd": [
-        "!walkmob tag:gary .6 1 .08"
-      ]
-    },
-    {
       "t": 65,
       "cmd": [
         "particle minecraft:poof ~0 ~1 ~0 .4 .5 .4 .1 90 force"
-      ]
-    },
-    {
-      "t": 85,
-      "cmd": [
-        "!face tag:gary 0 0"
       ]
     },
     {

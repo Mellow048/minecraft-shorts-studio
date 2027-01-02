@@ -1,0 +1,388 @@
+{
+  "name": "spark_escalate",
+  "length": 240,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      16
+    ],
+    "face": [
+      0,
+      1,
+      0
+    ],
+    "protect": true
+  },
+  "setup": [
+    "time set 4000",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule do_mob_spawning false",
+    "gamerule do_fire_tick false",
+    "fill ~-16 ~-2 ~-16 ~16 ~-1 ~16 stone",
+    "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 grass_block",
+    "fill ~-2 ~-1 ~-2 ~2 ~-1 ~1 magma_block",
+    "fill ~-2 ~0 ~-2 ~2 ~0 ~1 lava",
+    "fill ~-4 ~0 ~-5 ~-4 ~4 ~-5 oak_log",
+    "fill ~-6 ~4 ~-7 ~-2 ~6 ~-3 oak_leaves[persistent=true]",
+    "setblock ~3 ~0 ~1 chest[facing=south]",
+    "summon skeleton ~-4 ~0 ~-1 {NoAI:1b,Silent:1b,Tags:[\"archer\"]}"
+  ],
+  "rules": {
+    "freezeFluids": true
+  },
+  "looks": {
+    "textures": {
+      "item/paper": "../sparkle/phone.png"
+    }
+  },
+  "people": [
+    {
+      "id": "victim",
+      "at": [
+        0,
+        0,
+        4
+      ],
+      "yaw": 180,
+      "skin": false
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "!walkmob tag:victim 0 1.5 .12"
+      ]
+    },
+    {
+      "t": 26,
+      "cmd": [
+        "particle minecraft:crit ~0 ~1 ~1 .3 .3 .3 .05 20 force"
+      ]
+    },
+    {
+      "t": 30,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~0"
+      ]
+    },
+    {
+      "t": 32,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .4 .5 .4 .08 70 force",
+        "effect give @e[tag=victim,limit=1] invisibility 10 0 true"
+      ]
+    },
+    {
+      "t": 65,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~4",
+        "effect clear @e[tag=victim,limit=1]"
+      ]
+    },
+    {
+      "t": 83,
+      "cmd": [
+        "!walkmob tag:victim 0 1 .12"
+      ]
+    },
+    {
+      "t": 120,
+      "cmd": [
+        "setblock ~0 ~0 ~1 cobblestone",
+        "setblock ~0 ~0 ~0 cobblestone"
+      ]
+    },
+    {
+      "t": 145,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .8 .7 .8 .1 250 force",
+        "effect give @e[tag=victim,limit=1] invisibility 7 0 true"
+      ]
+    },
+    {
+      "t": 180,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~4",
+        "effect clear @e[tag=victim,limit=1]"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "sack",
+      "item": "bundle",
+      "at": [
+        1,
+        1.2,
+        2
+      ],
+      "size": 1.5,
+      "in": {
+        "t": 80,
+        "anim": "pop"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 20,
+          "offset": [
+            -0.5,
+            0.5,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "item": "paper",
+      "at": [
+        2,
+        1.7,
+        2
+      ],
+      "size": 0.7,
+      "in": {
+        "t": 0,
+        "anim": "pop"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "arrow",
+      "from": 0,
+      "to": 56,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            3,
+            2,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 56,
+          "pos": [
+            3.25,
+            2,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "from": 57,
+      "to": 88,
+      "keys": [
+        {
+          "t": 57,
+          "pos": [
+            2,
+            1.8,
+            4
+          ],
+          "look": [
+            1,
+            1.4,
+            2
+          ],
+          "fov": 65
+        },
+        {
+          "t": 88,
+          "pos": [
+            2.25,
+            1.8,
+            3.8
+          ],
+          "look": [
+            1,
+            1.4,
+            2
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "return",
+      "from": 90,
+      "to": 116,
+      "keys": [
+        {
+          "t": 90,
+          "pos": [
+            4,
+            2.3,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 116,
+          "pos": [
+            4.25,
+            2.3,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "from": 117,
+      "to": 143,
+      "keys": [
+        {
+          "t": 117,
+          "pos": [
+            3,
+            3,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 143,
+          "pos": [
+            3.25,
+            3,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "blizzard",
+      "from": 144,
+      "to": 179,
+      "keys": [
+        {
+          "t": 144,
+          "pos": [
+            3,
+            2.5,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 179,
+          "pos": [
+            3.25,
+            2.5,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "again",
+      "from": 180,
+      "to": 224,
+      "keys": [
+        {
+          "t": 180,
+          "pos": [
+            3,
+            2.5,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 224,
+          "pos": [
+            3.25,
+            2.5,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 4000
+  }
+}

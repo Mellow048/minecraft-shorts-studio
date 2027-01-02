@@ -1,0 +1,309 @@
+{
+  "name": "spark_repeat",
+  "length": 240,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      16
+    ],
+    "face": [
+      0,
+      1,
+      0
+    ],
+    "protect": true
+  },
+  "setup": [
+    "time set 4000",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule do_mob_spawning false",
+    "gamerule do_fire_tick false",
+    "fill ~-16 ~-2 ~-16 ~16 ~-1 ~16 stone",
+    "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 grass_block",
+    "fill ~-2 ~-1 ~-2 ~2 ~-1 ~1 magma_block",
+    "fill ~-2 ~0 ~-2 ~2 ~0 ~1 lava",
+    "fill ~-4 ~0 ~-5 ~-4 ~4 ~-5 oak_log",
+    "fill ~-6 ~4 ~-7 ~-2 ~6 ~-3 oak_leaves[persistent=true]",
+    "setblock ~3 ~0 ~1 chest[facing=south]",
+    "setblock ~-3 ~0 ~2 oak_sign[rotation=0]"
+  ],
+  "rules": {
+    "freezeFluids": true
+  },
+  "looks": {
+    "textures": {
+      "item/paper": "../sparkle/phone.png"
+    }
+  },
+  "people": [
+    {
+      "id": "victim",
+      "at": [
+        0,
+        0,
+        4
+      ],
+      "yaw": 180,
+      "skin": false
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "cmd": [
+        "!walkmob tag:victim 0 0 .18"
+      ]
+    },
+    {
+      "t": 19,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .3 .5 .3 .08 55 force",
+        "effect give @e[tag=victim,limit=1] invisibility 8 0 true"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~4",
+        "effect clear @e[tag=victim,limit=1]",
+        "!walkmob tag:victim 0 0 .18"
+      ]
+    },
+    {
+      "t": 66,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .3 .5 .3 .08 55 force",
+        "effect give @e[tag=victim,limit=1] invisibility 8 0 true"
+      ]
+    },
+    {
+      "t": 92,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~4",
+        "effect clear @e[tag=victim,limit=1]",
+        "!walkmob tag:victim 0 0 .18"
+      ]
+    },
+    {
+      "t": 112,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .3 .5 .3 .08 55 force",
+        "effect give @e[tag=victim,limit=1] invisibility 8 0 true"
+      ]
+    },
+    {
+      "t": 145,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~3",
+        "effect clear @e[tag=victim,limit=1]"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "pouch",
+      "item": "bundle",
+      "at": [
+        1,
+        1.4,
+        2
+      ],
+      "size": 0.7,
+      "in": {
+        "t": 5,
+        "anim": "pop"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 20,
+          "offset": [
+            -0.6,
+            0.2,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "item": "paper",
+      "at": [
+        1.7,
+        1.7,
+        2
+      ],
+      "size": 0.7,
+      "in": {
+        "t": 50,
+        "anim": "pop"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "repeat1",
+      "from": 0,
+      "to": 42,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            4,
+            2.5,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 42,
+          "pos": [
+            4.25,
+            2.5,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "repeat2",
+      "from": 44,
+      "to": 87,
+      "keys": [
+        {
+          "t": 44,
+          "pos": [
+            3.8,
+            2,
+            4
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 87,
+          "pos": [
+            4.05,
+            2,
+            3.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "repeat3",
+      "from": 90,
+      "to": 132,
+      "keys": [
+        {
+          "t": 90,
+          "pos": [
+            -3,
+            2.7,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 132,
+          "pos": [
+            -2.75,
+            2.7,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "notice",
+      "from": 140,
+      "to": 200,
+      "keys": [
+        {
+          "t": 140,
+          "pos": [
+            3,
+            2,
+            5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        },
+        {
+          "t": 200,
+          "pos": [
+            3.25,
+            2,
+            4.8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "fov": 65
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 4000
+  }
+}

@@ -1,0 +1,19 @@
+import json
+from pathlib import Path
+P=Path('plans')
+for name in ['spark_hook','spark_dispatch']:
+ p=P/(name+'.json'); d=json.loads(p.read_text());d['people']=[x for x in d.get('people',[]) if x['id']!='gary'];d['events']=[e for e in d['events'] if not any('gary' in x for x in e.get('cmd',[]))];p.write_text(json.dumps(d,indent=2))
+def plan(name, events, cameras, props=(), people=(), setup=()):
+ d={'name':name,'length':240,'stage':{'type':'flat'},'player':{'pos':[16,0,16],'face':[0,1,0],'protect':True},'setup':['time set 4000','weather clear','gamerule do_weather_cycle false','gamerule do_mob_spawning false','gamerule do_fire_tick false','fill ~-16 ~-2 ~-16 ~16 ~-1 ~16 stone','fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 grass_block','fill ~-2 ~-1 ~-2 ~2 ~-1 ~1 magma_block','fill ~-2 ~0 ~-2 ~2 ~0 ~1 lava','fill ~-4 ~0 ~-5 ~-4 ~4 ~-5 oak_log','fill ~-6 ~4 ~-7 ~-2 ~6 ~-3 oak_leaves[persistent=true]','setblock ~3 ~0 ~1 chest[facing=south]']+list(setup),'rules':{'freezeFluids':True},'looks':{'textures':{'item/paper':'../sparkle/phone.png'}},'people':list(people),'events':events,'actions':[],'props':list(props),'cameras':[],'export':{'width':720,'height':1280,'fps':60,'timeOfDay':4000}}
+ for n,a,b,pos,look in cameras:
+  d['cameras'].append({'name':n,'from':a,'to':b,'keys':[{'t':a,'pos':pos,'look':look,'fov':65},{'t':b,'pos':[pos[0]+.25,pos[1],pos[2]-.2],'look':look,'fov':65}]})
+ (P/(name+'.json')).write_text(json.dumps(d,indent=2))
+def cam(n,a,b,p=[4,2.5,5],look=[0,1,0]):return (n,a,b,p,look)
+def prop(i,item,p,t=0,offset=None,size=.7):
+ x={'id':i,'item':item,'at':p,'size':size,'in':{'t':t,'anim':'pop'}}
+ if offset:x['keys']=[{'t':0,'offset':[0,0,0]},{'t':20,'offset':offset,'rot':[0,0,65]}]
+ return x
+def ev(t,*c):return {'t':t,'cmd':list(c)}
+victim={'id':'victim','at':[0,0,4],'yaw':180,'skin':False}
+plan('spark_repeat',[ev(1,'!walkmob tag:victim 0 0 .18'),ev(19,'particle minecraft:poof ~0 ~1 ~0 .3 .5 .3 .08 55 force','effect give @e[tag=victim,limit=1] invisibility 8 0 true'),ev(45,'tp @e[tag=victim,limit=1] ~0 ~0 ~4','effect clear @e[tag=victim,limit=1]','!walkmob tag:victim 0 0 .18'),ev(66,'particle minecraft:poof ~0 ~1 ~0 .3 .5 .3 .08 55 force','effect give @e[tag=victim,limit=1] invisibility 8 0 true'),ev(92,'tp @e[tag=victim,limit=1] ~0 ~0 ~4','effect clear @e[tag=victim,limit=1]','!walkmob tag:victim 0 0 .18'),ev(112,'particle minecraft:poof ~0 ~1 ~0 .3 .5 .3 .08 55 force','effect give @e[tag=victim,limit=1] invisibility 8 0 true'),ev(145,'tp @e[tag=victim,limit=1] ~0 ~0 ~3','effect clear @e[tag=victim,limit=1]')],[cam('repeat1',0,42),cam('repeat2',44,87,[3.8,2,4]),cam('repeat3',90,132,[-3,2.7,5]),cam('notice',140,200,[3,2,5])],[prop('pouch','bundle',[1,1.4,2],5,[-.6,.2,0]),prop('phone','paper',[1.7,1.7,2],50)], [victim],['setblock ~-3 ~0 ~2 oak_sign[rotation=0]'])
+plan('spark_escalate',[ev(1,'!walkmob tag:victim 0 1.5 .12'),ev(26,'particle minecraft:crit ~0 ~1 ~1 .3 .3 .3 .05 20 force'),ev(30,'tp @e[tag=victim,limit=1] ~0 ~0 ~0'),ev(32,'particle minecraft:poof ~0 ~1 ~0 .4 .5 .4 .08 70 force','effect give @e[tag=victim,limit=1] invisibility 10 0 true'),ev(65,'tp @e[tag=victim,limit=1] ~0 ~0 ~4','effect clear @e[tag=victim,limit=1]'),ev(83,'!walkmob tag:victim 0 1 .12'),ev(120,'setblock ~0 ~0 ~1 cobblestone','setblock ~0 ~0 ~0 cobblestone'),ev(145,'particle minecraft:poof ~0 ~1 ~0 .8 .7 .8 .1 250 force','effect give @e[tag=victim,limit=1] invisibility 7 0 true'),ev(180,'tp @e[tag=victim,limit=1] ~0 ~0 ~4','effect clear @e[tag=victim,limit=1]')],[cam('arrow',0,56,[3,2,5]),cam('empty',57,88,[2,1.8,4],[1,1.4,2]),cam('return',90,116,[4,2.3,5]),cam('bridge',117,143,[3,3,5]),cam('blizzard',144,179,[3,2.5,5]),cam('again',180,224,[3,2.5,5])],[prop('sack','bundle',[1,1.2,2],80,[-.5,.5,0],1.5),prop('phone','paper',[2,1.7,2],0)], [victim],['summon skeleton ~-4 ~0 ~-1 {NoAI:1b,Silent:1b,Tags:["archer"]}'])
