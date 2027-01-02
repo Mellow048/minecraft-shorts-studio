@@ -60,6 +60,12 @@
       "cmd": [
         "particle minecraft:happy_villager ~0 ~1 ~0 .3 .5 .3 .05 35 force"
       ]
+    },
+    {
+      "t": 25,
+      "cmd": [
+        "kill @e[type=zombie,tag=attacker]"
+      ]
     }
   ],
   "actions": [],

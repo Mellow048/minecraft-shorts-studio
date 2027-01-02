@@ -59,6 +59,7 @@ for path in P.glob('spark_*.json'):
   d['people']=[{'id':'victim','at':[0,0,0],'yaw':0,'skin':False}]
   d['actions']=[]
   d['events'][0]['cmd']=['particle minecraft:poof ~0 ~1 ~0 .35 .5 .35 .08 80 force','kill @e[tag=victim,limit=1]']
+  d['events'].append({'t':25,'cmd':['kill @e[type=zombie,tag=attacker]']})
  if path.stem=='spark_farm':
   d['events'][0]['cmd'].append('kill @e[type=chicken,tag=flock,limit=4]')
   d['cameras']+=cams([('spark_disappear',30,80,[4,4,7],[0,.8,-1])])
