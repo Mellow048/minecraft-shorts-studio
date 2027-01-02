@@ -7,7 +7,7 @@ SR=48000
 
 def read(p,channels):
  data=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(SR),'-ac',str(channels),'-f','f32le','-']),dtype='<f4')
- return data.reshape(-1,channels)
+ return data.reshape(-1,channels).copy()
 def rms(x):return float(np.sqrt(np.mean(x*x))+1e-9)
 def main():
  words=json.loads(Path('voice/short.json').read_text()); times=[w['offset']/1e7 for w in words]; end=(words[-1]['offset']+words[-1]['duration'])/1e7+2.5; n=math.ceil(end*SR)
