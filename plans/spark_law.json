@@ -49,19 +49,32 @@
     {
       "id": "gary",
       "at": [
-        1.2,
+        -1.8,
         0,
-        0.2
+        1.2
       ],
       "yaw": 0
     }
   ],
   "events": [
     {
+      "t": 5,
+      "cmd": [
+        "!face tag:gary 1 0",
+        "!walkmob tag:gary -1.2 1.0 .05"
+      ]
+    },
+    {
       "t": 50,
       "cmd": [
         "particle minecraft:happy_villager ~-3 ~1 ~0 .8 .5 .8 .08 60 force",
         "fill ~-5 ~0 ~-3 ~-2 ~0 ~2 wheat[age=7]"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "!face tag:gary 1 0"
       ]
     },
     {
@@ -80,25 +93,6 @@
         "setblock ~1 ~0 ~-1 air",
         "setblock ~1 ~1 ~-1 air",
         "particle minecraft:happy_villager ~1 ~1 ~0 .3 .5 .3 .1 40 force"
-      ]
-    },
-    {
-      "t": 5,
-      "cmd": [
-        "!face tag:gary 0 4",
-        "!walkmob tag:gary .6 1.0 .08"
-      ]
-    },
-    {
-      "t": 45,
-      "cmd": [
-        "!face tag:gary 1 0"
-      ]
-    },
-    {
-      "t": 85,
-      "cmd": [
-        "!walkmob tag:gary 1.6 1.0 .07"
       ]
     }
   ],

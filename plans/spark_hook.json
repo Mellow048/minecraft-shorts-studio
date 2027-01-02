@@ -320,5 +320,8 @@
     "people": {
       "gary": "../sparkle/ghost.png"
     }
+  },
+  "rules": {
+    "freezeFluids": true
   }
 }

@@ -93,3 +93,12 @@ d['events']=[e for e in d['events'] if not any('tag:gary' in c for c in e.get('c
 d['events'] += [{'t':0,'cmd':['!walkmob tag:victim 0 -1 .12']},{'t':30,'cmd':['tp @e[tag=gary,limit=1] ~1.2 ~0 ~0.2','!face tag:gary 0 4']},{'t':45,'cmd':['!walkmob tag:gary .6 1 .08']},{'t':85,'cmd':['!face tag:gary 0 0']}]
 d['events'].sort(key=lambda x:x.get('t',0)); p.write_text(json.dumps(d,indent=2))
 p=P/'spark_hook.json'; d=json.loads(p.read_text()); d['setup']=[x for x in d['setup'] if not x.startswith('summon zombie')]; d['events']=[e for e in d['events'] if not any('tag=attacker' in c for c in e.get('cmd',[]))]; p.write_text(json.dumps(d,indent=2))
+# Keep the hazard contained, and keep the ghost clear of the cow at the payoff.
+p=P/'spark_hook.json'; d=json.loads(p.read_text()); d['rules']={'freezeFluids':True}; p.write_text(json.dumps(d,indent=2))
+for name in ['spark_farm','spark_law']:
+ p=P/(name+'.json'); d=json.loads(p.read_text())
+ for person in d['people']:
+  if person['id']=='gary': person['at']=[-1.8,0,1.2]
+ d['events']=[e for e in d['events'] if not any('tag:gary' in c for c in e.get('cmd',[]))]
+ d['events'] += [{'t':5,'cmd':['!face tag:gary 1 0','!walkmob tag:gary -1.2 1.0 .05']},{'t':85,'cmd':['!face tag:gary 1 0']}]
+ d['events'].sort(key=lambda e:e.get('t',0));p.write_text(json.dumps(d,indent=2))
