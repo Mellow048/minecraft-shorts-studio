@@ -6,7 +6,7 @@ on:
         description: Stage prefix
         required: true
         type: choice
-        options: [tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end, spark_hook, spark_dispatch, spark_farm, spark_law, spark_repeat, spark_escalate]
+        options: [tunnel, market, refund, bridge, boat, village, marina, finish, quiz, signal, clock, rack, crossing, passenger, riverside, bazaar, change, button, rematch, serverchair, b1_toll, b2_boat, b3_sales, b4_end, spark_hook, spark_dispatch, spark_farm, spark_law, spark_repeat, spark_escalate, spark_retake]
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,336 @@
+{
+  "name": "spark_retake",
+  "length": 240,
+  "stage": {
+    "type": "flat"
+  },
+  "player": {
+    "pos": [
+      16,
+      0,
+      16
+    ],
+    "face": [
+      0,
+      1,
+      0
+    ],
+    "protect": true
+  },
+  "setup": [
+    "time set 4000",
+    "weather clear",
+    "gamerule do_weather_cycle false",
+    "gamerule do_mob_spawning false",
+    "gamerule do_fire_tick false",
+    "fill ~-16 ~-2 ~-16 ~16 ~-1 ~16 stone",
+    "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 grass_block",
+    "fill ~-2 ~-1 ~-2 ~2 ~-1 ~1 magma_block",
+    "fill ~-2 ~0 ~-2 ~2 ~0 ~1 lava",
+    "fill ~-4 ~0 ~-5 ~-4 ~4 ~-5 oak_log",
+    "fill ~-6 ~4 ~-7 ~-2 ~6 ~-3 oak_leaves[persistent=true]",
+    "setblock ~3 ~0 ~1 chest[facing=south]",
+    "summon skeleton ~-4 ~0 ~-1 {NoAI:1b,Silent:1b,Tags:[\"archer\"]}",
+    "item replace entity @e[type=skeleton,tag=archer,limit=1] weapon.mainhand with bow",
+    "setblock ~-3 ~0 ~3 oak_sign[rotation=0]"
+  ],
+  "rules": {
+    "freezeFluids": true
+  },
+  "looks": {
+    "textures": {
+      "item/paper": "../sparkle/phone.png"
+    }
+  },
+  "people": [
+    {
+      "id": "victim",
+      "at": [
+        0,
+        0,
+        3.6
+      ],
+      "yaw": 180,
+      "skin": false
+    }
+  ],
+  "events": [
+    {
+      "t": 3,
+      "cmd": [
+        "!face tag:victim 0 -1",
+        "!face tag:archer 0 3"
+      ]
+    },
+    {
+      "t": 15,
+      "cmd": [
+        "summon arrow ~-3.5 ~1.25 ~-.6 {NoGravity:1b,Motion:[0.24d,0.0d,0.18d]}"
+      ]
+    },
+    {
+      "t": 27,
+      "cmd": [
+        "particle minecraft:crit ~0 ~1 ~3 .3 .3 .3 .05 20 force",
+        "!walkmob tag:victim 0 0 .18"
+      ]
+    },
+    {
+      "t": 40,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .4 .5 .4 .08 70 force",
+        "effect give @e[tag=victim,limit=1] invisibility 9 0 true"
+      ]
+    },
+    {
+      "t": 80,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~3.8",
+        "effect clear @e[tag=victim,limit=1]",
+        "data merge entity @e[tag=victim,limit=1] {Fire:0s}"
+      ]
+    },
+    {
+      "t": 101,
+      "cmd": [
+        "setblock ~0 ~0 ~1 cobblestone"
+      ]
+    },
+    {
+      "t": 110,
+      "cmd": [
+        "setblock ~0 ~0 ~0 cobblestone"
+      ]
+    },
+    {
+      "t": 119,
+      "cmd": [
+        "setblock ~0 ~0 ~-1 cobblestone"
+      ]
+    },
+    {
+      "t": 130,
+      "cmd": [
+        "!walkmob tag:victim 0 1 .11"
+      ]
+    },
+    {
+      "t": 150,
+      "cmd": [
+        "particle minecraft:poof ~0 ~1 ~0 .8 .7 .8 .1 250 force",
+        "effect give @e[tag=victim,limit=1] invisibility 8 0 true"
+      ]
+    },
+    {
+      "t": 181,
+      "cmd": [
+        "tp @e[tag=victim,limit=1] ~0 ~0 ~3.8",
+        "effect clear @e[tag=victim,limit=1]",
+        "data merge entity @e[tag=victim,limit=1] {Fire:0s}",
+        "item replace entity @e[tag=victim,limit=1] weapon.mainhand with cobblestone"
+      ]
+    }
+  ],
+  "actions": [],
+  "props": [
+    {
+      "id": "sack",
+      "item": "bundle",
+      "at": [
+        1,
+        1.2,
+        2
+      ],
+      "size": 1.5,
+      "in": {
+        "t": 80,
+        "anim": "pop"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 20,
+          "offset": [
+            -0.5,
+            0.5,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "item": "paper",
+      "at": [
+        2,
+        1.7,
+        2
+      ],
+      "size": 0.7,
+      "in": {
+        "t": 0,
+        "anim": "pop"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "shoot_ret",
+      "from": 5,
+      "to": 45,
+      "keys": [
+        {
+          "t": 5,
+          "pos": [
+            5,
+            3,
+            6
+          ],
+          "look": [
+            -1,
+            1,
+            1
+          ],
+          "fov": 65
+        },
+        {
+          "t": 45,
+          "pos": [
+            5.2,
+            3,
+            5.8
+          ],
+          "look": [
+            -1,
+            1,
+            1
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "construct_ret",
+      "from": 82,
+      "to": 126,
+      "keys": [
+        {
+          "t": 82,
+          "pos": [
+            4.8,
+            3.1,
+            6
+          ],
+          "look": [
+            0,
+            1,
+            2
+          ],
+          "fov": 65
+        },
+        {
+          "t": 126,
+          "pos": [
+            5.0,
+            3.1,
+            5.8
+          ],
+          "look": [
+            0,
+            1,
+            2
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "fall_ret",
+      "from": 130,
+      "to": 163,
+      "keys": [
+        {
+          "t": 130,
+          "pos": [
+            4.3,
+            3,
+            6
+          ],
+          "look": [
+            0,
+            1,
+            1
+          ],
+          "fov": 65
+        },
+        {
+          "t": 163,
+          "pos": [
+            4.5,
+            3,
+            5.8
+          ],
+          "look": [
+            0,
+            1,
+            1
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "name": "return_ret",
+      "from": 181,
+      "to": 224,
+      "keys": [
+        {
+          "t": 181,
+          "pos": [
+            4.5,
+            2.7,
+            7
+          ],
+          "look": [
+            0,
+            1,
+            3
+          ],
+          "fov": 65
+        },
+        {
+          "t": 224,
+          "pos": [
+            4.7,
+            2.7,
+            6.8
+          ],
+          "look": [
+            0,
+            1,
+            3
+          ],
+          "fov": 65
+        }
+      ]
+    }
+  ],
+  "export": {
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "timeOfDay": 4000
+  }
+}
