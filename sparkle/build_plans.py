@@ -67,3 +67,29 @@ for path in P.glob('spark_*.json'):
   d['events'][1]['cmd']=['particle minecraft:poof ~1 ~1 ~0 .4 .7 .4 .1 70 force','fill ~0 ~2 ~-2 ~2 ~3 ~0 oak_leaves[persistent=true]','setblock ~1 ~0 ~-1 oak_log','setblock ~1 ~1 ~-1 oak_log']
   d['events'][2]['cmd']=['fill ~0 ~2 ~-2 ~2 ~3 ~0 air','setblock ~1 ~0 ~-1 air','setblock ~1 ~1 ~-1 air','particle minecraft:happy_villager ~1 ~1 ~0 .3 .5 .3 .1 40 force']
  path.write_text(json.dumps(d,indent=2))
+# Revision 2: a visible ghost performer and wooded backgrounds.
+from PIL import Image, ImageDraw
+skin=Image.new('RGBA',(64,64),(0,0,0,0)); draw=ImageDraw.Draw(skin)
+# Standard wide Minecraft skin: cover base-layer body/limb surfaces with a pale ghost palette.
+for box in [(0,0,31,15),(16,16,39,31),(0,16,15,31),(40,16,55,31),(16,48,31,63),(32,48,47,63)]: draw.rectangle(box,fill=(180,224,228,255))
+draw.rectangle((8,8,15,15),fill=(199,239,237,255));draw.rectangle((9,10,10,11),fill=(26,64,77,255));draw.rectangle((13,10,14,11),fill=(26,64,77,255));draw.rectangle((11,13,12,14),fill=(35,81,91,255))
+skin.save('sparkle/ghost.png')
+for path in P.glob('spark_*.json'):
+ d=json.loads(path.read_text())
+ if path.stem!='spark_dispatch':
+  for x,z,h in [(-11,-8,5),(-7,-11,6),(0,-13,7),(7,-11,6),(11,-8,5),(-13,1,6),(13,1,7)]:
+   d['setup'] += [f'fill ~{x} ~0 ~{z} ~{x} ~{h} ~{z} oak_log',f'fill ~{x-2} ~{h-2} ~{z-2} ~{x+2} ~{h} ~{z+2} oak_leaves[persistent=true]']
+ d.setdefault('looks',{}).setdefault('people',{})['gary']='../sparkle/ghost.png'
+ d.setdefault('people',[]).append({'id':'gary','at':[1.2,0,.2],'yaw':0})
+ d['events'].extend([{'t':5,'cmd':['!face tag:gary 0 4','!walkmob tag:gary .6 1.0 .08']},{'t':45,'cmd':['!face tag:gary 1 0']},{'t':85,'cmd':['!walkmob tag:gary 1.6 1.0 .07']}])
+ path.write_text(json.dumps(d,indent=2))
+# Hook: a player walks into a lava hazard, dies, then Gary arrives.
+p=P/'spark_hook.json'; d=json.loads(p.read_text())
+d['setup'] += ['fill ~-2 ~-1 ~-2 ~2 ~-1 ~-1 magma_block','fill ~-2 ~0 ~-2 ~2 ~0 ~-1 lava']
+for person in d['people']:
+ if person['id']=='victim': person['at']=[0,0,1.0]
+ if person['id']=='gary': person['at']=[15,0,15]
+d['events']=[e for e in d['events'] if not any('tag:gary' in c for c in e.get('cmd',[]))]
+d['events'] += [{'t':0,'cmd':['!walkmob tag:victim 0 -1 .12']},{'t':30,'cmd':['tp @e[tag=gary,limit=1] ~1.2 ~0 ~0.2','!face tag:gary 0 4']},{'t':45,'cmd':['!walkmob tag:gary .6 1 .08']},{'t':85,'cmd':['!face tag:gary 0 0']}]
+d['events'].sort(key=lambda x:x.get('t',0)); p.write_text(json.dumps(d,indent=2))
+p=P/'spark_hook.json'; d=json.loads(p.read_text()); d['setup']=[x for x in d['setup'] if not x.startswith('summon zombie')]; d['events']=[e for e in d['events'] if not any('tag=attacker' in c for c in e.get('cmd',[]))]; p.write_text(json.dumps(d,indent=2))

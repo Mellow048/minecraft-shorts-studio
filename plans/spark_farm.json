@@ -37,9 +37,33 @@
     "summon chicken ~-2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
     "summon chicken ~0 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
     "summon chicken ~2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"flock\"]}",
-    "summon cow ~2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"cow\"]}"
+    "summon cow ~2 ~0 ~1 {NoAI:1b,Silent:1b,Tags:[\"cow\"]}",
+    "fill ~-11 ~0 ~-8 ~-11 ~5 ~-8 oak_log",
+    "fill ~-13 ~3 ~-10 ~-9 ~5 ~-6 oak_leaves[persistent=true]",
+    "fill ~-7 ~0 ~-11 ~-7 ~6 ~-11 oak_log",
+    "fill ~-9 ~4 ~-13 ~-5 ~6 ~-9 oak_leaves[persistent=true]",
+    "fill ~0 ~0 ~-13 ~0 ~7 ~-13 oak_log",
+    "fill ~-2 ~5 ~-15 ~2 ~7 ~-11 oak_leaves[persistent=true]",
+    "fill ~7 ~0 ~-11 ~7 ~6 ~-11 oak_log",
+    "fill ~5 ~4 ~-13 ~9 ~6 ~-9 oak_leaves[persistent=true]",
+    "fill ~11 ~0 ~-8 ~11 ~5 ~-8 oak_log",
+    "fill ~9 ~3 ~-10 ~13 ~5 ~-6 oak_leaves[persistent=true]",
+    "fill ~-13 ~0 ~1 ~-13 ~6 ~1 oak_log",
+    "fill ~-15 ~4 ~-1 ~-11 ~6 ~3 oak_leaves[persistent=true]",
+    "fill ~13 ~0 ~1 ~13 ~7 ~1 oak_log",
+    "fill ~11 ~5 ~-1 ~15 ~7 ~3 oak_leaves[persistent=true]"
   ],
-  "people": [],
+  "people": [
+    {
+      "id": "gary",
+      "at": [
+        1.2,
+        0,
+        0.2
+      ],
+      "yaw": 0
+    }
+  ],
   "events": [
     {
       "t": 45,
@@ -64,6 +88,25 @@
       "t": 165,
       "cmd": [
         "particle minecraft:happy_villager ~2 ~1 ~1 .5 .7 .5 .08 45 force"
+      ]
+    },
+    {
+      "t": 5,
+      "cmd": [
+        "!face tag:gary 0 4",
+        "!walkmob tag:gary .6 1.0 .08"
+      ]
+    },
+    {
+      "t": 45,
+      "cmd": [
+        "!face tag:gary 1 0"
+      ]
+    },
+    {
+      "t": 85,
+      "cmd": [
+        "!walkmob tag:gary 1.6 1.0 .07"
       ]
     }
   ],
@@ -302,6 +345,9 @@
   "looks": {
     "textures": {
       "item/paper": "../sparkle/phone.png"
+    },
+    "people": {
+      "gary": "../sparkle/ghost.png"
     }
   }
 }
