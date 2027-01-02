@@ -15,7 +15,7 @@ def main():
  music=read('sparkle/music.wav',2); music=np.tile(music,(math.ceil(n/len(music)),1))[:n]; music*=.085/rms(music)
  fade=min(n,int(.7*SR)); music[-fade:]*=np.linspace(1,0,fade)[:,None]
  out=music.copy(); out[:min(len(voice),n)]+=voice[:n]
- cues=[(6,'random/pop'),(24,'random/orb'),(28,'mob/endermen/portal'),(32,'random/pop'),(57,'random/pop'),(61,'random/pop'),(69,'random/orb'),(81,'random/pop'),(85,'random/orb'),(98,'random/orb'),(112,'random/pop'),(115,'mob/endermen/portal'),(133,'random/pop'),(136,'random/pop'),(141,'random/orb'),(157,'random/orb')]
+ cues=[(6,'random/pop'),(24,'random/orb'),(28,'mob/endermen/portal'),(32,'random/pop'),(57,'random/pop'),(61,'random/pop'),(69,'random/orb'),(79,'random/bow'),(82,'random/bowhit1'),(85,'random/orb'),(98,'random/orb'),(112,'random/pop'),(115,'mob/endermen/portal'),(133,'random/pop'),(136,'random/pop'),(141,'random/orb'),(157,'random/orb')]
  cache={}
  for i,key in cues:
   p=Path('sound')/(key+'.ogg'); assert p.exists(),f'missing sfx: {key}'

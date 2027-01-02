@@ -54,7 +54,7 @@ jobs:
           obj=json.loads(fetch(ver['assetIndex']['url'],ver['assetIndex']['sha1']))['objects']
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'],ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
-          keys=['random/pop','random/orb','mob/endermen/portal']
+          keys=['random/pop','random/orb','mob/endermen/portal','random/bow','random/bowhit1']
           for key in keys:
               o=obj['minecraft/sounds/'+key+'.ogg']; path=Path('sound')/(key+'.ogg'); path.parent.mkdir(parents=True,exist_ok=True)
               path.write_bytes(fetch('https://resources.download.minecraft.net/'+o['hash'][:2]+'/'+o['hash'],o['hash']))

@@ -9,7 +9,7 @@ import edit_b_v3 as gfx
 
 FPS=60; W=720; H=1280
 # Word-boundary indices are checked against the script before use.
-SHOTS=[(0,'spark_die'),(6,'spark_reveal'),(12,'spark_pouch'),(18,'spark_death'),(21,'spark_die'),(24,'spark_call'),(27,'spark_tp'),(31,'spark_sprinkle'),(34,'spark_reveal'),(38,'repeat1'),(48,'repeat2'),(56,'repeat3'),(60,'spark_pouch'),(63,'notice'),(69,'notice'),(72,'shoot_ret'),(78,'shoot_ret'),(84,'spark_phone'),(92,'empty'),(97,'spark_call'),(100,'empty'),(106,'spark_death'),(110,'spark_death'),(114,'return'),(120,'construct_ret'),(127,'construct_ret'),(132,'fall_ret'),(135,'blizzard'),(140,'spark_call'),(142,'spark_death'),(149,'return_ret'),(157,'spark_phone')]
+SHOTS=[(0,'spark_die'),(6,'spark_reveal'),(12,'spark_pouch'),(18,'spark_death'),(21,'spark_die'),(24,'spark_call'),(27,'spark_tp'),(31,'spark_sprinkle'),(34,'spark_reveal'),(38,'repeat1'),(48,'repeat2'),(56,'repeat3'),(60,'spark_pouch'),(63,'notice'),(69,'notice'),(72,'notice'),(78,'shoot_ret'),(84,'spark_phone'),(92,'empty'),(97,'spark_call'),(100,'empty'),(106,'spark_death'),(110,'spark_death'),(114,'return'),(120,'construct_ret'),(127,'construct_ret'),(132,'fall_ret'),(135,'blizzard'),(140,'spark_call'),(142,'spark_death'),(149,'return_ret'),(157,'spark_phone')]
 
 
 def stamp(t):
