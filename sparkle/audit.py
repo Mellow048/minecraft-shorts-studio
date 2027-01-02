@@ -9,7 +9,7 @@ video=str(base/'SparkleDepartment.mp4')
 shots=json.loads((base/'cameras.json').read_text())
 def audio(path):
     return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',path,'-vn','-ac','1','-ar','12000','-f','f32le','-']),dtype='<f4')
-v=audio('voice/short.mp3')
+v=audio('voice/shift.wav')
 out=audio(video)
 sync=[]
 for t in (1,int(len(v)/24000),int(len(v)/12000)-3):
