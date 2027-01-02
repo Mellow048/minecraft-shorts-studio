@@ -9,7 +9,8 @@ import edit_b_v3 as gfx
 
 FPS=60; W=720; H=1280
 # Word-boundary indices are checked against the script before use.
-SHOTS=[(0,'spark_die'),(6,'spark_reveal'),(12,'spark_pouch'),(16,'spark_phone'),(21,'spark_death'),(25,'spark_call'),(29,'spark_tp'),(32,'spark_pouch'),(38,'spark_sprinkle'),(42,'spark_sprinkle'),(46,'spark_farmwide'),(55,'spark_ring'),(59,'spark_rush'),(63,'spark_tp'),(67,'spark_cow'),(73,'spark_cow'),(79,'spark_call'),(83,'spark_empty'),(88,'spark_empty'),(93,'spark_grow'),(99,'spark_disappear'),(101,'spark_grow'),(103,'spark_tree'),(108,'spark_empty'),(113,'spark_grow'),(115,'spark_phone'),(121,'spark_phone'),(124,'spark_lawyer')]
+SHOTS=[(0,'spark_die'),(6,'spark_reveal'),(12,'spark_pouch'),(18,'spark_death'),(21,'spark_die'),(24,'spark_call'),(27,'spark_tp'),(31,'spark_sprinkle'),(34,'spark_reveal'),(38,'repeat1'),(48,'repeat2'),(56,'repeat3'),(60,'spark_pouch'),(63,'notice'),(69,'notice'),(72,'arrow'),(78,'arrow'),(84,'spark_phone'),(92,'empty'),(97,'spark_call'),(100,'empty'),(106,'spark_death'),(110,'spark_death'),(114,'return'),(120,'bridge'),(127,'bridge'),(132,'arrow'),(135,'blizzard'),(140,'spark_call'),(142,'spark_death'),(149,'again'),(157,'spark_phone')]
+
 
 def stamp(t):
  n=round(t*1000); return f'{n//3600000:02}:{n//60000%60:02}:{n//1000%60:02},{n%1000:03}'
@@ -33,21 +34,29 @@ def main():
  for j,(wi,name) in enumerate(SHOTS):
   t0=marks[wi] if wi else 0.; t1=marks[SHOTS[j+1][0]] if j+1<len(SHOTS) else duration
   cap=cv2.VideoCapture(clips[name]); hz=cap.get(cv2.CAP_PROP_FPS); count=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); assert count>1 and hz>=59, (name,count,hz)
-  needed=round((t1-t0)*FPS); assert count>=needed, (name,'take too short',count,needed)
+  needed=round((t1-t0)*FPS)
   if j==0: cap.set(cv2.CAP_PROP_POS_FRAMES,0)
-  last=None
+  last=None; read=-1
   for f in range(needed):
-   ok,im=cap.read(); assert ok,(name,f)
+   pos=min(count-1,round(f*max(1,count-2)/max(1,needed-1)))
+   while read<pos:
+    ok,im=cap.read(); assert ok,(name,f)
+    last=im; read+=1
+   im=last.copy()
    t=t0+f/FPS
    if name=='spark_reveal' and f==8:
     cover=im.copy(); gfx.paste_center(cover,gfx.render_line(('WHO','DOES','THIS?'),1,5.0,'#ffe455',0),180); cv2.imwrite('result/SparkleDepartment-cover.jpg',cover)
    while idx+1<len(groups) and t>=groups[idx+1][0][0]-.03: idx+=1
-   if name in ('spark_call','spark_ring'):
+   if name in ('spark_call',):
     gfx.paste_center(im,gfx.render_line(('INCOMING','CALL'),0,3.8,'#ffe455',0),170)
-   if name=='spark_empty' and t>=marks[87]:
+   if name=='empty':
     gfx.paste_center(im,gfx.render_line(('EMPTY!',),0,4.0,'#ff6666',0),170)
-   if name=='spark_lawyer':
-    gfx.paste_center(im,gfx.render_line(('COW', 'LAWYER'),1,4.0,'#ffe455',0),170)
+   if wi==69:
+    gfx.paste_center(im,gfx.render_line(('LAVA.','PLEASE','STOP.'),1,3.8,'#ffe455',0),185)
+   if wi==110:
+    gfx.paste_center(im,gfx.render_line(('47','DEATHS'),0,4.2,'#ff6666',0),180)
+   if wi==157:
+    gfx.paste_center(im,gfx.render_line(('ON','HOLD'),1,4.0,'#ffe455',0),180)
    if t<=end+.15:
     line=groups[idx]; active=max(0,sum(x[0]<=t+.025 for x in line)-1); dt=max(0,t-line[active][0]); bounce=round(14*math.sin(min(1,dt/.16)*math.pi))
     gfx.paste_center(im,gfx.render_line(tuple(x[2] for x in line),active,5.0,'#ffe455',bounce),960)
