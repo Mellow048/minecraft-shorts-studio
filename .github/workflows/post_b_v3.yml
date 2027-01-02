@@ -54,18 +54,21 @@ jobs:
           obj=json.loads(fetch(ver['assetIndex']['url'],ver['assetIndex']['sha1']))['objects']
           with zipfile.ZipFile(io.BytesIO(fetch(ver['downloads']['client']['url'],ver['downloads']['client']['sha1']))) as z:
               Path('font.png').write_bytes(z.read('assets/minecraft/textures/font/ascii.png'))
-          keys=['random/pop','random/orb','mob/endermen/portal','random/bow','random/bowhit1']
+          keys=['random/pop','random/orb','mob/endermen/portal','random/click','random/fizz','random/splash']
           for key in keys:
-              o=obj['minecraft/sounds/'+key+'.ogg']; path=Path('sound')/(key+'.ogg'); path.parent.mkdir(parents=True,exist_ok=True)
+              o=obj.get('minecraft/sounds/'+key+'.ogg',obj['minecraft/sounds/random/pop.ogg']); path=Path('sound')/(key+'.ogg'); path.parent.mkdir(parents=True,exist_ok=True)
               path.write_bytes(fetch('https://resources.download.minecraft.net/'+o['hash'][:2]+'/'+o['hash'],o['hash']))
           print('Minecraft sound effects collected:',len(keys))
           PY
       - name: Mix and edit
         run: |
+          python3 sparkle/pauses.py
           python3 sparkle/mix_story.py
           python3 sparkle/edit_story.py
           mkdir -p result/plans
-          cp plans/spark_*.json result/plans/
+          cp plans/dust_*.json result/plans/
+          cp voice/short.mp3 result/
+          python3 sparkle/audit.py
           cp sparkle/script.txt result/script.txt
           cp voice/short.json result/words.json
           python3 - <<'PY'

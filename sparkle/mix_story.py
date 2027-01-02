@@ -10,12 +10,20 @@ def read(p,channels):
  return data.reshape(-1,channels).copy()
 def rms(x):return float(np.sqrt(np.mean(x*x))+1e-9)
 def main():
- words=json.loads(Path('voice/short.json').read_text()); times=[w['offset']/1e7 for w in words]; end=(words[-1]['offset']+words[-1]['duration'])/1e7+2.5; n=math.ceil(end*SR)
- voice=read('voice/short.mp3',1); voice*=.16/rms(voice)
+ words=json.loads(Path('voice/short.json').read_text()); times=[w['offset']/1e7 for w in words]; end=(words[-1]['offset']+words[-1]['duration'])/1e7+1.75; n=math.ceil(end*SR)
+ voice=read('voice/shift.wav',1); voice*=.16/rms(voice)
  music=read('sparkle/music.wav',2); music=np.tile(music,(math.ceil(n/len(music)),1))[:n]; music*=.085/rms(music)
  fade=min(n,int(.7*SR)); music[-fade:]*=np.linspace(1,0,fade)[:,None]
  out=music.copy(); out[:min(len(voice),n)]+=voice[:n]
- cues=[(6,'random/pop'),(24,'random/orb'),(28,'mob/endermen/portal'),(32,'random/pop'),(57,'random/pop'),(61,'random/pop'),(69,'random/orb'),(79,'random/bow'),(82,'random/bowhit1'),(85,'random/orb'),(98,'random/orb'),(112,'random/pop'),(115,'mob/endermen/portal'),(133,'random/pop'),(136,'random/pop'),(141,'random/orb'),(157,'random/orb')]
+ cues=[(5,'random/pop'),(11,'random/click'),(24,'random/click'),(26,'random/orb'),(28,'mob/endermen/portal'),(45,'random/pop'),(63,'random/orb'),(68,'random/fizz'),(71,'mob/endermen/portal'),(74,'random/pop'),(80,'random/orb'),(84,'random/fizz'),(90,'random/orb'),(94,'random/pop'),(105,'random/pop'),(110,'random/orb'),(117,'random/fizz'),(128,'random/pop'),(137,'random/splash'),(142,'random/splash'),(153,'random/orb'),(171,'random/pop')]
+ music_stop=int(times[165]*SR)
+ out[music_stop:]*=0.06
+ for mark in (26,63,80,153):
+  for offset,pitch in [(0,880),(.12,1160),(.24,880)]:
+   a=round((times[mark]+offset)*SR)
+   x=np.arange(round(.098*SR))/SR
+   tone=.093*np.sin(2*np.pi*pitch*x)*np.sin(np.pi*x/.098)
+   out[a:a+len(x)]+=tone[:,None]
  cache={}
  for i,key in cues:
   p=Path('sound')/(key+'.ogg'); assert p.exists(),f'missing sfx: {key}'
