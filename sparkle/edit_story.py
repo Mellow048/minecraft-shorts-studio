@@ -27,7 +27,7 @@ def main():
   found=list(Path('raw').rglob(name+'.mp4'))
   if not found: raise RuntimeError('Missing filmed camera: '+name)
   clips[name]=str(max(found,key=lambda p:p.stat().st_size))
- enc=sp.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','-','-i','sparkle-mix.wav','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','result/SparkleDepartment.mp4'],stdin=sp.PIPE)
+ enc=sp.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','-','-i','sparkle-mix.wav','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-af','loudnorm=I=-14:TP=-1.5:LRA=8','-c:a','aac','-b:a','192k','-movflags','+faststart','result/SparkleDepartment.mp4'],stdin=sp.PIPE)
  grid=Image.new('RGB',(6*144,math.ceil(len(SHOTS)/6)*256)); draw=ImageDraw.Draw(grid)
  shot_data=[]; idx=0
  for j,(wi,name) in enumerate(SHOTS):
